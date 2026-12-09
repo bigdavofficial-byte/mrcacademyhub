@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B4D2A">
-<title>Summaries - Mr C Academy Hub</title>
+<title>E-Exam & POP Summaries - Mr C Academy Hub</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
@@ -40,7 +40,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 12px 5%;
-  background: #FFFFFF;
+  background: var(--card);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -115,44 +115,35 @@ header {
   border-radius: 100px;
   font-size: 12px;
   font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .container {
-  max-width: 640px;
+  max-width: 620px;
   margin: 0 auto;
   padding: 18px 4% 56px;
 }
 
-.ad-box {
-  background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px;
-  margin-bottom: 16px;
+.ad-slot {
+  margin: 14px 0;
   text-align: center;
-  overflow: hidden;
+  opacity: 0.92;
 }
 
-.ad-label {
+.ad-caption {
   font-size: 9.5px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #8BA08E;
-  margin-bottom: 6px;
+  color: #8A9C90;
+  margin-bottom: 4px;
 }
 
-/* MAIN SEARCH & CHECKER CARD */
 .checker-card {
-  background: #FFFFFF;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
   box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
-  margin-bottom: 18px;
 }
 
 .badge-top {
@@ -181,38 +172,9 @@ header {
   font-size: 13px;
   color: var(--muted);
   line-height: 1.45;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-/* POP / EXAM SWITCH */
-.type-switch {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  background: #F1F4F2;
-  padding: 4px;
-  border-radius: 14px;
-  margin-bottom: 12px;
-}
-
-.type-btn {
-  border: none;
-  background: transparent;
-  padding: 10px;
-  border-radius: 11px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--muted);
-  cursor: pointer;
-  transition: 0.15s;
-}
-
-.type-btn.active {
-  background: var(--green);
-  color: #FFFFFF;
-}
-
-/* SEARCH INPUT + BUTTON */
 .search-row {
   display: flex;
   gap: 8px;
@@ -239,7 +201,7 @@ header {
   background: var(--green);
   color: #FFFFFF;
   border: none;
-  padding: 0 20px;
+  padding: 0 22px;
   border-radius: 14px;
   font-size: 13px;
   font-weight: 800;
@@ -251,7 +213,6 @@ header {
   background: var(--green-mid);
 }
 
-/* STATUS RESULT BOX */
 .status-box {
   margin-top: 16px;
   border-radius: 16px;
@@ -339,7 +300,6 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   width: 100%;
   background: var(--wa);
   color: #FFFFFF;
@@ -350,13 +310,12 @@ header {
   font-weight: 800;
 }
 
-/* SAMPLE IMAGE SECTION */
 .sample-card {
-  background: #FFFFFF;
+  background: var(--card);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 18px;
-  margin-bottom: 18px;
+  margin-top: 18px;
 }
 
 .sample-card h3 {
@@ -385,7 +344,6 @@ header {
   height: auto;
 }
 
-/* MODAL */
 .modal-overlay {
   display: none;
   position: fixed;
@@ -402,7 +360,7 @@ header {
 }
 
 .modal {
-  background: #FFFFFF;
+  background: var(--card);
   border-radius: 20px;
   padding: 24px;
   max-width: 390px;
@@ -465,7 +423,7 @@ header {
     </div>
     <div class="brand-info">
       <h1>Mr C Academy Hub</h1>
-      <span>POP &amp; Exam Summaries</span>
+      <span>E-Exam &amp; POP Summaries</span>
     </div>
   </a>
 
@@ -479,8 +437,8 @@ header {
 
 <main class="container">
 
-  <div class="ad-box">
-    <div class="ad-label">Advertisement</div>
+  <div class="ad-slot">
+    <div class="ad-caption">Ad</div>
     <div style="min-height:90px;display:grid;place-items:center">
       <script type="text/javascript">
         atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
@@ -489,25 +447,19 @@ header {
     </div>
   </div>
 
-  <!-- SEARCH & SUPABASE AVAILABILITY CHECKER -->
   <section class="checker-card">
-    <span class="badge-top">MR C ACADEMY • ₦1,000 PER SUMMARY</span>
-    <h2>Search Course Code for <span>POP &amp; Exam</span> Summary</h2>
+    <span class="badge-top">MR C ACADEMY • ₦1,000</span>
+    <h2>Buy &amp; Download <span>E-Exam &amp; POP</span> Summary</h2>
     <p class="checker-sub">
-      Type your course code below and pick <strong>POP Summary</strong> or <strong>Exam Summary</strong> to check availability in our repository.
+      Type your course code (for example <strong>ACC204</strong>, <strong>BFN203</strong>, or <strong>BIO101</strong>) to check availability and download[span_3](start_span)[span_3](end_span).
     </p>
-
-    <div class="type-switch" role="tablist">
-      <button type="button" class="type-btn active" id="tab-POP" onclick="selectType('POP')">POP Summary</button>
-      <button type="button" class="type-btn" id="tab-EXAM" onclick="selectType('EXAM')">Exam Summary</button>
-    </div>
 
     <form class="search-row" onsubmit="handleSearchSubmit(event)">
       <input
         type="text"
         id="courseCodeInput"
         class="code-input"
-        placeholder="Enter course code e.g. PAD747, FMS731..."
+        placeholder="Search course code e.g. ACC204..."
         autocomplete="off"
         required
       >
@@ -517,25 +469,27 @@ header {
     <div id="statusBox" class="status-box"></div>
   </section>
 
-  <!-- SAMPLE OF WHAT STUDENTS ARE BUYING -->
   <section class="sample-card">
-    <h3>Sample of What You Are Buying</h3>
+    <h3>Summary Sample</h3>
     <p>
-      Clean MR C ACADEMY PDF summaries prepared by Mr Consistent — clear formatting, page breakdown, and direct study structure[span_3](start_span)[span_3](end_span).
+      Preview of how Mr C Academy summaries look before you buy.
     </p>
     <div class="sample-img-wrap">
-      <img src="1000710932.jpg" alt="Mr C Academy Summary Sample" onerror="this.src='logo.png';">
+      <img
+        src="sample.jpg"
+        alt="Mr C Academy Summary Sample"
+        onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='1000710932.jpg';}else{this.src='logo.png';}"
+      >
     </div>
   </section>
 
-  <div class="ad-box">
-    <div class="ad-label">Sponsored</div>
+  <div class="ad-slot">
+    <div class="ad-caption">Sponsored</div>
     <div id="container-0a49abfad0effb6be70938495889998a"></div>
   </div>
 
 </main>
 
-<!-- PAYMENT & DOWNLOAD MODAL -->
 <div id="successModal" class="modal-overlay">
   <div class="modal">
     <div style="font-size:40px">✅</div>
@@ -554,44 +508,15 @@ const WHATSAPP_NUMBER = "2349046023711";
 const PRICE_NAIRA = 1000;
 const PRICE_KOBO = 100000;
 
-let selectedType = "POP";
-let verifiedFileUrl = "";
-let verifiedCode = "";
-
-function selectType(type) {
-  selectedType = type;
-  document.getElementById("tab-POP").classList.toggle("active", type === "POP");
-  document.getElementById("tab-EXAM").classList.toggle("active", type === "EXAM");
-  const code = document.getElementById("courseCodeInput").value.trim();
-  if (code) {
-    checkRepositoryAvailability(code, type);
-  }
-}
-
 function handleSearchSubmit(e) {
   e.preventDefault();
   const raw = document.getElementById("courseCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
   document.getElementById("courseCodeInput").value = raw;
   if (!raw) return;
-  checkRepositoryAvailability(raw, selectedType);
+  checkRepositoryAvailability(raw);
 }
 
-function getCandidateUrls(code, type) {
-  const lowerType = type.toLowerCase();
-  const candidates = [
-    `${SUPABASE_BASE}/${code}-${type}.pdf`,
-    `${SUPABASE_BASE}/${code}_${type}.pdf`,
-    `${SUPABASE_BASE}/${code}-${lowerType}.pdf`,
-    `${SUPABASE_BASE}/${code}_${lowerType}.pdf`,
-    `${SUPABASE_BASE}/${type}/${code}.pdf`,
-    `${SUPABASE_BASE}/${lowerType}/${code}.pdf`,
-    `${SUPABASE_BASE}/${code}.pdf`,
-    `${SUPABASE_BASE}/MrC_${code}.pdf`
-  ];
-  return [...new Set(candidates)];
-}
-
-async function urlExists(url) {
+async function fileExistsInBucket(url) {
   try {
     let res = await fetch(url, { method: "HEAD", cache: "no-store" });
     if (res.ok) return true;
@@ -605,30 +530,20 @@ async function urlExists(url) {
   }
 }
 
-async function checkRepositoryAvailability(code, type) {
+async function checkRepositoryAvailability(code) {
   const box = document.getElementById("statusBox");
   const btn = document.getElementById("checkBtn");
-  verifiedFileUrl = "";
-  verifiedCode = code;
 
   box.className = "status-box checking";
-  box.textContent = `Checking repository for ${code} (${type} Summary)...`;
+  box.textContent = `Checking repository for ${code}...`;
   btn.disabled = true;
 
-  const urls = getCandidateUrls(code, type);
-  let foundUrl = "";
-
-  for (const url of urls) {
-    if (await urlExists(url)) {
-      foundUrl = url;
-      break;
-    }
-  }
+  const fileUrl = `${SUPABASE_BASE}/${encodeURIComponent(code)}.pdf`;
+  const exists = await fileExistsInBucket(fileUrl);
 
   btn.disabled = false;
 
-  if (foundUrl) {
-    verifiedFileUrl = foundUrl;
+  if (exists) {
     box.className = "status-box available";
     box.innerHTML = `
       <div class="status-head">
@@ -636,14 +551,14 @@ async function checkRepositoryAvailability(code, type) {
         <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
       </div>
       <div class="status-desc">
-        <strong>${escapeHtml(code)} (${escapeHtml(type)} Summary)</strong> is available in our repository. Pay <strong>₦1,000</strong> via Paystack to unlock instant download.
+        <strong>${escapeHtml(code)}</strong> summary is available. Pay <strong>₦1,000</strong> via Paystack to download your PDF.
       </div>
-      <button type="button" class="buy-now-btn" onclick="payForSummary('${escapeAttr(code)}', '${escapeAttr(type)}', '${escapeAttr(foundUrl)}')">
+      <button type="button" class="buy-now-btn" onclick="payForSummary('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
         Pay ₦1,000 to Buy
       </button>
     `;
   } else {
-    const waText = encodeURIComponent(`Hi Mr C, ${code} (${type} Summary) showed Not Available on the summary page. Please assist me.`);
+    const waText = encodeURIComponent(`Hi Mr C, ${code} summary showed Not Available on the website. Please assist me.`);
     box.className = "status-box unavailable";
     box.innerHTML = `
       <div class="status-head">
@@ -651,7 +566,7 @@ async function checkRepositoryAvailability(code, type) {
         <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
       </div>
       <div class="status-desc">
-        <strong>${escapeHtml(code)} (${escapeHtml(type)} Summary)</strong> is currently not available in the repository. Contact us on WhatsApp to request or get assistance.
+        <strong>${escapeHtml(code)}</strong> summary is not available in the repository right now. Contact us on WhatsApp.
       </div>
       <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
         Contact Us on WhatsApp
@@ -660,7 +575,7 @@ async function checkRepositoryAvailability(code, type) {
   }
 }
 
-function payForSummary(code, type, fileUrl) {
+function payForSummary(code, fileUrl) {
   if (SMART_LINK) {
     window.open(SMART_LINK, "_blank", "noopener");
   }
@@ -670,20 +585,20 @@ function payForSummary(code, type, fileUrl) {
     email: "student@mrcacademy.com",
     amount: PRICE_KOBO,
     currency: "NGN",
-    ref: `MRC_${code}_${type}_${Date.now()}`,
+    ref: `MRC_${code}_${Date.now()}`,
     callback: function () {
-      triggerDownload(code, type, fileUrl);
+      triggerDownload(code, fileUrl);
     },
     onClose: function () {}
   });
   handler.openIframe();
 }
 
-function triggerDownload(code, type, fileUrl) {
-  const fileName = `MrC_${code}_${type}.pdf`;
+function triggerDownload(code, fileUrl) {
+  const fileName = `${code}.pdf`;
   const downloadUrl = `${fileUrl}?download=${encodeURIComponent(fileName)}`;
 
-  document.getElementById("successTitle").textContent = `${code} (${type}) - Payment Successful!`;
+  document.getElementById("successTitle").textContent = `${code} - Payment Successful!`;
   document.getElementById("successText").textContent = `Downloading ${fileName} to your phone...`;
   const dlLink = document.getElementById("downloadLink");
   dlLink.href = downloadUrl;
@@ -714,4 +629,4 @@ function escapeAttr(str) {
 </script>
 </body>
   </html>
-  
+      
