@@ -129,7 +129,7 @@ header {
 }
 
 .container {
-  max-width: 960px;
+  max-width: 680px;
   margin: 0 auto;
   padding: 18px 4% 72px;
 }
@@ -189,17 +189,16 @@ header {
 .search-row {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
 .code-input {
-  flex: 2;
-  min-width: 200px;
-  padding: 13px 16px;
+  flex: 1;
+  padding: 14px 16px;
   border-radius: 14px;
   border: 1.5px solid var(--border);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
+  text-transform: uppercase;
   outline: none;
   background: #FAFBF9;
 }
@@ -209,30 +208,11 @@ header {
   background: #FFFFFF;
 }
 
-.filter-select {
-  flex: 1;
-  min-width: 145px;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  font-size: 12.5px;
-  font-weight: 700;
-  background: #FAFBF9;
-  color: var(--dark);
-  outline: none;
-}
-
-.filter-select:focus {
-  border-color: var(--green);
-  background: #FFFFFF;
-}
-
 .check-btn {
   background: var(--green);
   color: #FFFFFF;
   border: none;
   padding: 0 22px;
-  min-height: 46px;
   border-radius: 14px;
   font-size: 13px;
   font-weight: 800;
@@ -244,92 +224,70 @@ header {
   background: var(--green-mid);
 }
 
-.meta-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 700;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-  gap: 12px;
+.status-box {
   margin-top: 16px;
+  display: none;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 15px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 4px 12px rgba(14, 30, 20, 0.03);
-  transition: transform 0.15s ease, border-color 0.15s ease;
+.status-box.show {
+  display: block;
 }
 
-.card:hover {
-  transform: translateY(-2px);
-  border-color: #C8E2D0;
+.match-card {
+  background: var(--green-light);
+  border: 1px solid #B7DEC3;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 10px;
 }
 
-.card-top {
+.match-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 8px;
+  margin-bottom: 6px;
 }
 
 .code-pill {
-  font-weight: 800;
-  font-size: 11px;
-  background: var(--dark);
+  background: var(--green);
   color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
   padding: 4px 10px;
   border-radius: 100px;
 }
 
 .avail-pill {
-  font-size: 10px;
-  font-weight: 800;
-  background: var(--green-light);
-  color: var(--green);
-  padding: 3px 8px;
-  border-radius: 100px;
-}
-
-.card h3 {
-  font-size: 13.5px;
-  font-weight: 800;
-  margin-top: 10px;
-  line-height: 1.35;
-}
-
-.card-meta {
   font-size: 11px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.match-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+
+.match-meta {
+  font-size: 12px;
   color: var(--muted);
   font-weight: 600;
-  margin-top: 4px;
+  margin-bottom: 12px;
 }
 
-.card-actions {
+.action-row {
   display: flex;
   gap: 8px;
-  margin-top: 14px;
 }
 
 .btn {
   flex: 1;
-  padding: 10px 12px;
-  border-radius: 11px;
-  font-size: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
   font-weight: 800;
   text-align: center;
   text-decoration: none;
@@ -346,103 +304,111 @@ header {
 }
 
 .btn-green:hover {
-  background: var(--green-mid);
+  background: #083B20;
 }
 
 .btn-out {
-  border: 1.5px solid var(--green);
-  color: var(--green);
   background: #FFFFFF;
+  color: var(--green);
+  border: 1.5px solid var(--green);
 }
 
 .btn-out:hover {
-  background: var(--green-light);
+  background: #F3FAF5;
 }
 
-.load-more-wrap {
-  text-align: center;
-  margin-top: 20px;
+.not-found-card {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 16px;
+  padding: 16px;
 }
 
-.load-more-btn {
-  background: var(--card);
-  color: var(--dark);
-  border: 1.5px solid var(--border);
-  padding: 11px 22px;
-  border-radius: 100px;
-  font-size: 12.5px;
+.not-found-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.na-pill {
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 11px;
   font-weight: 800;
-  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 100px;
 }
 
-.load-more-btn:hover {
-  border-color: var(--green);
-  color: var(--green);
+.not-found-text {
+  font-size: 12.5px;
+  color: var(--dark);
+  line-height: 1.5;
 }
 
-/* FALLBACK FACULTY COURSEWARE BOX WHEN NOT IN PERSONAL LIST */
-.fallback-box {
-  display: none;
+.portals-section {
   background: var(--card);
-  border: 1.5px solid #B7DEC3;
+  border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
   margin-top: 18px;
   box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
 }
 
-.fallback-box.show {
-  display: block;
-}
-
-.fallback-head h3 {
-  font-size: 17px;
+.portals-section h3 {
+  font-size: 16px;
   font-weight: 800;
-  color: var(--dark);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
-.fallback-head p {
+.portals-section p {
   font-size: 12.5px;
   color: var(--muted);
   line-height: 1.5;
   margin-bottom: 14px;
 }
 
-.faculty-grid {
+.portal-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
 
-.faculty-link {
+.portal-box {
   display: flex;
+  flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  gap: 8px;
   text-decoration: none;
   background: #FAFBF9;
   border: 1px solid var(--border);
-  color: var(--dark);
-  padding: 11px 13px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  border-radius: 14px;
+  padding: 13px 14px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
 }
 
-.faculty-link:hover {
+.portal-box:hover {
   border-color: var(--green);
   background: var(--green-light);
+  transform: translateY(-1px);
+}
+
+.portal-faculty {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.25;
+}
+
+.portal-action {
+  font-size: 11.5px;
+  font-weight: 800;
   color: var(--green);
 }
 
-.faculty-link span:last-child {
-  font-size: 11px;
-  color: var(--green);
-}
-
-.wa-fallback-row {
-  margin-top: 16px;
+.wa-help-box {
+  margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--border);
   display: flex;
@@ -452,7 +418,7 @@ header {
   flex-wrap: wrap;
 }
 
-.wa-fallback-row span {
+.wa-help-box span {
   font-size: 12px;
   color: var(--muted);
   font-weight: 600;
@@ -462,7 +428,7 @@ header {
   background: var(--wa);
   color: #FFFFFF;
   padding: 10px 16px;
-  border-radius: 100px;
+  border-radius: 12px;
   text-decoration: none;
   font-weight: 800;
   font-size: 12px;
@@ -471,7 +437,7 @@ header {
   gap: 6px;
 }
 
-/* FLOATING SIDE CHANNELS (TELEGRAM & WHATSAPP) */
+/* FLOATING SIDE CHANNELS */
 .floating-channels {
   position: fixed;
   right: 14px;
@@ -611,6 +577,9 @@ iframe {
   .wa-pill {
     display: none;
   }
+  .portal-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (min-width: 768px) {
@@ -652,105 +621,92 @@ iframe {
   </div>
 
   <section class="search-card">
-    <span class="badge-top">MR C ACADEMY • FREE COURSEWARE ACCESS</span>
-    <h2>Search &amp; Download <span>Course Materials</span></h2>
+    <span class="badge-top">MR C ACADEMY • FREE COURSE MATERIALS</span>
+    <h2>Check &amp; Download <span>Course Materials</span></h2>
     <p class="search-sub">
-      Type a course code or title (such as <strong>GST101</strong>, <strong>CIT101</strong>, or <strong>ACC101</strong>) to download directly. If a material is not in our direct list, use the NOUN faculty courseware links below.
+      Enter your course code (such as <strong>GST101</strong>, <strong>GST102</strong>, or <strong>GST103</strong>) and click <strong>Check</strong> to view or download directly.
     </p>
 
-    <form class="search-row" onsubmit="event.preventDefault(); render();">
+    <form class="search-row" onsubmit="handleCheck(event)">
       <input
         type="text"
-        id="q"
+        id="courseCodeInput"
         class="code-input"
-        placeholder="Search course code or title (e.g. GST101)..."
+        placeholder="Enter course code (e.g. GST101)"
         autocomplete="off"
-        oninput="render()"
+        required
       >
-      <select id="fac" class="filter-select" onchange="render()">
-        <option value="">All Faculties</option>
-        <option value="General Studies">General Studies (GST)</option>
-        <option value="Management Sciences">Management Sciences</option>
-        <option value="Computing">Computing</option>
-        <option value="Sciences">Sciences</option>
-        <option value="Social Sciences">Social Sciences</option>
-        <option value="Health Sciences">Health Sciences</option>
-        <option value="Law">Law</option>
-        <option value="Education">Education</option>
-        <option value="Arts">Arts</option>
-        <option value="Agricultural Sciences">Agricultural Sciences</option>
-      </select>
-      <select id="lev" class="filter-select" onchange="render()">
-        <option value="">All Levels</option>
-        <option value="100L">100L</option>
-        <option value="200L">200L</option>
-        <option value="300L">300L</option>
-      </select>
-      <button type="submit" class="check-btn">Search</button>
+      <button type="submit" class="check-btn">Check</button>
     </form>
 
-    <div class="meta-bar">
-      <span id="count">Loading courses...</span>
-      <button type="button" onclick="showAllFaculties()" style="background:none;border:none;color:var(--green);font-weight:800;font-size:12px;cursor:pointer;text-decoration:underline;">
-        Browse All 10 NOUN Faculty Links
-      </button>
-    </div>
+    <div id="statusBox" class="status-box"></div>
   </section>
 
-  <section id="fallbackBox" class="fallback-box">
-    <div class="fallback-head">
-      <h3 id="fallbackTitle">Not in Direct Catalog? Check Official NOUN Faculty Courseware</h3>
-      <p id="fallbackDesc">
-        Select your faculty below to search and download directly from the National Open University of Nigeria (NOUN) courseware portal.
-      </p>
+  <section class="portals-section">
+    <h3>Couldn't Find Your Course Material? Check Here for More Course Material</h3>
+    <p>
+      Select your faculty or department below to open the courseware page and get more course materials directly.
+    </p>
+
+    <div class="portal-grid">
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-management-sc/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Management Sciences</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-computing-2/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Computing</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-sciences/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Science</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-social-sc/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Social Science</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-health-sc/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Health Science</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-law/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Law</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-edu/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Education</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-arts/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Arts</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-faculty-of-agric/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">Agricultures</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
+
+      <a href="https://nou.edu.ng/ecourseware-degs/" target="_blank" rel="noopener" class="portal-box">
+        <span class="portal-faculty">GST (General Studies)</span>
+        <span class="portal-action">Open Courseware →</span>
+      </a>
     </div>
 
-    <div class="faculty-grid">
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-management-sc/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Management Sciences</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-computing-2/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Computing</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-sciences/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Science</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-social-sc/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Social Science</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-health-sc/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Health Science</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-law/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Law</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-edu/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Education</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-arts/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Arts</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-faculty-of-agric/" target="_blank" rel="noopener" class="faculty-link">
-        <span>Agricultures</span><span>Open →</span>
-      </a>
-      <a href="https://nou.edu.ng/ecourseware-degs/" target="_blank" rel="noopener" class="faculty-link">
-        <span>GST (General Studies)</span><span>Open →</span>
-      </a>
-    </div>
-
-    <div class="wa-fallback-row">
-      <span>Still need help locating a specific material?</span>
-      <a id="waRequestBtn" href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-btn">
-        Request on WhatsApp
+    <div class="wa-help-box">
+      <span>Need help locating a specific course material?</span>
+      <a id="waHelpLink" href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-btn">
+        Message on WhatsApp
       </a>
     </div>
   </section>
-
-  <div id="grid" class="grid"></div>
-
-  <div class="load-more-wrap">
-    <button type="button" id="loadMore" class="load-more-btn" onclick="loadMore()">Load More Courses</button>
-  </div>
 
 </main>
 
@@ -785,30 +741,6 @@ iframe {
 
 <script>
 const WHATSAPP_NUMBER = "2349046023711";
-
-function getExactChromeLink(code) {
-  const c = code.toUpperCase().trim();
-  const spaced = c.replace(/([A-Z]+)(\d+)/, "$1 $2");
-  const num = parseInt(c.match(/\d+/)?.[0] || 0, 10);
-  if (c.startsWith("GST")) return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(spaced)}.pdf`;
-  if (num >= 300) return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(c)}%20word.pdf`;
-  return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(c)}.pdf`;
-}
-
-function openPdf(code, title) {
-  const link = getExactChromeLink(code);
-  document.getElementById("vTitle").textContent = `${code} - ${title}`;
-  const dl = document.getElementById("vDown");
-  dl.href = link;
-  dl.textContent = "Download";
-  document.getElementById("vFrame").src = link;
-  document.getElementById("viewer").classList.add("show");
-}
-
-function closeViewer() {
-  document.getElementById("viewer").classList.remove("show");
-  document.getElementById("vFrame").src = "";
-}
 
 const coursesData = [
   ["GST101","Use of English I","General Studies","100L"],
@@ -858,99 +790,93 @@ extraPrefixes.forEach(pre => {
     }
   }
 });
-
 courses = courses.slice(0, 620);
-let shown = 48;
 
-function loadMore() {
-  shown += 48;
-  render();
+function getExactChromeLink(code) {
+  const c = code.toUpperCase().trim();
+  const spaced = c.replace(/([A-Z]+)(\d+)/, "$1 $2");
+  const num = parseInt(c.match(/\d+/)?.[0] || 0, 10);
+  if (c.startsWith("GST")) return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(spaced)}.pdf`;
+  if (num >= 300) return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(c)}%20word.pdf`;
+  return `https://nou.edu.ng/coursewarecontent/${encodeURIComponent(c)}.pdf`;
 }
 
-function showAllFaculties() {
-  const box = document.getElementById("fallbackBox");
-  document.getElementById("fallbackTitle").textContent = "Official NOUN Faculty Courseware Portals";
-  document.getElementById("fallbackDesc").textContent = "Choose a faculty below to browse and download NOUN course materials directly:";
-  box.classList.add("show");
-  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+function openPdf(code, title) {
+  const link = getExactChromeLink(code);
+  document.getElementById("vTitle").textContent = `${code} - ${title}`;
+  const dl = document.getElementById("vDown");
+  dl.href = link;
+  dl.textContent = "Download";
+  document.getElementById("vFrame").src = link;
+  document.getElementById("viewer").classList.add("show");
+}
+
+function closeViewer() {
+  document.getElementById("viewer").classList.remove("show");
+  document.getElementById("vFrame").src = "";
 }
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
 }
 
-function render() {
-  const qRaw = document.getElementById("q").value.trim();
-  const q = qRaw.toLowerCase();
-  const fac = document.getElementById("fac").value;
-  const lev = document.getElementById("lev").value;
+function handleCheck(e) {
+  if (e) e.preventDefault();
+  const input = document.getElementById("courseCodeInput");
+  const code = input.value.trim().toUpperCase().replace(/\s+/g, "");
+  input.value = code;
 
-  let filtered = courses.filter(x =>
-    (x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)) &&
-    (fac === "" || x.f === fac) &&
-    (lev === "" || x.l === lev)
-  );
+  const box = document.getElementById("statusBox");
+  const waLink = document.getElementById("waHelpLink");
 
-  const isSearching = q !== "" || fac !== "" || lev !== "";
-  const fallbackBox = document.getElementById("fallbackBox");
-
-  if (qRaw) {
-    const msg = encodeURIComponent(`Hi Mr C, I need the ${qRaw.toUpperCase()} course material. Please assist.`);
-    document.getElementById("waRequestBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-  } else {
-    document.getElementById("waRequestBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Mr C, I need assistance finding a NOUN course material.")}`;
+  if (!code) {
+    box.className = "status-box";
+    box.innerHTML = "";
+    return;
   }
 
-  if (isSearching && filtered.length === 0) {
-    document.getElementById("fallbackTitle").textContent = `"${escapeHtml(qRaw.toUpperCase())}" Not in Direct List — Use NOUN Faculty Courseware`;
-    document.getElementById("fallbackDesc").textContent = "Open your faculty courseware link below to search and download directly from NOUN:";
-    fallbackBox.classList.add("show");
-  } else if (isSearching && qRaw) {
-    document.getElementById("fallbackTitle").textContent = `Also Need Another ${qRaw.toUpperCase()} / Faculty File? Use NOUN Portals`;
-    document.getElementById("fallbackDesc").textContent = "If you need an additional course material not listed below, open your faculty page directly:";
-    fallbackBox.classList.add("show");
-  } else if (!isSearching) {
-    fallbackBox.classList.remove("show");
+  waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Mr C, I need the ${code} course material. Please assist.`)}`;
+
+  const matches = courses.filter(x =>
+    x.c === code || x.c.includes(code) || x.t.toUpperCase().includes(code)
+  ).slice(0, 6);
+
+  if (matches.length === 0) {
+    box.className = "status-box show";
+    box.innerHTML = `
+      <div class="not-found-card">
+        <div class="not-found-head">
+          <span class="na-pill">NOT AVAILABLE</span>
+          <span style="font-size:12px;font-weight:800;color:#0E1E14;">${escapeHtml(code)}</span>
+        </div>
+        <div class="not-found-text">
+          <strong>${escapeHtml(code)}</strong> is not in our direct download list. Scroll down to check the faculty courseware links below or message us on WhatsApp.
+        </div>
+      </div>
+    `;
+    return;
   }
 
-  if (!isSearching) {
-    filtered = filtered.slice(0, shown);
-  } else {
-    filtered = filtered.slice(0, 120);
-  }
-
-  document.getElementById("count").textContent = `${filtered.length} shown of ${courses.length} cataloged courses`;
-
-  const g = document.getElementById("grid");
-  g.innerHTML = "";
-
-  filtered.forEach(o => {
+  box.className = "status-box show";
+  box.innerHTML = matches.map(o => {
     const link = getExactChromeLink(o.c);
     const safeTitle = o.t.replace(/'/g, "");
-    g.innerHTML += `
-      <div class="card">
-        <div>
-          <div class="card-top">
-            <span class="code-pill">${escapeHtml(o.c)}</span>
-            <span class="avail-pill">Direct PDF</span>
-          </div>
-          <h3>${escapeHtml(o.t)}</h3>
-          <div class="card-meta">${escapeHtml(o.f)} • ${escapeHtml(o.l)}</div>
+    return `
+      <div class="match-card">
+        <div class="match-head">
+          <span class="code-pill">${escapeHtml(o.c)}</span>
+          <span class="avail-pill">AVAILABLE</span>
         </div>
-        <div class="card-actions">
+        <div class="match-title">${escapeHtml(o.t)}</div>
+        <div class="match-meta">${escapeHtml(o.f)} • ${escapeHtml(o.l)}</div>
+        <div class="action-row">
           <button type="button" class="btn btn-green" onclick="openPdf('${escapeHtml(o.c)}','${escapeHtml(safeTitle)}')">View</button>
           <a class="btn btn-out" href="${link}" target="_blank" rel="noopener">Download</a>
         </div>
       </div>
     `;
-  });
-
-  document.getElementById("loadMore").style.display =
-    (isSearching || filtered.length >= courses.length) ? "none" : "inline-block";
+  }).join("");
 }
-
-render();
 </script>
 </body>
 </html>
-
