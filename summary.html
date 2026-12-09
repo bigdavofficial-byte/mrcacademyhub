@@ -46,6 +46,7 @@ header {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--border);
+  gap: 10px;
 }
 
 .brand-wrap {
@@ -91,22 +92,31 @@ header {
   font-weight: 600;
 }
 
-.nav-links {
+.header-right {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
 }
 
-.nav-links a {
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   text-decoration: none;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid #C8E2D0;
+  padding: 8px 13px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.nav-links a.active {
-  color: var(--green);
-  font-weight: 800;
+.home-btn:hover {
+  background: var(--green);
+  color: #FFFFFF;
+  border-color: var(--green);
 }
 
 .wa-pill {
@@ -116,12 +126,61 @@ header {
   border-radius: 100px;
   font-size: 12px;
   font-weight: 800;
+  text-decoration: none;
 }
 
 .container {
   max-width: 620px;
   margin: 0 auto;
   padding: 18px 4% 64px;
+}
+
+.top-bar-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.back-link-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--dark);
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(14, 30, 20, 0.03);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.back-link-card:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.card-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.card-home-link {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.card-home-link:hover {
+  text-decoration: underline;
 }
 
 .ad-slot {
@@ -155,7 +214,6 @@ header {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 100px;
-  margin-bottom: 10px;
 }
 
 .checker-card h2 {
@@ -172,7 +230,7 @@ header {
 .checker-sub {
   font-size: 13px;
   color: var(--muted);
-  line-height: 1.45;
+  line-height: 1.5;
   margin-bottom: 14px;
 }
 
@@ -277,7 +335,7 @@ header {
 .status-desc {
   font-size: 12.5px;
   color: var(--dark);
-  line-height: 1.45;
+  line-height: 1.5;
   margin-bottom: 12px;
 }
 
@@ -326,10 +384,10 @@ header {
 }
 
 .sample-card p {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--muted);
   margin-bottom: 12px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .sample-img-wrap {
@@ -345,7 +403,6 @@ header {
   height: auto;
 }
 
-/* FLOATING SIDE CHANNELS (TELEGRAM & WHATSAPP) */
 .floating-channels {
   position: fixed;
   right: 14px;
@@ -439,7 +496,7 @@ header {
   font-size: 12.5px;
   color: var(--muted);
   margin: 8px 0 16px;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .modal-dl {
@@ -466,8 +523,15 @@ header {
   cursor: pointer;
 }
 
-@media (max-width: 600px) {
-  .nav-links a:not(.wa-pill) {
+@media (max-width: 520px) {
+  .brand-info h1 {
+    font-size: 14.5px;
+  }
+  .home-btn {
+    padding: 7px 11px;
+    font-size: 11.5px;
+  }
+  .wa-pill {
     display: none;
   }
 }
@@ -492,15 +556,17 @@ header {
     </div>
   </a>
 
-  <nav class="nav-links">
-    <a href="index.html">Home</a>
-    <a href="past-questions.html">Past Questions</a>
-    <a href="summary.html" class="active">Summaries</a>
+  <div class="header-right">
+    <a href="index.html" class="home-btn">← Home</a>
     <a href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
-  </nav>
+  </div>
 </header>
 
 <main class="container">
+
+  <div class="top-bar-nav">
+    <a href="index.html" class="back-link-card">← Back to Home Page</a>
+  </div>
 
   <div class="ad-slot">
     <div class="ad-caption">Ad</div>
@@ -513,10 +579,13 @@ header {
   </div>
 
   <section class="checker-card">
-    <span class="badge-top">MR C ACADEMY • ₦1,000</span>
-    <h2>Buy &amp; Download <span>E-Exam &amp; POP</span> Summary</h2>
+    <div class="card-top-row">
+      <span class="badge-top">MR C ACADEMY • ₦1,000</span>
+      <a href="index.html" class="card-home-link">← Back to Home</a>
+    </div>
+    <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
     <p class="checker-sub">
-      Type your course code (for example <strong>ACC204</strong>, <strong>BFN203</strong>, or <strong>BIO101</strong>) to check availability and download.
+      Enter your course code to check live availability in our repository. Available summaries unlock for immediate PDF download at ₦1,000.
     </p>
 
     <form class="search-row" onsubmit="handleSearchSubmit(event)">
@@ -524,7 +593,7 @@ header {
         type="text"
         id="courseCodeInput"
         class="code-input"
-        placeholder="Search course code e.g. ACC204..."
+        placeholder="Enter course code (e.g. ACC204)"
         autocomplete="off"
         required
       >
@@ -535,18 +604,18 @@ header {
   </section>
 
   <section class="sample-card">
-    <h3>Summary Sample</h3>
+    <h3>Summary Preview</h3>
     <p>
-      Sample of Mr C Academy summaries before you buy.
+      See the structure and clarity of our summaries before placing your order.
     </p>
     <div class="sample-img-wrap">
       <img
-        src="1000710932_2.jpg"
+        src="Screenshot_20261209-121257_1.jpg"
         alt="Mr C Academy Summary Sample"
         onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';"
       >
       <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">
-        Could not load <code>1000710932_2.jpg</code>. Make sure the file is in the same folder as <code>summary.html</code>.
+        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root[span_2](start_span)[span_2](end_span).
       </p>
     </div>
   </section>
@@ -573,7 +642,7 @@ header {
   <div class="modal">
     <div style="font-size:40px">✅</div>
     <h3 id="successTitle">Payment Successful!</h3>
-    <p id="successText">Your summary PDF is ready to download to your phone.</p>
+    <p id="successText">Your summary PDF is ready to download to your device.</p>
     <a id="downloadLink" href="#" class="modal-dl">Download PDF</a>
     <button type="button" class="modal-close" onclick="closeModal()">Close</button>
   </div>
@@ -629,7 +698,7 @@ async function checkRepositoryAvailability(code) {
         <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
       </div>
       <div class="status-desc">
-        <strong>${escapeHtml(code)}</strong> summary is available. Pay <strong>₦1,000</strong> via Paystack to download your PDF.
+        <strong>${escapeHtml(code)}</strong> summary is available. Complete payment of <strong>₦1,000</strong> via Paystack to download your PDF.
       </div>
       <button type="button" class="buy-now-btn" onclick="payForSummary('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
         Pay ₦1,000 to Buy
@@ -644,7 +713,7 @@ async function checkRepositoryAvailability(code) {
         <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
       </div>
       <div class="status-desc">
-        <strong>${escapeHtml(code)}</strong> summary is not available in the repository right now. Contact us on WhatsApp.
+        <strong>${escapeHtml(code)}</strong> summary is not currently listed in the repository. Reach out on WhatsApp to request it.
       </div>
       <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
         Contact Us on WhatsApp
@@ -673,7 +742,7 @@ function triggerDownload(code, fileUrl) {
   const downloadUrl = `${fileUrl}?download=${encodeURIComponent(fileName)}`;
 
   document.getElementById("successTitle").textContent = `${code} - Payment Successful!`;
-  document.getElementById("successText").textContent = `Downloading ${fileName} to your phone...`;
+  document.getElementById("successText").textContent = `Downloading ${fileName} to your device...`;
   const dlLink = document.getElementById("downloadLink");
   dlLink.href = downloadUrl;
   dlLink.download = fileName;
@@ -703,6 +772,7 @@ function escapeAttr(str) {
 </script>
 </body>
 </html>
+
 
 
 
