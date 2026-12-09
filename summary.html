@@ -135,54 +135,6 @@ header {
   padding: 18px 4% 64px;
 }
 
-.top-bar-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.back-link-card {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  text-decoration: none;
-  color: var(--dark);
-  background: var(--card);
-  border: 1px solid var(--border);
-  padding: 8px 14px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 800;
-  box-shadow: 0 2px 8px rgba(14, 30, 20, 0.03);
-  transition: border-color 0.15s ease, color 0.15s ease;
-}
-
-.back-link-card:hover {
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.card-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.card-home-link {
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--green);
-}
-
-.card-home-link:hover {
-  text-decoration: underline;
-}
-
 .ad-slot {
   margin: 14px 0;
   text-align: center;
@@ -214,6 +166,7 @@ header {
   font-weight: 800;
   padding: 4px 10px;
   border-radius: 100px;
+  margin-bottom: 10px;
 }
 
 .checker-card h2 {
@@ -564,10 +517,6 @@ header {
 
 <main class="container">
 
-  <div class="top-bar-nav">
-    <a href="index.html" class="back-link-card">← Back to Home Page</a>
-  </div>
-
   <div class="ad-slot">
     <div class="ad-caption">Ad</div>
     <div style="min-height:90px;display:grid;place-items:center">
@@ -579,10 +528,7 @@ header {
   </div>
 
   <section class="checker-card">
-    <div class="card-top-row">
-      <span class="badge-top">MR C ACADEMY • ₦1,000</span>
-      <a href="index.html" class="card-home-link">← Back to Home</a>
-    </div>
+    <span class="badge-top">MR C ACADEMY • ₦1,000</span>
     <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
     <p class="checker-sub">
       Enter your course code to check live availability in our repository. Available summaries unlock for immediate PDF download at ₦1,000.
@@ -615,7 +561,7 @@ header {
         onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';"
       >
       <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">
-        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root[span_2](start_span)[span_2](end_span).
+        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root[span_1](start_span)[span_1](end_span).
       </p>
     </div>
   </section>
@@ -772,6 +718,7 @@ function escapeAttr(str) {
 </script>
 </body>
 </html>
+
 
 
 
