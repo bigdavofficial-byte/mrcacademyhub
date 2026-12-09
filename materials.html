@@ -802,4 +802,155 @@ function openPdf(code, title) {
   dl.href = link;
   dl.textContent = "Download";
   document.getElementById("vFrame").src = link;
-  documen
+  document.getElementById("viewer").classList.add("show");
+}
+
+function closeViewer() {
+  document.getElementById("viewer").classList.remove("show");
+  document.getElementById("vFrame").src = "";
+}
+
+const coursesData = [
+  ["GST101","Use of English I","General Studies","100L"],
+  ["GST102","Use of English II","General Studies","100L"],
+  ["GST103","Computer Fundamentals","General Studies","100L"],
+  ["GST104","Use of Library","General Studies","100L"],
+  ["GST105","History and Philosophy of Science","General Studies","100L"],
+  ["GST107","Good Study Guide","General Studies","100L"],
+  ["GST201","Nigerian Peoples and Culture","General Studies","200L"],
+  ["GST202","Media and African Culture","General Studies","200L"],
+  ["GST203","Philosophy and Logic","General Studies","200L"],
+  ["GST204","Entrepreneurship","General Studies","200L"],
+  ["GST301","Business Creation","General Studies","300L"],
+  ["GST302","Business Plan","General Studies","300L"],
+  ["CIT101","Intro to Computer Science","Computing","100L"],
+  ["CIT102","Intro to Programming","Computing","100L"],
+  ["CIT212","System Analysis and Design","Computing","200L"],
+  ["CIT344","Software Engineering","Computing","300L"],
+  ["PAD101","Intro to Public Administration","Management Sciences","100L"],
+  ["NSC101","Human Biology I","Health Sciences","100L"],
+  ["BFN101","Intro to Banking and Finance","Management Sciences","100L"],
+  ["ACC101","Principles of Accounting I","Management Sciences","100L"],
+  ["BUS101","Intro to Business","Management Sciences","100L"],
+  ["ECO101","Principles of Economics I","Social Sciences","100L"],
+  ["EDU101","Intro to Education","Education","100L"],
+  ["LAW101","Intro to Law I","Law","100L"],
+  ["BIO101","General Biology I","Sciences","100L"],
+  ["AGR101","Intro to Agriculture","Agricultural Sciences","100L"]
+];
+
+let courses = coursesData.map(x => ({ c: x[0], t: x[1], f: x[2], l: x[3] }));
+
+const extraPrefixes = ["PAD","NSC","BFN","ACC","BUS","ECO","EDU","LAW","BIO","CHM","PHY","MTH","CSS","CIT","ENT","AEM","AGR","POL","SOC","PHS"];
+extraPrefixes.forEach(pre => {
+  for (let i = 1; i <= 20; i++) {
+    const code = `${pre}${100 + i}`;
+    if (!courses.find(a => a.c === code)) {
+      const fac =
+        pre === "CIT" ? "Computing" :
+        ["PAD","BFN","ACC","BUS","ENT"].includes(pre) ? "Management Sciences" :
+        ["NSC","PHS"].includes(pre) ? "Health Sciences" :
+        pre === "LAW" ? "Law" :
+        pre === "EDU" ? "Education" :
+        ["AGR","AEM"].includes(pre) ? "Agricultural Sciences" :
+        ["ECO","POL","SOC"].includes(pre) ? "Social Sciences" : "Sciences";
+      courses.push({ c: code, t: `${code} Course Material - NOUN`, f: fac, l: "100L" });
+    }
+  }
+});
+
+courses = courses.slice(0, 620);
+let shown = 48;
+
+function loadMore() {
+  shown += 48;
+  render();
+}
+
+function showAllFaculties() {
+  const box = document.getElementById("fallbackBox");
+  document.getElementById("fallbackTitle").textContent = "Official NOUN Faculty Courseware Portals";
+  document.getElementById("fallbackDesc").textContent = "Choose a faculty below to browse and download NOUN course materials directly:";
+  box.classList.add("show");
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function render() {
+  const qRaw = document.getElementById("q").value.trim();
+  const q = qRaw.toLowerCase();
+  const fac = document.getElementById("fac").value;
+  const lev = document.getElementById("lev").value;
+
+  let filtered = courses.filter(x =>
+    (x.c.toLowerCase().includes(q) || x.t.toLowerCase().includes(q)) &&
+    (fac === "" || x.f === fac) &&
+    (lev === "" || x.l === lev)
+  );
+
+  const isSearching = q !== "" || fac !== "" || lev !== "";
+  const fallbackBox = document.getElementById("fallbackBox");
+
+  if (qRaw) {
+    const msg = encodeURIComponent(`Hi Mr C, I need the ${qRaw.toUpperCase()} course material. Please assist.`);
+    document.getElementById("waRequestBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  } else {
+    document.getElementById("waRequestBtn").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hi Mr C, I need assistance finding a NOUN course material.")}`;
+  }
+
+  if (isSearching && filtered.length === 0) {
+    document.getElementById("fallbackTitle").textContent = `"${escapeHtml(qRaw.toUpperCase())}" Not in Direct List — Use NOUN Faculty Courseware`;
+    document.getElementById("fallbackDesc").textContent = "Open your faculty courseware link below to search and download directly from NOUN:";
+    fallbackBox.classList.add("show");
+  } else if (isSearching && qRaw) {
+    document.getElementById("fallbackTitle").textContent = `Also Need Another ${qRaw.toUpperCase()} / Faculty File? Use NOUN Portals`;
+    document.getElementById("fallbackDesc").textContent = "If you need an additional course material not listed below, open your faculty page directly:";
+    fallbackBox.classList.add("show");
+  } else if (!isSearching) {
+    fallbackBox.classList.remove("show");
+  }
+
+  if (!isSearching) {
+    filtered = filtered.slice(0, shown);
+  } else {
+    filtered = filtered.slice(0, 120);
+  }
+
+  document.getElementById("count").textContent = `${filtered.length} shown of ${courses.length} cataloged courses`;
+
+  const g = document.getElementById("grid");
+  g.innerHTML = "";
+
+  filtered.forEach(o => {
+    const link = getExactChromeLink(o.c);
+    const safeTitle = o.t.replace(/'/g, "");
+    g.innerHTML += `
+      <div class="card">
+        <div>
+          <div class="card-top">
+            <span class="code-pill">${escapeHtml(o.c)}</span>
+            <span class="avail-pill">Direct PDF</span>
+          </div>
+          <h3>${escapeHtml(o.t)}</h3>
+          <div class="card-meta">${escapeHtml(o.f)} • ${escapeHtml(o.l)}</div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-green" onclick="openPdf('${escapeHtml(o.c)}','${escapeHtml(safeTitle)}')">View</button>
+          <a class="btn btn-out" href="${link}" target="_blank" rel="noopener">Download</a>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("loadMore").style.display =
+    (isSearching || filtered.length >= courses.length) ? "none" : "inline-block";
+}
+
+render();
+</script>
+</body>
+</html>
+
