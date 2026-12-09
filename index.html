@@ -80,6 +80,9 @@ header {
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .logo-circle img {
@@ -163,6 +166,7 @@ header {
   font-weight: 700;
   font-size: 12px;
   text-decoration: none;
+  cursor: pointer;
   transition: all 0.2s;
 }
 
@@ -474,10 +478,10 @@ header {
 }
 
 .author-badge {
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: var(--dark);
+  background: var(--green);
   color: #FFFFFF;
   font-size: 10px;
   font-weight: 800;
@@ -485,6 +489,14 @@ header {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  overflow: hidden;
+}
+
+.author-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
 }
 
 .author-badge.student {
@@ -618,24 +630,24 @@ header {
   animation: popIn 0.2s ease;
 }
 
-/* HIGH-PRECISION FEECHECKER SURFACE (ZUCKERBERG CLARITY + MUSK SPEED) */
-.feechecka-surface {
+/* HIGH-PRECISION FEE CHECKER SURFACE */
+.feechecker-surface {
   background: #0A140E;
   color: #F4F8F5;
   border: 1px solid #1E3327;
   max-width: 450px;
 }
 
-.feechecka-surface .modal-head {
+.feechecker-surface .modal-head {
   border-bottom-color: #1E3327;
 }
 
-.feechecka-surface .modal-head h3 {
+.feechecker-surface .modal-head h3 {
   color: #FFFFFF;
   letter-spacing: -0.3px;
 }
 
-.feechecka-surface .close-x {
+.feechecker-surface .close-x {
   background: #16261D;
   color: #DCE9E0;
 }
@@ -802,6 +814,49 @@ header {
   color: var(--muted);
 }
 
+/* ACCOUNT BAR & TABS */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #F1F4F2;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.auth-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--green);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.signed-in-banner {
+  background: var(--green-light);
+  border: 1px solid #C6DEC9;
+  color: var(--green);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 /* FORM INPUTS & TOOL BOXES INSIDE MODALS */
 .field-label {
   display: block;
@@ -931,13 +986,13 @@ header {
 <header>
   <a href="index.html" class="brand-wrap">
     <div class="logo-circle">
-      <img src="logo.png" alt="Mr C Academy Hub Logo">
+      <img src="logo.png" alt="Mr C Academy Hub Logo" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
     </div>
     <div class="brand-info">
       <h1>Mr C Academy Hub</h1>
       <div class="brand-sub">
         <span class="mini-avatar" id="user-initial">S</span>
-        <span id="greeting-text">Hi, Student</span>
+        <span id="greeting-text">Guest</span>
       </div>
     </div>
   </a>
@@ -947,7 +1002,7 @@ header {
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span class="notif-dot"></span>
     </button>
-    <a href="#" class="signin-pill" id="header-login-btn" onclick="openGlobalLogin(); return false;">Sign In</a>
+    <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
     <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
     </button>
@@ -1068,7 +1123,7 @@ header {
 
     <div id="feed-container">
       <div class="empty-feed" id="empty-feed-msg">
-        No posts yet. Tap <strong>+ Add post</strong> to publish an update, or your Blogger posts from <strong>mrcacademyhub.blogspot.com</strong> will appear here automatically.
+        No posts yet. Sign in and tap <strong>+ Add post</strong> to publish an update, or your Blogger posts from <strong>mrcacademyhub.blogspot.com</strong> will appear here automatically.
       </div>
     </div>
   </section>
@@ -1077,23 +1132,21 @@ header {
 
 <!-- FLOATING VERTICAL STACK: + ADD POST, TELEGRAM CHANNEL, WHATSAPP CHANNEL -->
 <div class="floating-stack">
-  <button class="float-item" onclick="openModal('composer-modal')" aria-label="Add Post">
+  <button class="float-item" onclick="openComposerForUser()" aria-label="Add Post">
     <div class="float-circle post-btn">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </div>
     <span class="float-text">Add post</span>
   </button>
 
-  <!-- REPLACE href WITH YOUR EXACT TELEGRAM CHANNEL LINK -->
-  <a href="https://t.me/mrcacademyhub" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+  <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
     <span class="float-text">Telegram<br>channel</span>
   </a>
 
-  <!-- REPLACE href WITH YOUR EXACT WHATSAPP CHANNEL LINK -->
-  <a href="https://whatsapp.com/channel/0029VaYourChannelLink" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+  <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
     <div class="float-circle wa-btn">
       <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
@@ -1109,13 +1162,13 @@ header {
   </a>
   <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-    <span>Check Fee</span>
+    <span>Fee Checker</span>
   </a>
   <a href="#" onclick="openModal('waec-modal'); return false;" class="tab-link">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
     <span>WAEC Result</span>
   </a>
-  <a href="#" onclick="openGlobalLogin(); return false;" class="tab-link">
+  <a href="#" onclick="openAccountModal(); return false;" class="tab-link">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     <span>Account</span>
   </a>
@@ -1155,19 +1208,19 @@ header {
   </div>
 </div>
 
-<!-- MODAL 3: + ADD POST COMPOSER -->
+<!-- MODAL 3: + ADD POST COMPOSER (USES SIGNED-IN ACCOUNT AUTOMATICALLY) -->
 <div class="modal-overlay" id="composer-modal">
   <div class="modal-box">
     <div class="modal-head">
       <h3>Create a Post</h3>
       <button class="close-x" onclick="closeModal('composer-modal')">×</button>
     </div>
-    <input type="text" id="post-author" class="field-input" placeholder="Your Name">
+    <div id="composer-account-info" class="signed-in-banner"></div>
     <select id="post-category" class="field-select">
       <option value="Post">Post</option>
       <option value="Question">Question</option>
       <option value="Update">Update</option>
-      <option value="Admin">Admin</option>
+      <option value="Admin">Admin (Mr C Academy Hub)</option>
     </select>
     <input type="text" id="post-headline" class="field-input" placeholder="Title or Topic">
     <textarea id="post-content" class="field-textarea" rows="3" placeholder="Write your post..."></textarea>
@@ -1175,7 +1228,7 @@ header {
   </div>
 </div>
 
-<!-- MODAL 4: COMMENTS & REPLIES -->
+<!-- MODAL 4: COMMENTS & REPLIES (USES SIGNED-IN ACCOUNT AUTOMATICALLY) -->
 <div class="modal-overlay" id="comment-modal">
   <div class="modal-box">
     <div class="modal-head">
@@ -1183,7 +1236,7 @@ header {
       <button class="close-x" onclick="closeModal('comment-modal')">×</button>
     </div>
     <div id="comment-thread" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
-    <input type="text" id="reply-name" class="field-input" placeholder="Your Name">
+    <div id="comment-account-bar" class="signed-in-banner" style="padding:8px 10px;margin-bottom:8px;"></div>
     <div style="display:flex;gap:8px;">
       <input type="text" id="reply-text" class="field-input" style="margin-bottom:0;" placeholder="Write a comment...">
       <button class="primary-btn" style="width:auto;padding:0 16px;" onclick="submitReply()">Post</button>
@@ -1191,14 +1244,14 @@ header {
   </div>
 </div>
 
-<!-- MODAL 5: FEECHECKER DIRECT LAUNCHER -->
+<!-- MODAL 5: FEE CHECKER DIRECT LAUNCHER -->
 <div class="modal-overlay" id="fee-modal">
-  <div class="modal-box feechecka-surface">
+  <div class="modal-box feechecker-surface">
     <div class="modal-head">
-      <h3>Feechecka</h3>
+      <h3>Fee Checker</h3>
       <button class="close-x" onclick="closeModal('fee-modal')">×</button>
     </div>
-    <div class="fc-tag">● Direct Checker Router</div>
+    <div class="fc-tag">● Direct Fee Checker Router</div>
     <p class="fc-lead">
       Zero clutter. Pick a checker below and jump straight to the tool.
     </p>
@@ -1211,7 +1264,7 @@ header {
       <span style="font-size:16px;font-weight:800;">↗</span>
     </a>
 
-    <div class="fc-section-label">All Checker Endpoints</div>
+    <div class="fc-section-label">All Fee Checker Endpoints</div>
 
     <a href="https://nounstudent.com/fee-check/" target="_blank" rel="noopener" class="fc-link-card">
       <div>
@@ -1299,7 +1352,7 @@ header {
     <div class="menu-stack">
       <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, Materials, Projects, Portals</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result Checker<small>Check result or prepare SMS / PIN</small></div><span>→</span></a>
-      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Feechecka<small>Direct fee checker links</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Fee Checker<small>Direct fee checker links</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
     </div>
   </div>
@@ -1316,13 +1369,197 @@ header {
   </div>
 </div>
 
-<script src="auth.js"></script>
+<!-- MODAL 9: STUDENT / MEMBER ACCOUNT (CREATE ACCOUNT & SIGN IN) -->
+<div class="modal-overlay" id="account-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Account</h3>
+      <button class="close-x" onclick="closeModal('account-modal')">×</button>
+    </div>
+    <div class="error-msg" id="auth-error"></div>
+
+    <div id="signed-in-profile" style="display:none;">
+      <div class="signed-in-banner">
+        <div>
+          <div id="profile-display-name" style="font-size:13.5px;"></div>
+          <div id="profile-display-meta" style="font-size:11px;font-weight:500;"></div>
+        </div>
+        <button type="button" class="signin-pill" onclick="signOutAccount()">Sign Out</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);">Your account is active. Your name is automatically attached whenever you publish a post or leave a comment.</p>
+    </div>
+
+    <div id="auth-forms-wrap">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <div id="signin-form">
+        <label class="field-label" for="login-email">Email or Full Name</label>
+        <input type="text" id="login-email" class="field-input" placeholder="e.g. student@noun.edu.ng or Your Name">
+        <label class="field-label" for="login-pass">Password</label>
+        <input type="password" id="login-pass" class="field-input" placeholder="Your password">
+        <button type="button" class="primary-btn" onclick="submitSignIn()">Sign In</button>
+      </div>
+
+      <div id="signup-form" style="display:none;">
+        <label class="field-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="field-input" placeholder="e.g. Adejare Oluwatosin">
+        <label class="field-label" for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" class="field-input" placeholder="e.g. name@example.com">
+        <label class="field-label" for="reg-dept">Department / Level (Optional)</label>
+        <input type="text" id="reg-dept" class="field-input" placeholder="e.g. Mass Comm • 300L">
+        <label class="field-label" for="reg-pass">Password</label>
+        <input type="password" id="reg-pass" class="field-input" placeholder="Create a password">
+        <button type="button" class="primary-btn" onclick="submitCreateAccount()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 // YOUR LINKED BLOGGER DOMAIN
 const BLOGGER_HOST = "mrcacademyhub.blogspot.com";
 
+const USERS_KEY = "mrc_hub_users_v1";
+const SESSION_KEY = "mrc_hub_session_v1";
+
 const commentsStore = {};
 let activePostId = "";
+let pendingActionAfterAuth = null;
+
+function getUsers() {
+  try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
+  catch { return []; }
+}
+
+function saveUsers(list) {
+  localStorage.setItem(USERS_KEY, JSON.stringify(list));
+}
+
+function getCurrentUser() {
+  try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+  catch { return null; }
+}
+
+function setCurrentUser(user) {
+  if (user) localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+  else localStorage.removeItem(SESSION_KEY);
+  syncAccountUI();
+}
+
+function syncAccountUI() {
+  const user = getCurrentUser();
+  const initialEl = document.getElementById("user-initial");
+  const greetEl = document.getElementById("greeting-text");
+  const hdrBtn = document.getElementById("header-login-btn");
+  const profileBox = document.getElementById("signed-in-profile");
+  const authForms = document.getElementById("auth-forms-wrap");
+
+  if (user && user.name) {
+    initialEl.textContent = user.name.trim().slice(0, 1).toUpperCase();
+    greetEl.textContent = user.name;
+    hdrBtn.textContent = "Account";
+    profileBox.style.display = "block";
+    authForms.style.display = "none";
+    document.getElementById("profile-display-name").textContent = user.name;
+    document.getElementById("profile-display-meta").textContent = user.dept || user.email || "Signed In";
+  } else {
+    initialEl.textContent = "S";
+    greetEl.textContent = "Guest";
+    hdrBtn.textContent = "Sign In";
+    profileBox.style.display = "none";
+    authForms.style.display = "block";
+  }
+}
+
+function openAccountModal(onSuccess) {
+  pendingActionAfterAuth = typeof onSuccess === "function" ? onSuccess : null;
+  document.getElementById("auth-error").style.display = "none";
+  syncAccountUI();
+  openModal("account-modal");
+}
+
+function switchAuthTab(mode) {
+  document.getElementById("auth-error").style.display = "none";
+  document.getElementById("tab-signin").classList.toggle("active", mode === "signin");
+  document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
+  document.getElementById("signin-form").style.display = mode === "signin" ? "block" : "none";
+  document.getElementById("signup-form").style.display = mode === "signup" ? "block" : "none";
+}
+
+function submitCreateAccount() {
+  const name = document.getElementById("reg-name").value.trim();
+  const email = document.getElementById("reg-email").value.trim();
+  const dept = document.getElementById("reg-dept").value.trim();
+  const pass = document.getElementById("reg-pass").value;
+  const errEl = document.getElementById("auth-error");
+
+  if (!name || !email || !pass) {
+    errEl.textContent = "Please enter your name, email, and password.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const users = getUsers();
+  const existing = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+  const account = {
+    name,
+    email: email.toLowerCase(),
+    dept,
+    pass
+  };
+
+  if (existing) {
+    Object.assign(existing, account);
+  } else {
+    users.push(account);
+  }
+  saveUsers(users);
+  setCurrentUser({ name: account.name, email: account.email, dept: account.dept });
+  closeModal("account-modal");
+  if (pendingActionAfterAuth) {
+    const fn = pendingActionAfterAuth;
+    pendingActionAfterAuth = null;
+    fn();
+  }
+}
+
+function submitSignIn() {
+  const identifier = document.getElementById("login-email").value.trim().toLowerCase();
+  const pass = document.getElementById("login-pass").value;
+  const errEl = document.getElementById("auth-error");
+
+  if (!identifier || !pass) {
+    errEl.textContent = "Please enter your email/name and password.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const users = getUsers();
+  const match = users.find(
+    u => (u.email.toLowerCase() === identifier || u.name.toLowerCase() === identifier) && u.pass === pass
+  );
+
+  if (!match) {
+    errEl.textContent = "Account not found or password incorrect. Switch to Create Account if you haven't registered yet.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  setCurrentUser({ name: match.name, email: match.email, dept: match.dept });
+  closeModal("account-modal");
+  if (pendingActionAfterAuth) {
+    const fn = pendingActionAfterAuth;
+    pendingActionAfterAuth = null;
+    fn();
+  }
+}
+
+function signOutAccount() {
+  setCurrentUser(null);
+}
 
 function openModal(id) {
   document.getElementById(id).style.display = "flex";
@@ -1333,12 +1570,17 @@ function closeModal(id) {
   document.getElementById(id).style.display = "none";
 }
 
-function openGlobalLogin() {
-  if (typeof openLoginModal === "function") {
-    openLoginModal();
-  } else {
-    alert("Account & Sign In modal loading via auth.js");
+function openComposerForUser() {
+  const user = getCurrentUser();
+  if (!user) {
+    openAccountModal(() => openComposerForUser());
+    return;
   }
+  document.getElementById("composer-account-info").innerHTML = `
+    <span>Posting as <strong>${escapeHtml(user.name)}</strong></span>
+    <button type="button" class="signin-pill" onclick="closeModal('composer-modal'); openAccountModal();">Switch</button>
+  `;
+  openModal("composer-modal");
 }
 
 function removeEmptyState() {
@@ -1350,8 +1592,12 @@ function createPostElement({ id, author, category, timeText, title, body, url, l
   removeEmptyState();
   if (!commentsStore[id]) commentsStore[id] = [];
 
-  const initials = (author || "M").trim().slice(0, 2).toUpperCase();
   const isAdmin = category === "Admin" || category === "Blog";
+  const displayAuthor = isAdmin ? "Mr C Academy Hub" : author;
+  const badgeHtml = isAdmin
+    ? `<img src="logo.png" alt="Mr C Academy Hub" onerror="this.remove(); this.parentElement.textContent='MC';">`
+    : escapeHtml((displayAuthor || "S").trim().slice(0, 2).toUpperCase());
+
   const safeTitle = url
     ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`
     : escapeHtml(title);
@@ -1361,9 +1607,9 @@ function createPostElement({ id, author, category, timeText, title, body, url, l
   article.setAttribute("data-post-id", id);
   article.innerHTML = `
     <div class="post-top">
-      <div class="author-badge ${isAdmin ? "" : "student"}">${initials}</div>
+      <div class="author-badge ${isAdmin ? "" : "student"}">${badgeHtml}</div>
       <div class="author-meta">
-        ${escapeHtml(author)} <span class="verified-tag">${escapeHtml(category)}</span> <span>• ${escapeHtml(timeText)}</span>
+        ${escapeHtml(displayAuthor)} <span class="verified-tag">${escapeHtml(category)}</span> <span>• ${escapeHtml(timeText)}</span>
       </div>
     </div>
     <h4 class="post-title">${safeTitle}</h4>
@@ -1378,7 +1624,13 @@ function createPostElement({ id, author, category, timeText, title, body, url, l
 }
 
 function publishPost() {
-  const author = document.getElementById("post-author").value.trim() || "Member";
+  const user = getCurrentUser();
+  if (!user) {
+    closeModal("composer-modal");
+    openAccountModal(() => openComposerForUser());
+    return;
+  }
+
   const category = document.getElementById("post-category").value;
   const headline = document.getElementById("post-headline").value.trim();
   const content = document.getElementById("post-content").value.trim();
@@ -1391,7 +1643,7 @@ function publishPost() {
   const newId = "post-" + Date.now();
   const el = createPostElement({
     id: newId,
-    author,
+    author: user.name,
     category,
     timeText: "Just now",
     title: headline,
@@ -1424,7 +1676,24 @@ function openCommentModal(postId, title) {
   activePostId = postId;
   document.getElementById("comment-modal-title").textContent = title;
   renderComments();
+  syncCommentAccountBar();
   openModal("comment-modal");
+}
+
+function syncCommentAccountBar() {
+  const user = getCurrentUser();
+  const bar = document.getElementById("comment-account-bar");
+  if (user) {
+    bar.innerHTML = `
+      <span>Commenting as <strong>${escapeHtml(user.name)}</strong></span>
+      <button type="button" class="signin-pill" onclick="closeModal('comment-modal'); openAccountModal();">Account</button>
+    `;
+  } else {
+    bar.innerHTML = `
+      <span>Sign in to comment with your account</span>
+      <button type="button" class="signin-pill" onclick="closeModal('comment-modal'); openAccountModal(() => openCommentModal(activePostId, document.getElementById('comment-modal-title').textContent));">Sign In</button>
+    `;
+  }
 }
 
 function renderComments() {
@@ -1450,12 +1719,18 @@ function likeComment(idx) {
 }
 
 function submitReply() {
-  const name = document.getElementById("reply-name").value.trim() || "Reader";
+  const user = getCurrentUser();
+  if (!user) {
+    closeModal("comment-modal");
+    openAccountModal(() => openCommentModal(activePostId, document.getElementById("comment-modal-title").textContent));
+    return;
+  }
+
   const text = document.getElementById("reply-text").value.trim();
   if (!text) return;
 
   if (!commentsStore[activePostId]) commentsStore[activePostId] = [];
-  commentsStore[activePostId].push({ author: name, text, likes: 0 });
+  commentsStore[activePostId].push({ author: user.name, text, likes: 0 });
 
   const countEl = document.querySelector(`[data-post-id="${activePostId}"] .c-num`);
   if (countEl) countEl.textContent = commentsStore[activePostId].length;
@@ -1543,7 +1818,7 @@ window.loadBloggerPosts = function(data) {
     const rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || "";
     const plainText = rawHtml.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
     const excerpt = plainText.length > 170 ? plainText.slice(0, 170) + "..." : plainText;
-    const author = (entry.author && entry.author[0] && entry.author[0].name && entry.author[0].name.$t) || "Mr C Blog";
+    const author = "Mr C Academy Hub";
     const linkObj = (entry.link || []).find(l => l.rel === "alternate");
     const postUrl = linkObj ? linkObj.href : "";
     const dateStr = entry.published && entry.published.$t ? new Date(entry.published.$t).toLocaleDateString() : "Blog";
@@ -1582,11 +1857,14 @@ window.addEventListener("click", (e) => {
     e.target.style.display = "none";
   }
 });
+
+syncAccountUI();
 </script>
 
 <!-- BANNER 2 - BOTTOM AD -->
 <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
 </body>
 </html>
+
 
 
