@@ -4,118 +4,1263 @@
 <link rel="icon" href="logo.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mr C Academy Hub - Your #1 NOUN Success Partner</title>
+<meta name="theme-color" content="#0B4D2A">
+<title>Mr C Academy Hub - Your #1 NOUN & Tech Success Partner</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#0B4D2A;--dark:#0E1E14}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-html,body{width:100%;overflow-x:hidden}
-body{background:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid #f0f0f0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green);font-size:18px;line-height:1;text-decoration:none}
-.logo img{width:48px;height:48px;border-radius:12px;background:#f6f6f6;object-fit:contain}
-nav{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-nav a{text-decoration:none;color:#444;font-size:13px;font-weight:600}
-.login{border:1.5px solid var(--green);padding:8px 20px;border-radius:100px;color:var(--green);font-weight:700;text-decoration:none}
-.hero{padding:40px 6% 60px;background:radial-gradient(120% 120% at 0% 0%,#E9F5EC 0%,#F6FFF2 40%,#FFF9E5 100%);display:grid;grid-template-columns:1.1fr 0.9fr;align-items:center;gap:30px;width:100%}
-.hero h1{font-size:52px;line-height:1.05;color:var(--dark);letter-spacing:-1.5px}
-.hero h1 span{color:var(--green)}
-.hero p{margin:16px 0 26px;color:#5a6d5e;font-size:17px;max-width:480px}
-.btn{padding:15px 26px;border-radius:100px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:10px}
-.btn-wa{background:var(--green);color:#fff}
-.btn-quiz{background:#fff;border:1.5px solid #0B4D2A;color:#0B4D2A}
-.trust{display:flex;gap:20px;justify-content:center;padding:14px;background:#0E1E14;color:#D6E8D8;font-size:13px;flex-wrap:wrap;width:100%}
-.section{padding:40px 6%;width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;width:100%}
-.card-premium{background:#fff;border:1px solid #EEF2EF;border-radius:20px;padding:22px;display:block;text-decoration:none;color:inherit}
-.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
-.badge{margin-top:14px;display:inline-block;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:700;border:1px solid #e0e0e0}
-.badge-free{background:#E8F5E9;color:var(--green);border-color:#C8E6C9}
-.badge-action{background:#111;color:#fff}
-.img-box{width:100%;height:420px;background:radial-gradient(circle at 30% 20%, #E8F9E9 0%, #FFF7CC 70%);border-radius:32px;display:grid;place-items:center}
-footer{width:100%;background:#0E1E14;color:#C8D9CA;padding:60px 6% 25px;margin-top:40px}
-.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:30px;width:100%}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero h1{font-size:32px}.footer-grid{grid-template-columns:1fr 1fr}.img-box{height:300px}}
-@media(max-width:600px){.footer-grid{grid-template-columns:1fr} nav{display:none}}
+:root {
+  --green: #0B4D2A;
+  --green-mid: #12693B;
+  --green-light: #EBF5EE;
+  --dark: #0E1E14;
+  --bg-cream: #F7F8F4;
+  --card-bg: #FFFFFF;
+  --border: #E3EAE5;
+  --muted: #5C6F62;
+  --tg-blue: #229ED9;
+  --wa-green: #25D366;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-cream);
+  color: var(--dark);
+}
+
+body {
+  padding-bottom: 84px;
+}
+
+/* TOP AD BANNER */
+.top-ad {
+  text-align: center;
+  padding: 8px 0;
+  background: #F1F3F0;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
+}
+
+.brand-info h1 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.mini-avatar {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: var(--green-light);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DC2626;
+}
+
+.signin-pill {
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 100px;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.signin-pill:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 14px 4% 20px;
+}
+
+/* SOCIAL PROOF BAR */
+.proof-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(14, 30, 20, 0.02);
+}
+
+.proof-card p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}
+
+/* DUAL DARK GREEN CARDS */
+.dual-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.academy-card {
+  background: linear-gradient(155deg, #0D5931 0%, #093E22 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 185px;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(11, 77, 42, 0.16);
+}
+
+.academy-card.tech-variant {
+  background: linear-gradient(155deg, #094425 0%, #052916 100%);
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #B7DFC5;
+}
+
+.dots-trigger {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.dots-trigger:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.academy-card h2 {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.academy-card p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #D4ECDC;
+  margin-bottom: 12px;
+}
+
+.card-tap-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #B7DFC5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* SECTION HEADINGS */
+.sec-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+/* 4x2 SQUARE BENTO GRID */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.bento-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px 6px 11px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.bento-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 4px 12px rgba(11, 77, 42, 0.08);
+}
+
+.bento-svg {
+  width: 26px;
+  height: 26px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+.bento-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: #F1F4F2;
+  color: var(--muted);
+}
+
+.bento-pill.green-tint {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+/* FLOATING VERTICAL STACK: + ADD POST, TELEGRAM, WHATSAPP */
+.floating-stack {
+  position: fixed;
+  right: 14px;
+  bottom: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 950;
+}
+
+.float-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.float-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.float-item:hover .float-circle {
+  transform: scale(1.07);
+}
+
+.float-circle.post-btn {
+  background: var(--green);
+}
+
+.float-circle.tg-btn {
+  background: var(--tg-blue);
+}
+
+.float-circle.wa-btn {
+  background: var(--wa-green);
+}
+
+.float-text {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--dark);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-top: 3px;
+  text-align: center;
+  line-height: 1.15;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* LATEST UPDATES & STUDENT FEED */
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.feed-header h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.feed-filter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.post-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 12px;
+  padding-right: 68px; /* keeps text clear of floating circles on mobile */
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.author-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.author-badge.student {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.author-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.author-meta span {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.verified-tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-left: 4px;
+}
+
+.post-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 5px;
+  line-height: 1.35;
+}
+
+.post-body {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 9px;
+  border-top: 1px solid #F1F4F2;
+}
+
+.p-act-btn {
+  background: none;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.p-act-btn:hover, .p-act-btn.liked {
+  color: #DC2626;
+}
+
+/* BOTTOM NAVIGATION BAR */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 0 10px;
+  z-index: 1000;
+}
+
+.tab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-link.active {
+  color: var(--green);
+}
+
+/* MODALS */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 30, 20, 0.55);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 400px;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.close-x {
+  background: #F1F4F2;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+.menu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.15s;
+}
+
+.menu-link:hover {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.menu-link small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* FORM INPUTS INSIDE MODALS */
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--green);
+}
+
+.primary-btn {
+  width: 100%;
+  background: var(--green);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #083B20;
+}
+
+/* COMMENT ITEMS */
+.comment-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #F1F4F2;
+  font-size: 12.5px;
+}
+
+.comment-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.c-like-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .post-card {
+    padding-right: 16px;
+  }
+  .floating-stack {
+    right: 28px;
+  }
+}
 </style>
 </head>
 <body>
-<!-- BANNER 1 - TOP -->
-<div style="text-align:center; padding:10px 0; background:#f5f5f5; width:100%;">
-<script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
-<script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
+
+<!-- BANNER 1 - TOP AD -->
+<div class="top-ad">
+  <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+  <script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
 </div>
 
+<!-- HEADER WITH YOUR PERSONAL LOGO.PNG -->
 <header>
-<a href="index.html" class="logo"><img src="logo.png" alt="logo"><div>Mr C Academy<br>Hub</div></a>
-<nav>
-<a href="index.html">Home</a>
-<a href="tma.html">TMA</a>
-<a href="quiz.html">Quiz</a>
-<a href="past-questions.html">Past Questions</a>
-<a href="materials.html">Materials</a>
-<a href="summary.html">Summaries</a>
-<a href="project.html">Project</a>
-<a href="resources.html">Resources</a>
-<a href="#" class="login" onclick="openGlobalLogin(); return false;">Login</a>
-</nav>
+  <a href="index.html" class="brand-wrap">
+    <div class="logo-circle">
+      <img src="logo.png" alt="Mr C Academy Hub Logo">
+    </div>
+    <div class="brand-info">
+      <h1>Mr C Academy Hub</h1>
+      <div class="brand-sub">
+        <span class="mini-avatar" id="user-initial">S</span>
+        <span id="greeting-text">Hi, Student</span>
+      </div>
+    </div>
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-btn" title="Notifications" onclick="openModal('notif-modal')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </button>
+    <a href="#" class="signin-pill" id="header-login-btn" onclick="openGlobalLogin(); return false;">Sign In</a>
+    <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+    </button>
+  </div>
 </header>
 
-<section class="hero">
-<div>
-<h1>Your #1 <span>NOUN</span><br>Success Partner</h1>
-<p>Join 10,000+ smart NOUN students using Mr C Academy Hub to pass TMA, Quiz, Exams & Project — faster and easier.</p>
-<div style="display:flex;gap:14px;flex-wrap:wrap">
-<a class="btn btn-wa" href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20want%20to%20book%20for%20TMA%20Assistance">
-<svg width="20" height="20" viewBox="0 0 448 512" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> Book TMA Assistance
-</a>
-<a class="btn btn-quiz" href="quiz.html">Try 5 Free Questions →</a>
-</div>
-</div>
-<div><div class="img-box"><div style="text-align:center;padding:20px"><div style="font-size:80px">👨‍🎓</div><div style="font-size:24px;font-weight:800;color:#0B4D2A;margin-top:10px">10,000+<br>NOUN Students</div></div></div></div>
-</section>
+<main class="container">
 
-<div class="trust"><span>✓ Trusted by 10,000+ NOUN Students</span><span>★ 4.8/5 Average Rating</span><span>◍ 24/7 Support on WhatsApp</span></div>
+  <!-- JOIN THOUSANDS SOCIAL PROOF BAR -->
+  <div class="proof-card">
+    <p>Join 10,000+ Students &amp; Professionals Advancing at Mr C Academy Hub</p>
+    <span class="live-dot" title="Active Now"></span>
+  </div>
 
-<section class="section"><div class="grid">
-<a href="tma.html" class="card-premium"><div class="top"><div class="ic" style="background:#DCF8C6">📝</div><h3>TMA Assistance</h3></div><p style="color:#666;font-size:14px">Book us for your TMA assistance.</p><span class="badge badge-action">Book Now</span></a>
-<a href="quiz.html" class="card-premium"><div class="top"><div class="ic" style="background:#FFF3C4">🎯</div><h3>CBT Quiz Practice</h3></div><p style="color:#666;font-size:14px">Attempt 5 free questions.</p><span class="badge badge-action">Try Free</span></a>
-<a href="past-questions.html" class="card-premium"><div class="top"><div class="ic" style="background:#E8F5E9">📁</div><h3>Past Questions</h3></div><p style="color:#666;font-size:14px">Original NOUN past questions 2015–2024.</p><span class="badge badge-free">FREE</span></a>
-<a href="materials.html" class="card-premium"><div class="top"><div class="ic" style="background:#E3F2FD">📚</div><h3>Course Materials</h3></div><p style="color:#666;font-size:14px">All NOUN e-courseware PDFs.</p><span class="badge badge-free">FREE</span></a>
-<a href="summary.html" class="card-premium"><div class="top"><div class="ic" style="background:#FFF3E0">📝</div><h3>Summaries</h3></div><p style="color:#666;font-size:14px">Premium 40+ pages summaries.</p><span class="badge">From ₦500</span></a>
-<a href="project.html" class="card-premium"><div class="top"><div class="ic" style="background:#F3E5F5">🎓</div><h3>Project Topics</h3></div><p style="color:#666;font-size:14px">Approved topics for your department.</p><span class="badge">100+ Topics</span></a>
-</div></section>
+  <!-- TWO FEATURE CARDS WITH THREE-DOT MENUS -->
+  <section class="dual-cards">
+    <!-- CARD 1: NOUN ACADEMY SUPPORT -->
+    <div class="academy-card">
+      <div>
+        <div class="card-top-row">
+          <span class="card-eyebrow">NOUN ACADEMY</span>
+          <button class="dots-trigger" onclick="openModal('noun-modal')" aria-label="NOUN Menu">⋮</button>
+        </div>
+        <h2>Get NOUN Academy Support</h2>
+        <p>TMA assistance, buy summaries, free course materials, past questions, and department project topics.</p>
+      </div>
+      <div class="card-tap-hint" onclick="openModal('noun-modal')">Tap ⋮ for menu options</div>
+    </div>
 
-<footer>
-<div class="footer-grid">
-<div>
-<div style="display:flex;align-items:center;gap:12px;font-weight:800;color:#fff;font-size:18px;margin-bottom:14px"><img src="logo.png" style="width:44px;height:44px;border-radius:12px;background:#fff"> Mr C Academy Hub</div>
-<p style="font-size:14px;line-height:1.6;color:#A8BEAB">Your #1 NOUN Success Partner. We help 10,000+ NOUN students pass TMA, Quizzes, Exams and Projects faster.</p>
+    <!-- CARD 2: TECH SERVICES -->
+    <div class="academy-card tech-variant">
+      <div>
+        <div class="card-top-row">
+          <span class="card-eyebrow">TECH SERVICES</span>
+          <button class="dots-trigger" onclick="openModal('tech-modal')" aria-label="Tech Services Menu">⋮</button>
+        </div>
+        <h2>Mr C Tech &amp; Digital Services</h2>
+        <p>Professional website &amp; app development, UI/UX graphic design, CV writing, typing, formatting, and technical support.</p>
+      </div>
+      <div class="card-tap-hint" onclick="openModal('tech-modal')">Tap ⋮ for service options</div>
+    </div>
+  </section>
+
+  <!-- 4x2 SQUARE BENTO BOXES -->
+  <h3 class="sec-title">Quick Services</h3>
+  <section class="bento-grid">
+    <a href="tma.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+      <span class="bento-name">TMA</span>
+      <span class="bento-pill green-tint">Assistance</span>
+    </a>
+
+    <a href="quiz.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+      </div>
+      <span class="bento-name">CBT Quiz</span>
+      <span class="bento-pill">5 Free</span>
+    </a>
+
+    <a href="summary.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <span class="bento-name">Summaries</span>
+      <span class="bento-pill green-tint">₦1,000</span>
+    </a>
+
+    <a href="past-questions.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <span class="bento-name">Past Qs</span>
+      <span class="bento-pill">FREE</span>
+    </a>
+
+    <a href="materials.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <span class="bento-name">Materials</span>
+      <span class="bento-pill">FREE</span>
+    </a>
+
+    <a href="project.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <span class="bento-name">Projects</span>
+      <span class="bento-pill">100+ Topics</span>
+    </a>
+
+    <a href="resources.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <span class="bento-name">NOUN Portals</span>
+      <span class="bento-pill">Links</span>
+    </a>
+
+    <a href="#" onclick="openModal('tech-modal'); return false;" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <span class="bento-name">Tech &amp; Web</span>
+      <span class="bento-pill green-tint">Hire Us</span>
+    </a>
+  </section>
+
+  <!-- LATEST NOUN UPDATES & STUDENT FEED -->
+  <section>
+    <div class="feed-header">
+      <h3>Latest NOUN Updates &amp; Student Feed</h3>
+      <span class="feed-filter">Live Board</span>
+    </div>
+
+    <div id="feed-container">
+      <!-- ADMIN PINNED POST 1 -->
+      <article class="post-card" data-post-id="post-1">
+        <div class="post-top">
+          <div class="author-badge">MC</div>
+          <div class="author-meta">
+            Mr C Admin <span class="verified-tag">Official</span> <span>• 2 hours ago</span>
+          </div>
+        </div>
+        <h4 class="post-title">How to Access &amp; Use 2026_1 Course Summaries For Revision</h4>
+        <p class="post-body">Get your exam-ready 40+ page summaries, past questions, and TMA solutions early. Tap Summaries above or message us directly on WhatsApp.</p>
+        <div class="post-actions">
+          <button class="p-act-btn" onclick="toggleLike(this)">♥ <span class="l-num">248</span> Likes</button>
+          <button class="p-act-btn" onclick="openCommentModal('post-1', '2026_1 Course Summaries')">💬 <span class="c-num">2</span> Comments</button>
+          <button class="p-act-btn" onclick="shareItem('How to Access & Use 2026_1 Course Summaries')">↗ Share</button>
+        </div>
+      </article>
+
+      <!-- STUDENT SAMPLE QUESTION POST 2 -->
+      <article class="post-card" data-post-id="post-2">
+        <div class="post-top">
+          <div class="author-badge student">AO</div>
+          <div class="author-meta">
+            Adejare O. <span>• 300L Student • 4 hours ago</span>
+          </div>
+        </div>
+        <h4 class="post-title">MAC 212 &amp; ENT 499 Study Group</h4>
+        <p class="post-body">Anyone writing MAC 212 or working on ENT 499 project formatting at Ikorodu Study Centre? Let's share tips below!</p>
+        <div class="post-actions">
+          <button class="p-act-btn" onclick="toggleLike(this)">♥ <span class="l-num">34</span> Likes</button>
+          <button class="p-act-btn" onclick="openCommentModal('post-2', 'MAC 212 & ENT 499 Study Group')">💬 <span class="c-num">1</span> Comments</button>
+          <button class="p-act-btn" onclick="shareItem('MAC 212 & ENT 499 Study Group')">↗ Share</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- FLOATING VERTICAL STACK: + ADD POST, TELEGRAM CHANNEL, WHATSAPP CHANNEL -->
+<div class="floating-stack">
+  <button class="float-item" onclick="openModal('composer-modal')" aria-label="Add Post">
+    <div class="float-circle post-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </div>
+    <span class="float-text">Add post</span>
+  </button>
+
+  <!-- REPLACE href WITH YOUR EXACT TELEGRAM CHANNEL LINK -->
+  <a href="https://t.me/mrcacademyhub" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+    <div class="float-circle tg-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </div>
+    <span class="float-text">Telegram<br>channel</span>
+  </a>
+
+  <!-- REPLACE href WITH YOUR EXACT WHATSAPP CHANNEL LINK -->
+  <a href="https://whatsapp.com/channel/0029VaYourChannelLink" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+    <div class="float-circle wa-btn">
+      <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </div>
+    <span class="float-text">WhatsApp<br>channel</span>
+  </a>
 </div>
-<div><h4 style="color:#fff;margin-bottom:16px">QUICK LINKS</h4><div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
-<a href="index.html" style="color:#A8BEAB;text-decoration:none">Home</a>
-<a href="tma.html" style="color:#A8BEAB;text-decoration:none">TMA Booking</a>
-<a href="quiz.html" style="color:#A8BEAB;text-decoration:none">Quiz</a>
-<a href="past-questions.html" style="color:#A8BEAB;text-decoration:none">Past Questions</a>
-</div></div>
-<div><h4 style="color:#fff;margin-bottom:16px">ACADEMICS</h4><div style="display:flex;flex-direction:column;gap:10px;font-size:14px">
-<a href="materials.html" style="color:#A8BEAB;text-decoration:none">Materials</a>
-<a href="summary.html" style="color:#A8BEAB;text-decoration:none">Summaries</a>
-<a href="project.html" style="color:#A8BEAB;text-decoration:none">Project</a>
-<a href="resources.html" style="color:#A8BEAB;text-decoration:none">Resources</a>
-</div></div>
-<div><h4 style="color:#fff;margin-bottom:16px">GET IN TOUCH</h4>
-<a href="https://wa.me/2349046023711?text=Hi%20Mr%20C" style="display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:12px 20px;border-radius:100px;text-decoration:none;font-weight:700;font-size:14px">
-<svg width="18" height="18" viewBox="0 0 448 512" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> Chat on WhatsApp
-</a>
+
+<!-- 4-TAB BOTTOM NAVIGATION BAR -->
+<nav class="bottom-nav">
+  <a href="index.html" class="tab-link active">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    <span>Check Fee</span>
+  </a>
+  <a href="#" onclick="openModal('waec-modal'); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    <span>WAEC Result</span>
+  </a>
+  <a href="#" onclick="openGlobalLogin(); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Account</span>
+  </a>
+</nav>
+
+<!-- MODAL 1: NOUN ACADEMY SUPPORT (⋮) -->
+<div class="modal-overlay" id="noun-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>NOUN Academy Support</h3>
+      <button class="close-x" onclick="closeModal('noun-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="tma.html" class="menu-link"><div>Book TMA Assistance<small>Fast, accurate semester TMA support</small></div><span>→</span></a>
+      <a href="summary.html" class="menu-link"><div>Buy Course Summary<small>40+ pages exam summaries (₦1,000)</small></div><span>→</span></a>
+      <a href="materials.html" class="menu-link"><div>Download Course Material<small>Free NOUN e-courseware PDFs</small></div><span>→</span></a>
+      <a href="past-questions.html" class="menu-link"><div>Download Past Questions<small>2015–2024 past exam papers (Free)</small></div><span>→</span></a>
+      <a href="project.html" class="menu-link"><div>Generate Project Topic<small>Approved department research topics</small></div><span>→</span></a>
+      <a href="resources.html" class="menu-link"><div>NOUN General Portal Links<small>Student portal, eLearn &amp; resources</small></div><span>→</span></a>
+    </div>
+  </div>
 </div>
+
+<!-- MODAL 2: TECH SERVICES (⋮) -->
+<div class="modal-overlay" id="tech-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Mr C Tech &amp; Digital Services</h3>
+      <button class="close-x" onclick="closeModal('tech-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20Website%20%26%20Web%20App%20Development" target="_blank" class="menu-link"><div>Website &amp; Web App Development<small>Business websites, blogs &amp; portals</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20UI%2FUX%20%26%20Graphic%20Design" target="_blank" class="menu-link"><div>UI/UX &amp; Graphic Design<small>Brand logos, flyers &amp; clean graphics</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20CV%2C%20Cover%20Letter%20or%20Proposal%20Writing" target="_blank" class="menu-link"><div>CV, Cover Letter &amp; Proposals<small>Executive career &amp; business documents</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20Project%20Typing%20%26%20Document%20Formatting" target="_blank" class="menu-link"><div>Document Typing &amp; Formatting<small>NOUN project layout, TOC &amp; editing</small></div><span>→</span></a>
+    </div>
+  </div>
 </div>
-<div style="border-top:1px solid #1E3A24;margin-top:40px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:#7A9A7D"><span>© 2026 Mr C Academy Hub</span><span>All pages linked ✓ Full width ✓ WhatsApp linked ✓</span></div>
-</footer>
+
+<!-- MODAL 3: + ADD POST COMPOSER (TWITTER-STYLE) -->
+<div class="modal-overlay" id="composer-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Create a Post or Question</h3>
+      <button class="close-x" onclick="closeModal('composer-modal')">×</button>
+    </div>
+    <input type="text" id="post-author" class="field-input" placeholder="Your Name (e.g., Chinedu - 200L)">
+    <select id="post-category" class="field-select">
+      <option value="Student Question">Student Question</option>
+      <option value="Course / TMA Help">Course / TMA Help</option>
+      <option value="Study Group">Study Group</option>
+      <option value="Admin Update">Admin Announcement</option>
+    </select>
+    <input type="text" id="post-headline" class="field-input" placeholder="Topic or Course Code (e.g., GST 107 Exam Date)">
+    <textarea id="post-content" class="field-textarea" rows="3" placeholder="Write your question, update, or request for fellow students..."></textarea>
+    <button class="primary-btn" onclick="publishStudentPost()">Publish to Feed</button>
+  </div>
+</div>
+
+<!-- MODAL 4: COMMENTS & REPLIES -->
+<div class="modal-overlay" id="comment-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="comment-modal-title">Comments</h3>
+      <button class="close-x" onclick="closeModal('comment-modal')">×</button>
+    </div>
+    <div id="comment-thread" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
+    <input type="text" id="reply-name" class="field-input" placeholder="Your Name">
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="reply-text" class="field-input" style="margin-bottom:0;" placeholder="Write a helpful reply...">
+      <button class="primary-btn" style="width:auto;padding:0 16px;" onclick="submitReply()">Reply</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 5: SCHOOL FEE CHECKER -->
+<div class="modal-overlay" id="fee-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>NOUN School Fee Checker</h3>
+      <button class="close-x" onclick="closeModal('fee-modal')">×</button>
+    </div>
+    <select id="fee-level" class="field-select" onchange="estimateFee()">
+      <option value="">-- Select Student Category --</option>
+      <option value="new-ug">New Undergraduate (100L / Direct Entry)</option>
+      <option value="ret-ug">Returning Undergraduate (200L - 400L)</option>
+      <option value="pg">Postgraduate (PGD / M.Sc)</option>
+    </select>
+    <input type="number" id="fee-units" class="field-input" placeholder="Number of Registered Credit Units (e.g., 20)" oninput="estimateFee()">
+    <div id="fee-output" style="background:var(--green-light);color:var(--green);padding:12px;border-radius:12px;font-size:12.5px;font-weight:700;margin-bottom:12px;">
+      Select your category and credit units to estimate semester fees (excluding exams/project).
+    </div>
+    <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20please%20help%20me%20check%20my%20exact%20NOUN%20semester%20fees" target="_blank" class="menu-link">
+      <div>Ask Mr C for Exact Course Fee Breakdown<small>Send your course list on WhatsApp</small></div><span>→</span>
+    </a>
+  </div>
+</div>
+
+<!-- MODAL 6: WAEC RESULT CHECKER -->
+<div class="modal-overlay" id="waec-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>WAEC Result &amp; Scratch Card</h3>
+      <button class="close-x" onclick="closeModal('waec-modal')">×</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Check your WASSCE result directly or request a verified WAEC result checker PIN.</p>
+    <div class="menu-stack">
+      <a href="https://www.waecdirect.org" target="_blank" rel="noopener" class="menu-link"><div>Open Official WAEC Direct Portal<small>Check result with Exam No, PIN &amp; Serial</small></div><span>↗</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20want%20to%20buy%20a%20WAEC%20Result%20Checker%20PIN" target="_blank" class="menu-link"><div>Buy WAEC Result Checker PIN<small>Instant delivery via WhatsApp</small></div><span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 7: HEADER THREE-DOT MORE MENU -->
+<div class="modal-overlay" id="more-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>All Hub Services</h3>
+      <button class="close-x" onclick="closeModal('more-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, Materials, Projects</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result &amp; PIN<small>Check result or purchase checker PIN</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>School Fee Checker<small>Estimate semester registration fees</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL 8: NOTIFICATIONS -->
+<div class="modal-overlay" id="notif-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Latest Alerts</h3>
+      <button class="close-x" onclick="closeModal('notif-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <div class="menu-link"><div>2026_1 TMA Assistance Open<small>Book early to secure maximum scores</small></div></div>
+      <div class="menu-link"><div>Updated Summaries Available<small>40+ pages exam summaries at ₦1,000</small></div></div>
+    </div>
+  </div>
+</div>
 
 <script src="auth.js"></script>
-<!-- BANNER 2 - BOTTOM -->
+<script>
+const commentsStore = {
+  'post-1': [
+    { author: 'Chidi K.', text: 'Downloaded my GST summary, very clear!', likes: 5 },
+    { author: 'Mr C Admin', text: 'Glad it helped! Reach out anytime.', likes: 9 }
+  ],
+  'post-2': [
+    { author: 'Tunde M.', text: 'I am at Ikorodu Centre too, let us connect.', likes: 3 }
+  ]
+};
+let activePostId = 'post-1';
+
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function openGlobalLogin() {
+  if (typeof openLoginModal === 'function') {
+    openLoginModal();
+  } else {
+    alert('Account & Sign In modal loading via auth.js');
+  }
+}
+
+function toggleLike(btn) {
+  const numEl = btn.querySelector('.l-num');
+  let val = parseInt(numEl.textContent, 10);
+  if (btn.classList.contains('liked')) {
+    btn.classList.remove('liked');
+    numEl.textContent = val - 1;
+  } else {
+    btn.classList.add('liked');
+    numEl.textContent = val + 1;
+  }
+}
+
+function publishStudentPost() {
+  const author = document.getElementById('post-author').value.trim() || 'Student Member';
+  const cat = document.getElementById('post-category').value;
+  const headline = document.getElementById('post-headline').value.trim();
+  const body = document.getElementById('post-content').value.trim();
+
+  if (!headline || !body) {
+    alert('Please enter both a topic and your message.');
+    return;
+  }
+
+  const newId = 'post-' + Date.now();
+  commentsStore[newId] = [];
+  const initials = author.slice(0, 2).toUpperCase();
+  const isAdmin = cat === 'Admin Update';
+
+  const article = document.createElement('article');
+  article.className = 'post-card';
+  article.setAttribute('data-post-id', newId);
+  article.innerHTML = `
+    <div class="post-top">
+      <div class="author-badge ${isAdmin ? '' : 'student'}">${initials}</div>
+      <div class="author-meta">
+        ${escapeHtml(author)} <span class="verified-tag">${escapeHtml(cat)}</span> <span>• Just now</span>
+      </div>
+    </div>
+    <h4 class="post-title">${escapeHtml(headline)}</h4>
+    <p class="post-body">${escapeHtml(body)}</p>
+    <div class="post-actions">
+      <button class="p-act-btn" onclick="toggleLike(this)">♥ <span class="l-num">0</span> Likes</button>
+      <button class="p-act-btn" onclick="openCommentModal('${newId}', '${escapeHtml(headline)}')">💬 <span class="c-num">0</span> Comments</button>
+      <button class="p-act-btn" onclick="shareItem('${escapeHtml(headline)}')">↗ Share</button>
+    </div>
+  `;
+
+  const feed = document.getElementById('feed-container');
+  feed.insertBefore(article, feed.firstChild);
+
+  document.getElementById('post-headline').value = '';
+  document.getElementById('post-content').value = '';
+  closeModal('composer-modal');
+}
+
+function openCommentModal(postId, title) {
+  activePostId = postId;
+  document.getElementById('comment-modal-title').textContent = title;
+  renderComments();
+  openModal('comment-modal');
+}
+
+function renderComments() {
+  const list = commentsStore[activePostId] || [];
+  const thread = document.getElementById('comment-thread');
+  if (!list.length) {
+    thread.innerHTML = '<p style="font-size:12px;color:#5C6F62;">No replies yet. Be the first to comment!</p>';
+    return;
+  }
+  thread.innerHTML = list.map((c, idx) => `
+    <div class="comment-item">
+      <strong>${escapeHtml(c.author)}:</strong> ${escapeHtml(c.text)}
+      <div class="comment-foot">
+        <button class="c-like-btn" onclick="likeComment(${idx})">♥ ${c.likes} Like</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function likeComment(idx) {
+  commentsStore[activePostId][idx].likes += 1;
+  renderComments();
+}
+
+function submitReply() {
+  const name = document.getElementById('reply-name').value.trim() || 'Student';
+  const text = document.getElementById('reply-text').value.trim();
+  if (!text) return;
+
+  if (!commentsStore[activePostId]) commentsStore[activePostId] = [];
+  commentsStore[activePostId].push({ author: name, text: text, likes: 0 });
+
+  const card = document.querySelector(`[data-post-id="${activePostId}"] .c-num`);
+  if (card) card.textContent = commentsStore[activePostId].length;
+
+  document.getElementById('reply-text').value = '';
+  renderComments();
+}
+
+function shareItem(title) {
+  if (navigator.share) {
+    navigator.share({ title: title, url: window.location.href }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(window.location.href);
+    alert('Page link copied to share!');
+  }
+}
+
+function estimateFee() {
+  const cat = document.getElementById('fee-level').value;
+  const units = parseInt(document.getElementById('fee-units').value, 10) || 0;
+  const out = document.getElementById('fee-output');
+  if (!cat) {
+    out.textContent = 'Select your category and credit units to estimate semester fees.';
+    return;
+  }
+  const base = cat === 'new-ug' ? 36000 : cat === 'ret-ug' ? 18000 : 35000;
+  const courseCost = units * 2000;
+  const examCost = Math.ceil(units / 2) * 1500;
+  const total = base + courseCost + examCost;
+  out.textContent = `Estimated Total: ₦${total.toLocaleString()} (Base: ₦${base.toLocaleString()} + Course Reg: ₦${courseCost.toLocaleString()} + Est. Exams: ₦${examCost.toLocaleString()})`;
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+}
+
+window.addEventListener('click', (e) => {
+  if (e.target.classList.contains('modal-overlay')) {
+    e.target.style.display = 'none';
+  }
+});
+</script>
+
+<!-- BANNER 2 - BOTTOM AD -->
 <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
 </body>
 </html>
+
