@@ -478,7 +478,6 @@ header {
   }
 }
 </style>
-<script async="async" data-cfasync="false" src="https://bauval.org/21/0a49abfad0effb6be70938495889998a"></script>
 </head>
 <body>
 
@@ -517,7 +516,7 @@ header {
     <span class="badge-top">MR C ACADEMY • ₦1,000</span>
     <h2>Buy &amp; Download <span>E-Exam &amp; POP</span> Summary</h2>
     <p class="checker-sub">
-      Type your course code (for example <strong>ACC204</strong>, <strong>BFN203</strong>, or <strong>BIO101</strong>) to check availability and download[span_3](start_span)[span_3](end_span).
+      Type your course code (for example <strong>ACC204</strong>, <strong>BFN203</strong>, or <strong>BIO101</strong>) to check availability and download.
     </p>
 
     <form class="search-row" onsubmit="handleSearchSubmit(event)">
@@ -538,24 +537,19 @@ header {
   <section class="sample-card">
     <h3>Summary Sample</h3>
     <p>
-      Sample of Mr C Academy summaries before you buy[span_4](start_span)[span_4](end_span).
+      Sample of Mr C Academy summaries before you buy.
     </p>
     <div class="sample-img-wrap">
       <img
-        src="Screenshot_20261209-121257_1.jpg"
+        src="1000710932_2.jpg"
         alt="Mr C Academy Summary Sample"
         onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';"
       >
       <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">
-        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify the file is in your repository root[span_5](start_span)[span_5](end_span).
+        Could not load <code>1000710932_2.jpg</code>. Make sure the file is in the same folder as <code>summary.html</code>.
       </p>
     </div>
   </section>
-
-  <div class="ad-slot">
-    <div class="ad-caption">Sponsored</div>
-    <div id="container-0a49abfad0effb6be70938495889998a"></div>
-  </div>
 
 </main>
 
@@ -588,7 +582,6 @@ header {
 <script>
 const SUPABASE_BASE = "https://jjhupalxzvudqlgcqeom.supabase.co/storage/v1/object/public/summaries";
 const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
-const SMART_LINK = "https://araplhn.org/4/264f12d0de90484dbbd120fb08822b93";
 const WHATSAPP_NUMBER = "2349046023711";
 const PRICE_NAIRA = 1000;
 const PRICE_KOBO = 100000;
@@ -661,10 +654,6 @@ async function checkRepositoryAvailability(code) {
 }
 
 function payForSummary(code, fileUrl) {
-  if (SMART_LINK) {
-    window.open(SMART_LINK, "_blank", "noopener");
-  }
-
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
     email: "student@mrcacademy.com",
@@ -714,4 +703,5 @@ function escapeAttr(str) {
 </script>
 </body>
 </html>
+
 
