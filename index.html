@@ -1,414 +1,2048 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mr. C Academy Hub</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --ink: #111827;
-      --muted: #6b7280;
-      --brand: #0b4d2a;
-      --brand-2: #146c3e;
-      --border: #e5e7eb;
-      --danger: #b91c1c;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--ink); padding-bottom: 90px; }
+<link rel="icon" href="logo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B4D2A">
+<title>Mr C Academy Hub - Your #1 NOUN & Tech Success Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #0B4D2A;
+  --green-mid: #12693B;
+  --green-light: #EBF5EE;
+  --dark: #0E1E14;
+  --bg-cream: #F7F8F4;
+  --card-bg: #FFFFFF;
+  --border: #E3EAE5;
+  --muted: #5C6F62;
+  --tg-blue: #229ED9;
+  --wa-green: #25D366;
+}
 
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: var(--card); border-bottom: 1px solid var(--border);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    }
-    .brand { font-weight: 800; font-size: 16px; color: var(--brand); }
-    .user-status { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .btn {
-      border: 1px solid var(--border); background: var(--card); color: var(--ink);
-      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
-    }
-    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); }
-    .btn-primary:hover { background: var(--brand-2); }
-    .btn-danger { color: var(--danger); border-color: #fecaca; background: #fef2f2; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
 
-    main { max-width: 640px; margin: 16px auto; padding: 0 12px; display: flex; flex-direction: column; gap: 12px; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background: var(--bg-cream);
+  color: var(--dark);
+}
 
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px;
-    }
-    .pinned-badge {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      background: #dcfce7; color: var(--brand); padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
-    }
-    .post-meta { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
-    .post-author { font-weight: 700; color: var(--ink); }
-    .post-text { font-size: 14px; line-height: 1.5; white-space: pre-wrap; margin-bottom: 10px; }
-    .post-actions { display: flex; flex-wrap: wrap; gap: 8px; border-top: 1px solid #f3f4f6; padding-top: 8px; }
+body {
+  padding-bottom: 84px;
+}
 
-    .fab {
-      position: fixed; right: 18px; bottom: 20px; z-index: 30;
-      width: 54px; height: 54px; border-radius: 50%; border: none;
-      background: var(--brand); color: #fff; font-size: 26px; font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.18); cursor: pointer;
-    }
+/* CONTAINED BANNER AD WRAPPERS */
+.ad-slot-wrap {
+  max-width: 760px;
+  width: 100%;
+  margin: 10px auto;
+  padding: 0 4%;
+}
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.45);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%; max-width: 460px; background: var(--card); border-radius: 16px;
-      padding: 18px; border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;
-    }
-    textarea, input {
-      width: 100%; border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 14px; outline: none;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    textarea:focus, input:focus { border-color: var(--brand); }
-    .modal-row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
-    .comment-list { max-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
-    .comment-item { background: #f9fafb; border: 1px solid #f3f4f6; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
-    .empty { text-align: center; color: var(--muted); padding: 28px 14px; font-size: 14px; }
-  </style>
+.ad-box {
+  width: 100%;
+  max-width: 100%;
+  min-height: 60px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ad-box iframe,
+.ad-box > div,
+.ad-box ins,
+.ad-box img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5%;
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--dark);
+}
+
+.logo-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.logo-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
+}
+
+.brand-info h1 {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.15;
+  letter-spacing: -0.3px;
+}
+
+.brand-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.mini-avatar {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green-light);
+  color: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #0B4D2A;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+  letter-spacing: 0.2px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.icon-btn:hover {
+  background: var(--green-light);
+}
+
+.notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #DC2626;
+}
+
+.signin-pill {
+  border: 1.5px solid var(--border);
+  background: #FFFFFF;
+  padding: 6px 14px;
+  border-radius: 100px;
+  color: var(--dark);
+  font-weight: 700;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.signin-pill:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* MAIN CONTAINER */
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 4% 20px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding-right: 76px;
+  }
+}
+
+/* SOCIAL PROOF BAR */
+.proof-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 6px rgba(14, 30, 20, 0.02);
+}
+
+.proof-card p {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.35;
+}
+
+.live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22C55E;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+}
+
+/* DUAL DARK GREEN CARDS */
+.dual-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.academy-card {
+  background: linear-gradient(155deg, #0D5931 0%, #093E22 100%);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 185px;
+  position: relative;
+  box-shadow: 0 6px 16px rgba(11, 77, 42, 0.16);
+}
+
+.academy-card.tech-variant {
+  background: linear-gradient(155deg, #094425 0%, #052916 100%);
+}
+
+.card-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #B7DFC5;
+}
+
+.dots-trigger {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.dots-trigger:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.academy-card h2 {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.academy-card p {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #D4ECDC;
+  margin-bottom: 12px;
+}
+
+.card-tap-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #B7DFC5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+/* SECTION HEADINGS */
+.sec-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--dark);
+  margin-bottom: 10px;
+  letter-spacing: -0.2px;
+}
+
+/* 4x2 SQUARE BENTO GRID */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.bento-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 13px 6px 11px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.bento-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 4px 12px rgba(11, 77, 42, 0.08);
+}
+
+.bento-svg {
+  width: 26px;
+  height: 26px;
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bento-name {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: var(--dark);
+  line-height: 1.2;
+}
+
+.bento-pill {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: #F1F4F2;
+  color: var(--muted);
+}
+
+.bento-pill.green-tint {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+/* FLOATING VERTICAL STACK: + ADD POST, TELEGRAM, WHATSAPP */
+.floating-stack {
+  position: fixed;
+  right: 14px;
+  bottom: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 950;
+}
+
+.float-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.float-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+
+.float-item:hover .float-circle {
+  transform: scale(1.07);
+}
+
+.float-circle.post-btn {
+  background: var(--green);
+}
+
+.float-circle.tg-btn {
+  background: var(--tg-blue);
+}
+
+.float-circle.wa-btn {
+  background: var(--wa-green);
+}
+
+.float-text {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--dark);
+  background: rgba(255, 255, 255, 0.96);
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-top: 3px;
+  text-align: center;
+  line-height: 1.15;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* LATEST UPDATES & FEED */
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.feed-header h3 {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.feed-filter {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: var(--green-light);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.empty-feed {
+  background: #FFFFFF;
+  border: 1px dashed var(--border);
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+
+.post-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.post-card.pinned-post {
+  border-color: var(--green);
+  background: #F4FBF6;
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 8px;
+}
+
+.author-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.author-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #FFFFFF;
+}
+
+.author-badge.student {
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.author-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.author-meta span {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.verified-tag {
+  display: inline-block;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-left: 4px;
+}
+
+.pinned-pill {
+  display: inline-block;
+  background: var(--green);
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 100px;
+  margin-left: 4px;
+}
+
+.post-body {
+  font-size: 13px;
+  color: var(--dark);
+  line-height: 1.5;
+  margin-bottom: 12px;
+  white-space: pre-line;
+}
+
+.post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 9px;
+  border-top: 1px solid #F1F4F2;
+}
+
+.p-act-btn {
+  background: none;
+  border: none;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.p-act-btn:hover, .p-act-btn.liked {
+  color: #DC2626;
+}
+
+.p-act-btn.pin-btn.pinned-active {
+  color: var(--green);
+}
+
+.p-act-btn.del-btn:hover {
+  color: #B91C1C;
+}
+
+/* BOTTOM NAVIGATION BAR */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 8px 0 10px;
+  z-index: 1000;
+}
+
+.tab-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tab-link.active {
+  color: var(--green);
+}
+
+/* MODALS */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(14, 30, 20, 0.55);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-box {
+  background: #FFFFFF;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  animation: popIn 0.2s ease;
+}
+
+.feechecker-surface {
+  background: #0A140E;
+  color: #F4F8F5;
+  border: 1px solid #1E3327;
+  max-width: 450px;
+}
+
+.feechecker-surface .modal-head {
+  border-bottom-color: #1E3327;
+}
+
+.feechecker-surface .modal-head h3 {
+  color: #FFFFFF;
+  letter-spacing: -0.3px;
+}
+
+.feechecker-surface .close-x {
+  background: #16261D;
+  color: #DCE9E0;
+}
+
+.fc-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #6EE7A0;
+  background: rgba(110, 231, 160, 0.1);
+  border: 1px solid rgba(110, 231, 160, 0.22);
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+.fc-lead {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #B4C7BC;
+  margin-bottom: 14px;
+}
+
+.fc-primary-launch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #158046;
+  color: #FFFFFF;
+  text-decoration: none;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.fc-primary-launch small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #D8F5E3;
+  margin-top: 2px;
+}
+
+.fc-section-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #849D8F;
+  margin: 4px 0 8px;
+}
+
+.fc-link-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #111F17;
+  border: 1px solid #22392C;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: #F4F8F5;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.fc-link-card small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #9BB2A5;
+  margin-top: 2px;
+}
+
+.fc-arrow {
+  font-size: 14px;
+  font-weight: 800;
+  color: #6EE7A0;
+  flex-shrink: 0;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.close-x {
+  background: #F1F4F2;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+.menu-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.menu-link:hover {
+  background: var(--green-light);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.menu-link small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #F1F4F2;
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.auth-tab-btn {
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.auth-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--green);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.signed-in-banner {
+  background: var(--green-light);
+  border: 1px solid #C6DEC9;
+  color: var(--green);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.field-input, .field-select, .field-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+  outline: none;
+  background: #FFFFFF;
+}
+
+.field-input:focus, .field-select:focus, .field-textarea:focus {
+  border-color: var(--green);
+}
+
+.two-col-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.primary-btn {
+  width: 100%;
+  background: var(--green);
+  color: #FFFFFF;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: #083B20;
+}
+
+.secondary-btn {
+  width: 100%;
+  background: var(--green-light);
+  color: var(--green);
+  border: 1px solid #C6DEC9;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.result-box {
+  background: #FAFBF9;
+  border: 1px solid var(--border);
+  color: var(--dark);
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.error-msg {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+  padding: 9px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: none;
+}
+
+.comment-item {
+  padding: 8px 0;
+  border-bottom: 1px solid #F1F4F2;
+  font-size: 12.5px;
+}
+
+.comment-foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.c-like-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .floating-stack {
+    right: 28px;
+  }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <header>
-    <div>
-      <div class="brand">Mr. C Academy Hub</div>
-      <div class="user-status" id="statusLabel">Guest</div>
+
+<header>
+  <a href="index.html" class="brand-wrap">
+    <div class="logo-circle">
+      <img src="logo.png" alt="Mr C Academy Hub Logo" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
     </div>
-    <div style="display:flex; gap:8px;">
-      <button class="btn" id="authBtn" onclick="openAuthModal()">Sign In</button>
-    </div>
-  </header>
-
-  <main id="feed">
-    <div class="card empty">Loading feed...</div>
-  </main>
-
-  <button class="fab" title="New Post" onclick="openComposer()">+</button>
-
-  <!-- Composer Modal (Just text, like a tweet) -->
-  <div class="modal-backdrop" id="composerModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Post an update</strong>
-        <button class="btn" onclick="closeModal('composerModal')">✕</button>
-      </div>
-      <textarea id="postInput" placeholder="What's happening at Mr. C Academy Hub?"></textarea>
-      <div class="modal-row">
-        <button class="btn" onclick="closeModal('composerModal')">Cancel</button>
-        <button class="btn btn-primary" id="publishBtn" onclick="publishPost()">Post</button>
+    <div class="brand-info">
+      <h1>Mr C Academy Hub</h1>
+      <div class="brand-sub">
+        <span class="mini-avatar" id="user-initial">G</span>
+        <span id="greeting-text">Guest</span>
+        <span id="owner-header-badge"></span>
       </div>
     </div>
+  </a>
+
+  <div class="header-actions">
+    <button class="icon-btn" title="Notifications" onclick="openModal('notif-modal')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="notif-dot"></span>
+    </button>
+    <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
+    <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="ad-slot-wrap">
+  <div class="ad-box" id="top-ad-box">
+    <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+    <script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="proof-card">
+    <p>Join 10,000+ Students &amp; Professionals Advancing at Mr C Academy Hub</p>
+    <span class="live-dot" title="Active Now"></span>
   </div>
 
-  <!-- Auth Modal -->
-  <div class="modal-backdrop" id="authModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong id="authTitle">Sign In</strong>
-        <button class="btn" onclick="closeModal('authModal')">✕</button>
-      </div>
-      <div id="authSignedInBox" style="display:none; flex-direction:column; gap:10px;">
-        <p id="signedInSummary" style="font-size:14px;"></p>
-        <button class="btn btn-danger" onclick="signOut()">Sign Out</button>
-      </div>
-      <div id="authFormBox" style="display:flex; flex-direction:column; gap:8px;">
-        <input type="text" id="nameInput" placeholder="Your display name (for new accounts)" style="display:none;" />
-        <input type="email" id="emailInput" placeholder="Email address" />
-        <input type="password" id="passwordInput" placeholder="Password" />
-        <div class="modal-row" style="justify-content:space-between; align-items:center;">
-          <button class="btn" type="button" id="toggleModeBtn" onclick="toggleAuthMode()">Create account</button>
-          <button class="btn btn-primary" type="button" id="submitAuthBtn" onclick="submitAuth()">Sign In</button>
+  <section class="dual-cards">
+    <div class="academy-card">
+      <div>
+        <div class="card-top-row">
+          <span class="card-eyebrow">NOUN ACADEMY</span>
+          <button class="dots-trigger" onclick="openModal('noun-modal')" aria-label="NOUN Menu">⋮</button>
         </div>
+        <h2>Get NOUN Academy Support</h2>
+        <p>TMA assistance, buy summaries, free course materials, past questions, and department project topics.</p>
       </div>
+      <div class="card-tap-hint" onclick="openModal('noun-modal')">Tap ⋮ for menu options</div>
     </div>
-  </div>
 
-  <!-- Comments Modal -->
-  <div class="modal-backdrop" id="commentModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Comments</strong>
-        <button class="btn" onclick="closeModal('commentModal')">✕</button>
-      </div>
-      <div class="comment-list" id="commentList"></div>
-      <input type="text" id="commentInput" placeholder="Write a comment..." />
-      <div class="modal-row">
-        <button class="btn btn-primary" onclick="sendComment()">Reply</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
-    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
-    const ADMIN_NAME = "Mr. Consistent";
-
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentUser = null;
-    let isSignUpMode = false;
-    let activeCommentPostId = null;
-    let likedSet = new Set();
-
-    function isAdmin(user = currentUser) {
-      return Boolean(user && user.id === ADMIN_UID);
-    }
-
-    function displayNameForUser(user = currentUser) {
-      if (!user) return "Guest";
-      if (isAdmin(user)) return ADMIN_NAME;
-      return user.user_metadata?.display_name || user.email?.split("@")[0] || "Member";
-    }
-
-    function renderUserHeader() {
-      const statusEl = document.getElementById("statusLabel");
-      const authBtn = document.getElementById("authBtn");
-      if (!currentUser) {
-        statusEl.textContent = "Guest";
-        authBtn.textContent = "Sign In";
-      } else {
-        const name = displayNameForUser(currentUser);
-        statusEl.textContent = isAdmin(currentUser) ? `${name} • Admin` : name;
-        authBtn.textContent = "Account";
-      }
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("open"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function openAuthModal() {
-      const signedInBox = document.getElementById("authSignedInBox");
-      const formBox = document.getElementById("authFormBox");
-      if (currentUser) {
-        signedInBox.style.display = "flex";
-        formBox.style.display = "none";
-        document.getElementById("signedInSummary").textContent =
-          `Signed in as ${displayNameForUser(currentUser)} (${currentUser.email})`;
-      } else {
-        signedInBox.style.display = "none";
-        formBox.style.display = "flex";
-      }
-      openModal("authModal");
-    }
-
-    function toggleAuthMode() {
-      isSignUpMode = !isSignUpMode;
-      document.getElementById("authTitle").textContent = isSignUpMode ? "Create Account" : "Sign In";
-      document.getElementById("nameInput").style.display = isSignUpMode ? "block" : "none";
-      document.getElementById("toggleModeBtn").textContent = isSignUpMode ? "Back to Sign In" : "Create account";
-      document.getElementById("submitAuthBtn").textContent = isSignUpMode ? "Sign Up" : "Sign In";
-    }
-
-    async function submitAuth() {
-      const email = document.getElementById("emailInput").value.trim();
-      const password = document.getElementById("passwordInput").value;
-      const name = document.getElementById("nameInput").value.trim();
-      if (!email || !password) return alert("Enter email and password.");
-
-      if (isSignUpMode) {
-        const { error } = await sb.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: name || email.split("@")[0] } }
-        });
-        if (error) return alert(error.message);
-        alert("Account created. Check your email if verification is enabled, then sign in.");
-        toggleAuthMode();
-      } else {
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return alert(error.message);
-        closeModal("authModal");
-      }
-    }
-
-    async function signOut() {
-      await sb.auth.signOut();
-      closeModal("authModal");
-    }
-
-    function openComposer() {
-      if (!currentUser) return openAuthModal();
-      document.getElementById("postInput").value = "";
-      openModal("composerModal");
-    }
-
-    async function publishPost() {
-      if (!currentUser) return openAuthModal();
-      const content = document.getElementById("postInput").value.trim();
-      if (!content) return alert("Write something first.");
-
-      const btn = document.getElementById("publishBtn");
-      btn.disabled = true;
-
-      const authorName = displayNameForUser(currentUser);
-      const { error } = await sb.from("posts").insert({
-        title: content.slice(0, 60),
-        content,
-        user_id: currentUser.id,
-        author_email: authorName,
-        pinned: false
-      });
-
-      btn.disabled = false;
-      if (error) return alert(error.message);
-      closeModal("composerModal");
-      await loadFeed();
-    }
-
-    async function togglePin(postId, nextPinned) {
-      if (!isAdmin()) return;
-      const { error } = await sb.from("posts").update({ pinned: nextPinned }).eq("id", postId);
-      if (error) return alert(error.message);
-      await loadFeed();
-    }
-
-    async function deletePost(postId) {
-      if (!isAdmin()) return;
-      if (!confirm("Delete this post?")) return;
-      const { error } = await sb.from("posts").delete().eq("id", postId);
-      if (error) return alert(error.message);
-      await loadFeed();
-    }
-
-    async function toggleLike(postId) {
-      if (!currentUser) return openAuthModal();
-      if (likedSet.has(postId)) {
-        await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", currentUser.id);
-      } else {
-        await sb.from("post_likes").insert({ post_id: postId, user_id: currentUser.id });
-      }
-      await loadFeed();
-    }
-
-    async function openComments(postId) {
-      activeCommentPostId = postId;
-      document.getElementById("commentInput").value = "";
-      await renderComments(postId);
-      openModal("commentModal");
-    }
-
-    async function renderComments(postId) {
-      const listEl = document.getElementById("commentList");
-      const { data, error } = await sb
-        .from("post_comments")
-        .select("*")
-        .eq("post_id", postId)
-        .order("created_at", { ascending: true });
-
-      if (error) {
-        listEl.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
-        return;
-      }
-      if (!data || !data.length) {
-        listEl.innerHTML = `<div class="empty">No comments yet.</div>`;
-        return;
-      }
-      listEl.innerHTML = data.map(c => `
-        <div class="comment-item">
-          <strong>${escapeHtml(c.user_id === ADMIN_UID ? ADMIN_NAME : (c.author_email || "Member"))}</strong>
-          <div>${escapeHtml(c.comment_text)}</div>
+    <div class="academy-card tech-variant">
+      <div>
+        <div class="card-top-row">
+          <span class="card-eyebrow">TECH SERVICES</span>
+          <button class="dots-trigger" onclick="openModal('tech-modal')" aria-label="Tech Services Menu">⋮</button>
         </div>
-      `).join("");
+        <h2>Mr C Tech &amp; Digital Services</h2>
+        <p>Professional website &amp; app development, UI/UX graphic design, CV writing, typing, formatting, and digital tools.</p>
+      </div>
+      <div class="card-tap-hint" onclick="openModal('tech-modal')">Tap ⋮ for menu options</div>
+    </div>
+  </section>
+
+  <h3 class="sec-title">Quick Services</h3>
+  <section class="bento-grid">
+    <a href="tma.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+      </div>
+      <span class="bento-name">TMA</span>
+      <span class="bento-pill green-tint">Assistance</span>
+    </a>
+
+    <a href="quiz.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+      </div>
+      <span class="bento-name">CBT Quiz</span>
+      <span class="bento-pill">5 Free</span>
+    </a>
+
+    <a href="summary.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <span class="bento-name">Summaries</span>
+      <span class="bento-pill green-tint">₦1,000</span>
+    </a>
+
+    <a href="past-questions.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <span class="bento-name">Past Qs</span>
+      <span class="bento-pill">FREE</span>
+    </a>
+
+    <a href="materials.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <span class="bento-name">Materials</span>
+      <span class="bento-pill">FREE</span>
+    </a>
+
+    <a href="project.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <span class="bento-name">Projects</span>
+      <span class="bento-pill">100+ Topics</span>
+    </a>
+
+    <a href="resources.html" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <span class="bento-name">NOUN Portals</span>
+      <span class="bento-pill">Links</span>
+    </a>
+
+    <a href="#" onclick="openModal('tech-modal'); return false;" class="bento-box">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <span class="bento-name">Tech &amp; Web</span>
+      <span class="bento-pill green-tint">Hire Us</span>
+    </a>
+  </section>
+
+  <section>
+    <div class="feed-header">
+      <h3>Latest Updates &amp; Feed</h3>
+      <span class="feed-filter" id="feed-status">Live</span>
+    </div>
+
+    <div id="feed-container">
+      <div class="empty-feed" id="empty-feed-msg">
+        No posts yet. Sign in and tap <strong>+ Add post</strong> to publish an update, or your Blogger posts from <strong>mrcacademyhub.blogspot.com</strong> will appear here automatically.
+      </div>
+    </div>
+  </section>
+
+  <div class="ad-box" id="bottom-ad-box" style="margin-top:16px;">
+    <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+  </div>
+
+</main>
+
+<div class="floating-stack">
+  <button class="float-item" onclick="openComposerForUser()" aria-label="Add Post">
+    <div class="float-circle post-btn">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+    </div>
+    <span class="float-text">Add post</span>
+  </button>
+
+  <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+    <div class="float-circle tg-btn">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </div>
+    <span class="float-text">Telegram<br>channel</span>
+  </a>
+
+  <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+    <div class="float-circle wa-btn">
+      <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </div>
+    <span class="float-text">WhatsApp<br>channel</span>
+  </a>
+</div>
+
+<nav class="bottom-nav">
+  <a href="index.html" class="tab-link active">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    <span>Fee Checker</span>
+  </a>
+  <a href="#" onclick="openModal('waec-modal'); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    <span>WAEC Result</span>
+  </a>
+  <a href="#" onclick="openAccountModal(); return false;" class="tab-link">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Account</span>
+  </a>
+</nav>
+
+<div class="modal-overlay" id="noun-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>NOUN Academy Support</h3>
+      <button class="close-x" onclick="closeModal('noun-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="tma.html" class="menu-link"><div>Book TMA Assistance<small>Fast, accurate semester TMA support</small></div><span>→</span></a>
+      <a href="summary.html" class="menu-link"><div>Buy Course Summary<small>40+ pages exam summaries (₦1,000)</small></div><span>→</span></a>
+      <a href="materials.html" class="menu-link"><div>Download Course Material<small>Free NOUN e-courseware PDFs</small></div><span>→</span></a>
+      <a href="past-questions.html" class="menu-link"><div>Download Past Questions<small>2015–2024 past exam papers (Free)</small></div><span>→</span></a>
+      <a href="project.html" class="menu-link"><div>Generate Project Topic<small>Approved department research topics</small></div><span>→</span></a>
+      <a href="resources.html" class="menu-link"><div>NOUN General Portal Links<small>Student portal, eLearn &amp; resources</small></div><span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="tech-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Mr C Tech &amp; Digital Services</h3>
+      <button class="close-x" onclick="closeModal('tech-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20Website%20%26%20Web%20App%20Development" target="_blank" class="menu-link"><div>Website &amp; Web App Development<small>Business websites, blogs &amp; portals</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20UI%2FUX%20%26%20Graphic%20Design" target="_blank" class="menu-link"><div>UI/UX &amp; Graphic Design<small>Brand logos, flyers &amp; clean graphics</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20CV%2C%20Cover%20Letter%20or%20Proposal%20Writing" target="_blank" class="menu-link"><div>CV, Cover Letter &amp; Proposals<small>Executive career &amp; business documents</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20Project%20Typing%20%26%20Document%20Formatting" target="_blank" class="menu-link"><div>Document Typing &amp; Formatting<small>NOUN project layout, TOC &amp; editing</small></div><span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="composer-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Create a Post</h3>
+      <button class="close-x" onclick="closeModal('composer-modal')">×</button>
+    </div>
+    <div id="composer-account-info" class="signed-in-banner"></div>
+    <textarea id="post-content" class="field-textarea" rows="4" placeholder="What's happening at Mr. C Academy Hub?"></textarea>
+    <label id="admin-pin-row" style="display:none;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:10px;">
+      <input type="checkbox" id="post-pinned">
+      Pin post to top of feed (Mr. Consistent)
+    </label>
+    <button class="primary-btn" onclick="publishPost()">Post</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="comment-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="comment-modal-title">Comments</h3>
+      <button class="close-x" onclick="closeModal('comment-modal')">×</button>
+    </div>
+    <div id="comment-thread" style="max-height:220px;overflow-y:auto;margin-bottom:12px;"></div>
+    <div id="comment-account-bar" class="signed-in-banner" style="padding:8px 10px;margin-bottom:8px;"></div>
+    <div style="display:flex;gap:8px;">
+      <input type="text" id="reply-text" class="field-input" style="margin-bottom:0;" placeholder="Write a comment...">
+      <button class="primary-btn" style="width:auto;padding:0 16px;" onclick="submitReply()">Post</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="fee-modal">
+  <div class="modal-box feechecker-surface">
+    <div class="modal-head">
+      <h3>Fee Checker</h3>
+      <button class="close-x" onclick="closeModal('fee-modal')">×</button>
+    </div>
+    <div class="fc-tag">● Direct Fee Checker Router</div>
+    <p class="fc-lead">Zero clutter. Pick a checker below and jump straight to the tool.</p>
+    <a href="https://nounstudent.com/fee-check/" target="_blank" rel="noopener" class="fc-primary-launch">
+      <div>Fast Route: NOUN Student Hub Fee Checker<small>nounstudent.com/fee-check</small></div>
+      <span style="font-size:16px;font-weight:800;">↗</span>
+    </a>
+    <div class="fc-section-label">All Fee Checker Endpoints</div>
+    <a href="https://nounstudent.com/fee-check/" target="_blank" rel="noopener" class="fc-link-card">
+      <div>NOUN Student Hub Fee Checker<small>Faculty, programme, level &amp; semester checker</small></div>
+      <span class="fc-arrow">↗</span>
+    </a>
+    <a href="https://nounloaded.com.ng/noun-school-fees" target="_blank" rel="noopener" class="fc-link-card">
+      <div>Nounloaded School Fees Calculator<small>Undergraduate &amp; postgraduate fee breakdown</small></div>
+      <span class="fc-arrow">↗</span>
+    </a>
+    <a href="https://puredu.net/noun-fee-checker" target="_blank" rel="noopener" class="fc-link-card">
+      <div>PurEdu NOUN Fee Checker<small>Program &amp; semester fee reference tool</small></div>
+      <span class="fc-arrow">↗</span>
+    </a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="waec-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>WAEC Result Checker</h3>
+      <button class="close-x" onclick="closeModal('waec-modal')">×</button>
+    </div>
+    <div class="error-msg" id="waec-error"></div>
+    <label class="field-label" for="waec-exam-no">WAEC Examination Number (10 digits)</label>
+    <input type="text" id="waec-exam-no" class="field-input" maxlength="12" placeholder="e.g. 4250101001" oninput="updateWaecHelper()">
+    <div class="two-col-inputs">
+      <div>
+        <label class="field-label" for="waec-year">Exam Year</label>
+        <input type="number" id="waec-year" class="field-input" min="1980" max="2026" value="2025" oninput="updateWaecHelper()">
+      </div>
+      <div>
+        <label class="field-label" for="waec-type">Exam Type</label>
+        <select id="waec-type" class="field-select" onchange="updateWaecHelper()">
+          <option value="SCHOOL CANDIDATE RESULT">School (WASSCE)</option>
+          <option value="PRIVATE CANDIDATE RESULT">Private (GCE)</option>
+        </select>
+      </div>
+    </div>
+    <div class="two-col-inputs">
+      <div>
+        <label class="field-label" for="waec-pin">e-PIN / Scratch Card PIN</label>
+        <input type="text" id="waec-pin" class="field-input" placeholder="10-12 digit PIN" oninput="updateWaecHelper()">
+      </div>
+      <div>
+        <label class="field-label" for="waec-serial">Card Serial No.</label>
+        <input type="text" id="waec-serial" class="field-input" placeholder="e.g. WRNC..." oninput="updateWaecHelper()">
+      </div>
+    </div>
+    <div class="result-box" id="waec-summary">
+      Enter your Examination Number, Year, and e-PIN to prepare your check via <strong>waecdirect.org</strong> or <strong>SMS (32327)</strong>.
+    </div>
+    <button class="primary-btn" onclick="launchWaecCheck()">Proceed to WAEC Direct Portal</button>
+    <button class="secondary-btn" onclick="copyWaecSms()">Copy SMS Format (Send to 32327)</button>
+    <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20want%20to%20buy%20a%20WAEC%20Result%20Checker%20PIN" target="_blank" class="menu-link" style="margin-top:8px;">
+      <div>Need a WAEC Result Checker PIN?<small>Buy on WhatsApp</small></div><span>→</span>
+    </a>
+  </div>
+</div>
+
+<div class="modal-overlay" id="more-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>All Hub Services</h3>
+      <button class="close-x" onclick="closeModal('more-modal')">×</button>
+    </div>
+    <div class="menu-stack">
+      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, Materials, Projects, Portals</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result Checker<small>Check result or prepare SMS / PIN</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Fee Checker<small>Direct fee checker links</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="notif-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Notifications</h3>
+      <button class="close-x" onclick="closeModal('notif-modal')">×</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);">No new notifications.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="account-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Account</h3>
+      <button class="close-x" onclick="closeModal('account-modal')">×</button>
+    </div>
+    <div class="error-msg" id="auth-error"></div>
+
+    <div id="signed-in-profile" style="display:none;">
+      <div class="signed-in-banner">
+        <div>
+          <div id="profile-display-name" style="font-size:13.5px;"></div>
+          <div id="profile-display-meta" style="font-size:11px;font-weight:500;"></div>
+        </div>
+        <button type="button" class="signin-pill" onclick="signOutAccount()">Sign Out</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);">You can post, like, and comment with your signed-in account. Browsing and buying summaries never require login.</p>
+    </div>
+
+    <div id="auth-forms-wrap">
+      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+        Sign in or create an account to <strong>post, like, and comment</strong>. Browsing and buying summaries work without signing in.
+      </p>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab-btn active" id="tab-signin" onclick="switchAuthTab('signin')">Sign In</button>
+        <button type="button" class="auth-tab-btn" id="tab-signup" onclick="switchAuthTab('signup')">Create Account</button>
+      </div>
+
+      <div id="signin-form">
+        <label class="field-label" for="login-email">Email Address</label>
+        <input type="email" id="login-email" class="field-input" placeholder="name@example.com">
+        <label class="field-label" for="login-pass">Password</label>
+        <input type="password" id="login-pass" class="field-input" placeholder="Your password">
+        <button type="button" class="primary-btn" onclick="submitSignIn()">Sign In</button>
+      </div>
+
+      <div id="signup-form" style="display:none;">
+        <label class="field-label" for="reg-name">Full Name</label>
+        <input type="text" id="reg-name" class="field-input" placeholder="Your name">
+        <label class="field-label" for="reg-email">Email Address</label>
+        <input type="email" id="reg-email" class="field-input" placeholder="name@example.com">
+        <label class="field-label" for="reg-dept">Department / Level (Optional)</label>
+        <input type="text" id="reg-dept" class="field-input" placeholder="e.g. Mass Comm • 300L">
+        <label class="field-label" for="reg-pass">Password</label>
+        <input type="password" id="reg-pass" class="field-input" placeholder="Create a password">
+        <button type="button" class="primary-btn" onclick="submitCreateAccount()">Create Account</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
+const SUPABASE_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
+const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
+const ADMIN_NAME = "Mr. Consistent";
+const BLOGGER_HOST = "mrcacademyhub.blogspot.com";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const commentsStore = {};
+let activePostId = "";
+let pendingActionAfterAuth = null;
+let currentAuthUser = null;
+let likedPostIds = new Set();
+
+function isAdminUser(user = currentAuthUser) {
+  return Boolean(user && user.id === ADMIN_UID);
+}
+
+function getCurrentUser() {
+  if (!currentAuthUser) return null;
+  const admin = isAdminUser(currentAuthUser);
+  const metaName = currentAuthUser.user_metadata?.full_name || currentAuthUser.user_metadata?.name;
+  const fallbackName = (currentAuthUser.email || "Member").split("@")[0];
+  return {
+    id: currentAuthUser.id,
+    name: admin ? ADMIN_NAME : (metaName || fallbackName),
+    email: currentAuthUser.email || "",
+    dept: currentAuthUser.user_metadata?.dept || ""
+  };
+}
+
+function syncAccountUI() {
+  const user = getCurrentUser();
+  const initialEl = document.getElementById("user-initial");
+  const greetEl = document.getElementById("greeting-text");
+  const ownerBadgeEl = document.getElementById("owner-header-badge");
+  const hdrBtn = document.getElementById("header-login-btn");
+  const profileBox = document.getElementById("signed-in-profile");
+  const authForms = document.getElementById("auth-forms-wrap");
+  const adminPinRow = document.getElementById("admin-pin-row");
+
+  if (user && user.name) {
+    const admin = isAdminUser();
+    initialEl.textContent = user.name.trim().slice(0, 1).toUpperCase();
+    greetEl.textContent = user.name;
+    ownerBadgeEl.innerHTML = admin ? `<span class="owner-badge">✓ Owner Verified</span>` : "";
+    hdrBtn.textContent = "Account";
+    profileBox.style.display = "block";
+    authForms.style.display = "none";
+    document.getElementById("profile-display-name").innerHTML =
+      escapeHtml(user.name) + (admin ? ` <span class="owner-badge">✓ Owner Verified</span>` : "");
+    document.getElementById("profile-display-meta").textContent = user.dept || user.email || "Signed In";
+  } else {
+    initialEl.textContent = "G";
+    greetEl.textContent = "Guest";
+    ownerBadgeEl.innerHTML = "";
+    hdrBtn.textContent = "Sign In";
+    profileBox.style.display = "none";
+    authForms.style.display = "block";
+  }
+
+  if (adminPinRow) adminPinRow.style.display = isAdminUser() ? "flex" : "none";
+  if (!isAdminUser()) {
+    const pinCheck = document.getElementById("post-pinned");
+    if (pinCheck) pinCheck.checked = false;
+  }
+}
+
+function openAccountModal(onSuccess) {
+  pendingActionAfterAuth = typeof onSuccess === "function" ? onSuccess : null;
+  document.getElementById("auth-error").style.display = "none";
+  syncAccountUI();
+  openModal("account-modal");
+}
+
+function switchAuthTab(mode) {
+  document.getElementById("auth-error").style.display = "none";
+  document.getElementById("tab-signin").classList.toggle("active", mode === "signin");
+  document.getElementById("tab-signup").classList.toggle("active", mode === "signup");
+  document.getElementById("signin-form").style.display = mode === "signin" ? "block" : "none";
+  document.getElementById("signup-form").style.display = mode === "signup" ? "block" : "none";
+}
+
+async function submitCreateAccount() {
+  const name = document.getElementById("reg-name").value.trim();
+  const email = document.getElementById("reg-email").value.trim();
+  const dept = document.getElementById("reg-dept").value.trim();
+  const pass = document.getElementById("reg-pass").value;
+  const errEl = document.getElementById("auth-error");
+
+  if (!name || !email || !pass) {
+    errEl.textContent = "Please enter your name, email, and password.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const { data, error } = await sb.auth.signUp({
+    email,
+    password: pass,
+    options: { data: { full_name: name, dept } }
+  });
+
+  if (error) {
+    errEl.textContent = error.message;
+    errEl.style.display = "block";
+    return;
+  }
+
+  if (data?.session?.user) {
+    currentAuthUser = data.session.user;
+    syncAccountUI();
+    closeModal("account-modal");
+    await loadSupabaseFeed();
+    if (pendingActionAfterAuth) {
+      const fn = pendingActionAfterAuth;
+      pendingActionAfterAuth = null;
+      fn();
     }
+  } else {
+    errEl.style.display = "none";
+    alert("Account created! Please check your email if confirmation is required, then sign in.");
+    switchAuthTab("signin");
+  }
+}
 
-    async function sendComment() {
-      if (!currentUser) return openAuthModal();
-      const text = document.getElementById("commentInput").value.trim();
-      if (!text || !activeCommentPostId) return;
+async function submitSignIn() {
+  const email = document.getElementById("login-email").value.trim();
+  const pass = document.getElementById("login-pass").value;
+  const errEl = document.getElementById("auth-error");
 
-      const { error } = await sb.from("post_comments").insert({
-        post_id: activeCommentPostId,
-        user_id: currentUser.id,
-        author_email: displayNameForUser(currentUser),
-        comment_text: text
+  if (!email || !pass) {
+    errEl.textContent = "Please enter your email address and password.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
+  if (error) {
+    errEl.textContent = error.message;
+    errEl.style.display = "block";
+    return;
+  }
+
+  currentAuthUser = data?.session?.user || null;
+  errEl.style.display = "none";
+  syncAccountUI();
+  closeModal("account-modal");
+  await loadSupabaseFeed();
+  if (pendingActionAfterAuth) {
+    const fn = pendingActionAfterAuth;
+    pendingActionAfterAuth = null;
+    fn();
+  }
+}
+
+async function signOutAccount() {
+  await sb.auth.signOut();
+  currentAuthUser = null;
+  likedPostIds = new Set();
+  syncAccountUI();
+  await loadSupabaseFeed();
+}
+
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+  if (id === "waec-modal") updateWaecHelper();
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+function openComposerForUser() {
+  if (!getCurrentUser()) {
+    openAccountModal(() => openComposerForUser());
+    return;
+  }
+  const user = getCurrentUser();
+  document.getElementById("composer-account-info").innerHTML = `
+    <span>Posting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}</span>
+    <button type="button" class="signin-pill" onclick="closeModal('composer-modal'); openAccountModal();">Account</button>
+  `;
+  openModal("composer-modal");
+}
+
+function removeEmptyState() {
+  const empty = document.getElementById("empty-feed-msg");
+  if (empty) empty.remove();
+}
+
+function createPostElement({ id, author, category, timeText, body, url, likes = 0, commentCount = 0, pinned = false, isSupabase = false, likedByMe = false, isOwnerAuthor = false }) {
+  removeEmptyState();
+  if (!commentsStore[id]) commentsStore[id] = [];
+
+  const isBlogBadge = category === "Blog";
+  const badgeHtml = isBlogBadge || isOwnerAuthor
+    ? `<img src="logo.png" alt="Mr C Academy Hub" onerror="this.remove(); this.parentElement.textContent='MC';">`
+    : escapeHtml((author || "M").trim().slice(0, 2).toUpperCase());
+
+  const safeBody = url
+    ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${escapeHtml(body)}</a>`
+    : escapeHtml(body);
+
+  const canManage = isSupabase && isAdminUser();
+  const ownerTag = isOwnerAuthor ? `<span class="owner-badge">✓ Owner Verified</span>` : "";
+  const categoryTag = category && !isOwnerAuthor ? `<span class="verified-tag">${escapeHtml(category)}</span>` : "";
+  const pinActionHtml = canManage ? `
+    <button class="p-act-btn pin-btn ${pinned ? "pinned-active" : ""}" onclick="togglePinPost('${escapeAttr(id)}', ${!pinned})">
+      📌 ${pinned ? "Unpin" : "Pin"}
+    </button>
+    <button class="p-act-btn del-btn" onclick="deleteSupabasePost('${escapeAttr(id)}')">
+      🗑 Delete
+    </button>
+  ` : "";
+
+  const article = document.createElement("article");
+  article.className = `post-card${pinned ? " pinned-post" : ""}`;
+  article.setAttribute("data-post-id", id);
+  article.innerHTML = `
+    <div class="post-top">
+      <div class="author-badge ${isBlogBadge || isOwnerAuthor ? "" : "student"}">${badgeHtml}</div>
+      <div class="author-meta">
+        ${escapeHtml(author)}${ownerTag}${categoryTag}${pinned ? `<span class="pinned-pill">PINNED</span>` : ""} <span>• ${escapeHtml(timeText)}</span>
+      </div>
+    </div>
+    <p class="post-body">${safeBody}</p>
+    <div class="post-actions">
+      <button class="p-act-btn ${likedByMe ? "liked" : ""}" onclick="toggleLike(this, '${escapeAttr(id)}', ${isSupabase})">♥ <span class="l-num">${likes}</span> Likes</button>
+      <button class="p-act-btn" onclick="openCommentModal('${escapeAttr(id)}', 'Comments', ${isSupabase})">💬 <span class="c-num">${commentCount}</span> Comments</button>
+      ${pinActionHtml}
+      <button class="p-act-btn" onclick="shareItem('${escapeAttr(body.slice(0, 60))}', '${escapeAttr(url || window.location.href)}')">↗ Share</button>
+    </div>
+  `;
+  return article;
+}
+
+async function publishPost() {
+  const user = getCurrentUser();
+  if (!user) {
+    closeModal("composer-modal");
+    openAccountModal(() => openComposerForUser());
+    return;
+  }
+
+  const content = document.getElementById("post-content").value.trim();
+  const pinned = isAdminUser() ? Boolean(document.getElementById("post-pinned")?.checked) : false;
+
+  if (!content) {
+    alert("Write your post before publishing.");
+    return;
+  }
+
+  const { error } = await sb.from("posts").insert({
+    title: content.slice(0, 60),
+    content,
+    pinned,
+    user_id: user.id,
+    author_email: user.name
+  });
+
+  if (error) {
+    alert("Could not publish post: " + error.message);
+    return;
+  }
+
+  document.getElementById("post-content").value = "";
+  if (document.getElementById("post-pinned")) document.getElementById("post-pinned").checked = false;
+  closeModal("composer-modal");
+  await loadSupabaseFeed();
+}
+
+async function togglePinPost(postId, nextPinned) {
+  if (!isAdminUser()) return;
+  const { error } = await sb.from("posts").update({ pinned: nextPinned }).eq("id", postId);
+  if (error) alert(error.message);
+  await loadSupabaseFeed();
+}
+
+async function deleteSupabasePost(postId) {
+  if (!isAdminUser()) return;
+  const { error } = await sb.from("posts").delete().eq("id", postId);
+  if (error) alert(error.message);
+  await loadSupabaseFeed();
+}
+
+async function toggleLike(btn, postId, isSupabase) {
+  if (!getCurrentUser()) {
+    openAccountModal(() => loadSupabaseFeed());
+    return;
+  }
+
+  const numEl = btn.querySelector(".l-num");
+  let val = parseInt(numEl.textContent, 10) || 0;
+
+  if (!isSupabase) {
+    if (btn.classList.contains("liked")) {
+      btn.classList.remove("liked");
+      numEl.textContent = Math.max(0, val - 1);
+    } else {
+      btn.classList.add("liked");
+      numEl.textContent = val + 1;
+    }
+    return;
+  }
+
+  const user = getCurrentUser();
+  const alreadyLiked = likedPostIds.has(postId) || btn.classList.contains("liked");
+  if (alreadyLiked) {
+    const { error } = await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", user.id);
+    if (!error) {
+      likedPostIds.delete(postId);
+      btn.classList.remove("liked");
+      numEl.textContent = Math.max(0, val - 1);
+    }
+  } else {
+    const { error } = await sb.from("post_likes").insert({ post_id: postId, user_id: user.id });
+    if (!error) {
+      likedPostIds.add(postId);
+      btn.classList.add("liked");
+      numEl.textContent = val + 1;
+    }
+  }
+}
+
+async function openCommentModal(postId, title, isSupabase = false) {
+  if (!getCurrentUser()) {
+    openAccountModal(() => openCommentModal(postId, title, isSupabase));
+    return;
+  }
+  activePostId = postId;
+  document.getElementById("comment-modal-title").textContent = title;
+  if (isSupabase) {
+    const { data } = await sb.from("post_comments").select("*").eq("post_id", postId).order("created_at", { ascending: true });
+    commentsStore[postId] = (data || []).map(c => ({
+      author: c.user_id === ADMIN_UID ? ADMIN_NAME : (c.author_email || "Member"),
+      isOwner: c.user_id === ADMIN_UID,
+      text: c.comment_text,
+      likes: 0
+    }));
+  }
+  renderComments();
+  syncCommentAccountBar();
+  openModal("comment-modal");
+}
+
+function syncCommentAccountBar() {
+  const user = getCurrentUser();
+  const bar = document.getElementById("comment-account-bar");
+  if (user) {
+    bar.innerHTML = `
+      <span>Commenting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}</span>
+      <button type="button" class="signin-pill" onclick="closeModal('comment-modal'); openAccountModal();">Account</button>
+    `;
+  }
+}
+
+function renderComments() {
+  const list = commentsStore[activePostId] || [];
+  const thread = document.getElementById("comment-thread");
+  if (!list.length) {
+    thread.innerHTML = '<p style="font-size:12px;color:#5C6F62;">No comments yet.</p>';
+    return;
+  }
+  thread.innerHTML = list.map((c, idx) => `
+    <div class="comment-item">
+      <strong>${escapeHtml(c.author)}</strong>${c.isOwner ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}: ${escapeHtml(c.text)}
+      <div class="comment-foot">
+        <button class="c-like-btn" onclick="likeComment(${idx})">♥ ${c.likes} Like</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function likeComment(idx) {
+  commentsStore[activePostId][idx].likes += 1;
+  renderComments();
+}
+
+async function submitReply() {
+  const user = getCurrentUser();
+  if (!user) {
+    closeModal("comment-modal");
+    openAccountModal(() => openCommentModal(activePostId, "Comments", !String(activePostId).startsWith("blogger-")));
+    return;
+  }
+
+  const text = document.getElementById("reply-text").value.trim();
+  if (!text) return;
+
+  const isSupabasePost = !String(activePostId).startsWith("blogger-");
+  if (isSupabasePost) {
+    const { error } = await sb.from("post_comments").insert({
+      post_id: activePostId,
+      user_id: user.id,
+      author_email: user.name,
+      comment_text: text
+    });
+    if (error) {
+      alert("Could not post comment: " + error.message);
+      return;
+    }
+  }
+
+  if (!commentsStore[activePostId]) commentsStore[activePostId] = [];
+  commentsStore[activePostId].push({ author: user.name, isOwner: isAdminUser(), text, likes: 0 });
+
+  const countEl = document.querySelector(`[data-post-id="${activePostId}"] .c-num`);
+  if (countEl) countEl.textContent = commentsStore[activePostId].length;
+
+  document.getElementById("reply-text").value = "";
+  renderComments();
+}
+
+function shareItem(title, link) {
+  const shareUrl = link || window.location.href;
+  if (navigator.share) {
+    navigator.share({ title, url: shareUrl }).catch(() => {});
+  } else {
+    navigator.clipboard?.writeText(shareUrl);
+    alert("Link copied!");
+  }
+}
+
+async function loadSupabaseFeed() {
+  const container = document.getElementById("feed-container");
+  try {
+    const { data: posts, error } = await sb
+      .from("posts")
+      .select("*")
+      .order("pinned", { ascending: false })
+      .order("created_at", { ascending: false });
+
+    if (error || !posts || !posts.length) return;
+
+    const postIds = posts.map(p => p.id);
+    const { data: likes } = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
+    const { data: comments } = await sb.from("post_comments").select("post_id").in("post_id", postIds);
+
+    likedPostIds = new Set(
+      (likes || []).filter(l => currentAuthUser && l.user_id === currentAuthUser.id).map(l => l.post_id)
+    );
+
+    container.querySelectorAll('[data-sb-post="true"]').forEach(el => el.remove());
+
+    const fragment = document.createDocumentFragment();
+    posts.forEach(post => {
+      const postLikes = (likes || []).filter(l => l.post_id === post.id).length;
+      const postComments = (comments || []).filter(c => c.post_id === post.id).length;
+      const isOwnerAuthor = post.user_id === ADMIN_UID;
+      const authorName = isOwnerAuthor ? ADMIN_NAME : (post.author_email || "Member");
+      const categoryLabel = isOwnerAuthor ? "Owner" : "Member";
+      const timeLabel = post.created_at ? new Date(post.created_at).toLocaleDateString() : "Recent";
+
+      const card = createPostElement({
+        id: post.id,
+        author: authorName,
+        category: categoryLabel,
+        timeText: timeLabel,
+        body: post.content,
+        url: "",
+        likes: postLikes,
+        commentCount: postComments,
+        pinned: Boolean(post.pinned),
+        isSupabase: true,
+        likedByMe: likedPostIds.has(post.id),
+        isOwnerAuthor
       });
-      if (error) return alert(error.message);
-      document.getElementById("commentInput").value = "";
-      await renderComments(activeCommentPostId);
-      await loadFeed();
-    }
-
-    async function loadFeed() {
-      const feedEl = document.getElementById("feed");
-      const { data: posts, error } = await sb
-        .from("posts")
-        .select("*")
-        .order("pinned", { ascending: false })
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        feedEl.innerHTML = `<div class="card empty">Could not load feed: ${escapeHtml(error.message)}</div>`;
-        return;
-      }
-      if (!posts || !posts.length) {
-        feedEl.innerHTML = `<div class="card empty">No posts yet. Tap + to post the first update.</div>`;
-        return;
-      }
-
-      const postIds = posts.map(p => p.id);
-      const { data: likes } = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
-      const { data: comments } = await sb.from("post_comments").select("post_id").in("post_id", postIds);
-
-      likedSet = new Set(
-        (likes || []).filter(l => currentUser && l.user_id === currentUser.id).map(l => l.post_id)
-      );
-
-      feedEl.innerHTML = posts.map(p => {
-        const likeCount = (likes || []).filter(l => l.post_id === p.id).length;
-        const commentCount = (comments || []).filter(c => c.post_id === p.id).length;
-        const authorLabel = p.user_id === ADMIN_UID ? `${ADMIN_NAME} (Admin)` : (p.author_email || "Member");
-        const dateStr = p.created_at ? new Date(p.created_at).toLocaleString() : "";
-
-        const adminControls = isAdmin() ? `
-          <button class="btn" onclick="togglePin('${p.id}', ${!p.pinned})">${p.pinned ? "Unpin" : "Pin"}</button>
-          <button class="btn btn-danger" onclick="deletePost('${p.id}')">Delete</button>
-        ` : "";
-
-        return `
-          <article class="card">
-            ${p.pinned ? `<span class="pinned-badge">PINNED</span>` : ""}
-            <div class="post-meta">
-              <span class="post-author">${escapeHtml(authorLabel)}</span>
-              <span>${escapeHtml(dateStr)}</span>
-            </div>
-            <div class="post-text">${escapeHtml(p.content)}</div>
-            <div class="post-actions">
-              <button class="btn" onclick="toggleLike('${p.id}')">${likedSet.has(p.id) ? "♥" : "♡"} ${likeCount}</button>
-              <button class="btn" onclick="openComments('${p.id}')">💬 ${commentCount}</button>
-              ${adminControls}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function escapeHtml(str) {
-      return String(str ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    sb.auth.onAuthStateChange(async (_event, session) => {
-      currentUser = session?.user ?? null;
-      renderUserHeader();
-      await loadFeed();
+      card.setAttribute("data-sb-post", "true");
+      fragment.appendChild(card);
     });
 
-    (async function init() {
-      const { data } = await sb.auth.getSession();
-      currentUser = data?.session?.user ?? null;
-      renderUserHeader();
-      await loadFeed();
-    })();
-  </script>
+    const firstBlogger = container.querySelector('[id^="post-blogger-"], [data-blogger-post="true"]');
+    if (firstBlogger) container.insertBefore(fragment, firstBlogger);
+    else container.appendChild(fragment);
+  } catch (_err) {
+    // Keep page intact even if network/Supabase is momentarily unreachable
+  }
+}
+
+function fitBannerAds() {
+  document.querySelectorAll(".ad-box").forEach(box => {
+    const available = box.clientWidth - 16;
+    if (available <= 0) return;
+    box.querySelectorAll("iframe, ins, > div").forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > available && rect.width > 0) {
+        const scale = available / rect.width;
+        el.style.transformOrigin = "top center";
+        el.style.transform = `scale(${scale})`;
+        box.style.height = `${Math.ceil(rect.height * scale) + 16}px`;
+      }
+    });
+  });
+}
+
+function getWaecSmsString() {
+  const examNo = document.getElementById("waec-exam-no").value.trim().replace(/\s+/g, "");
+  const pin = document.getElementById("waec-pin").value.trim().replace(/\s+/g, "");
+  const year = document.getElementById("waec-year").value.trim();
+  return `WAEC*${examNo || "EXAMNO"}*${pin || "PIN"}*${year || "YEAR"}`;
+}
+
+function updateWaecHelper() {
+  const examNo = document.getElementById("waec-exam-no").value.trim();
+  const year = document.getElementById("waec-year").value.trim();
+  const type = document.getElementById("waec-type").value;
+  const pin = document.getElementById("waec-pin").value.trim();
+  const serial = document.getElementById("waec-serial").value.trim();
+
+  document.getElementById("waec-summary").innerHTML = `
+    <div><strong>Candidate:</strong> ${escapeHtml(examNo || "Not entered")} (${escapeHtml(year || "-")} • ${escapeHtml(type)})</div>
+    <div><strong>PIN / Serial:</strong> ${escapeHtml(pin || "Not entered")} ${serial ? "/ " + escapeHtml(serial) : ""}</div>
+    <div style="margin-top:6px;"><strong>SMS Format (to 32327):</strong> <code>${escapeHtml(getWaecSmsString())}</code></div>
+  `;
+}
+
+function launchWaecCheck() {
+  const examNo = document.getElementById("waec-exam-no").value.trim();
+  const year = parseInt(document.getElementById("waec-year").value, 10);
+  const pin = document.getElementById("waec-pin").value.trim();
+  const errEl = document.getElementById("waec-error");
+
+  if (!/^\d{7,12}$/.test(examNo)) {
+    errEl.textContent = "Enter a valid WAEC Examination Number (e.g., 10 digits for recent WASSCE).";
+    errEl.style.display = "block";
+    return;
+  }
+  if (!year || year < 1980 || year > 2026) {
+    errEl.textContent = "Enter a valid 4-digit examination year.";
+    errEl.style.display = "block";
+    return;
+  }
+  if (!pin || pin.length < 8) {
+    errEl.textContent = "Enter your scratch card / e-PIN to check your result.";
+    errEl.style.display = "block";
+    return;
+  }
+
+  errEl.style.display = "none";
+  const detailsToCopy = `Exam No: ${examNo} | Year: ${year} | PIN: ${pin}`;
+  navigator.clipboard?.writeText(detailsToCopy).catch(() => {});
+  window.open("https://www.waecdirect.org/", "_blank", "noopener");
+}
+
+function copyWaecSms() {
+  const sms = getWaecSmsString();
+  navigator.clipboard?.writeText(sms).then(() => {
+    alert("Copied SMS format: " + sms + "\nSend it to 32327.");
+  }).catch(() => {
+    alert("Send this SMS to 32327: " + sms);
+  });
+}
+
+window.loadBloggerPosts = function(data) {
+  const entries = (data && data.feed && data.feed.entry) || [];
+  if (!entries.length) return;
+  const container = document.getElementById("feed-container");
+  entries.forEach((entry, i) => {
+    const title = (entry.title && entry.title.$t) || "Untitled Post";
+    const rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || "";
+    const plainText = rawHtml.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+    const excerpt = plainText.length > 190 ? plainText.slice(0, 190) + "..." : plainText;
+    const linkObj = (entry.link || []).find(l => l.rel === "alternate");
+    const postUrl = linkObj ? linkObj.href : "";
+    const dateStr = entry.published && entry.published.$t ? new Date(entry.published.$t).toLocaleDateString() : "Blog";
+
+    const card = createPostElement({
+      id: "blogger-" + i,
+      author: "Mr C Academy Hub",
+      category: "Blog",
+      timeText: dateStr,
+      body: `${title}\n${excerpt}`,
+      url: postUrl,
+      likes: 0,
+      commentCount: 0
+    });
+    card.setAttribute("data-blogger-post", "true");
+    container.appendChild(card);
+  });
+};
+
+if (BLOGGER_HOST) {
+  const script = document.createElement("script");
+  script.src = `https://${BLOGGER_HOST}/feeds/posts/default?alt=json-in-script&max-results=10&callback=loadBloggerPosts`;
+  document.body.appendChild(script);
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function escapeAttr(str) {
+  return escapeHtml(str).replace(/`/g, "&#96;");
+}
+
+window.addEventListener("click", (e) => {
+  if (e.target.classList.contains("modal-overlay")) {
+    e.target.style.display = "none";
+  }
+});
+
+window.addEventListener("resize", fitBannerAds);
+window.addEventListener("load", () => {
+  fitBannerAds();
+  setTimeout(fitBannerAds, 1200);
+});
+
+(async function initHub() {
+  try {
+    const { data } = await sb.auth.getSession();
+    currentAuthUser = data?.session?.user || null;
+  } catch (_err) {
+    currentAuthUser = null;
+  }
+  syncAccountUI();
+  await loadSupabaseFeed();
+  fitBannerAds();
+})();
+
+sb.auth.onAuthStateChange(async (_event, session) => {
+  currentAuthUser = session?.user || null;
+  syncAccountUI();
+  await loadSupabaseFeed();
+});
+</script>
+
 </body>
+<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
+<script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
 </html>
