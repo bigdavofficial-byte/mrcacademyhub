@@ -1,672 +1,903 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="logo.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B4D2A">
-<title>Resources - Mr C Academy Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --green: #0B4D2A;
-  --green-mid: #12693B;
-  --green-light: #EBF5EE;
-  --yellow: #FFC300;
-  --dark: #0E1E14;
-  --bg: #F6F8F7;
-  --card: #FFFFFF;
-  --border: #E8EEEA;
-  --muted: #5A6D5E;
-  --tg: #229ED9;
-  --wa: #16A34A;
-}
+  <link rel="icon" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090D0B">
+  <title>Resources — Mr C' Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAFA;
+      --surface: #FFFFFF;
+      --surface-alt: #F4F5F6;
+      --ink: #0B0F0D;
+      --muted: #5A6560;
+      --border: #E4E7E5;
+      --border-strong: #CBD2CE;
+      --brand: #0B4D2A;
+      --brand-hover: #083B20;
+      --brand-tint: #ECF5F0;
+      --tg: #229ED9;
+      --wa: #16A34A;
+      --radius: 14px;
+    }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-}
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--dark);
-}
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* CONTAINED TOP AD BAR */
-.top-ad-strip {
-  width: 100%;
-  background: #F1F4F2;
-  border-bottom: 1px solid var(--border);
-  padding: 8px 4%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-}
+    /* TOP NAVIGATION BAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-.ad-box {
-  width: 100%;
-  max-width: 1120px;
-  min-height: 54px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
+    .navbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-.ad-box iframe,
-.ad-box > div,
-.ad-box ins,
-.ad-box img {
-  max-width: 100% !important;
-  height: auto !important;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--ink);
+    }
 
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-  padding: 13px 5%;
-  background: #FFFFFF;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 1px solid var(--border);
-}
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  color: var(--green);
-  font-size: 16px;
-  line-height: 1.1;
-  text-decoration: none;
-  flex-shrink: 0;
-}
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
 
-.logo img {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #F6F8F7;
-  object-fit: contain;
-}
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
 
-nav {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  flex-wrap: wrap;
-}
+    .back-home:hover {
+      background: var(--brand);
+      transform: translateY(-1px);
+    }
 
-nav a {
-  text-decoration: none;
-  color: #444;
-  font-size: 13px;
-  font-weight: 600;
-}
+    /* PINNED SIDE CHANNELS (BESIDE THE PAGE) */
+    .side-channel-dock {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 0 6px 6px;
+    }
 
-nav a:hover, nav a.active {
-  color: var(--green);
-  font-weight: 700;
-}
+    .dock-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 12px 11px 13px;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -4px 6px 18px rgba(0, 0, 0, 0.14);
+      transition: padding-right 0.15s ease, filter 0.15s ease;
+    }
 
-.login {
-  border: 1.5px solid var(--green);
-  padding: 7px 16px;
-  border-radius: 100px;
-  color: var(--green);
-  font-weight: 700;
-  font-size: 12.5px;
-  text-decoration: none;
-  white-space: nowrap;
-}
+    .dock-pill:hover {
+      padding-right: 18px;
+      filter: brightness(1.05);
+    }
 
-.login:hover {
-  background: var(--green-light);
-}
+    .dock-pill.wa {
+      background: var(--wa);
+    }
 
-.hero-small {
-  padding: 34px 5% 26px;
-  background: linear-gradient(180deg, #EEF8F1 0%, var(--bg) 100%);
-  border-bottom: 1px solid var(--border);
-}
+    .dock-pill.tg {
+      background: var(--tg);
+    }
 
-.hero-inner {
-  max-width: 1160px;
-  margin: 0 auto;
-}
+    .dock-pill svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
 
-.hero-small h1 {
-  font-size: 40px;
-  line-height: 1.08;
-  letter-spacing: -1px;
-}
+    @media (max-width: 640px) {
+      .dock-pill {
+        padding: 10px 9px 10px 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+      .dock-text {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        letter-spacing: 0.03em;
+      }
+    }
 
-.hero-small h1 span {
-  color: var(--green);
-}
+    /* CONTAINED AD SHELL */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 54px; /* keeps clear space beside pinned side channels */
+    }
 
-.hero-small p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 15px;
-  max-width: 560px;
-  line-height: 1.5;
-}
+    @media (min-width: 1320px) {
+      .container {
+        padding-right: 20px;
+      }
+    }
 
-.trust {
-  display: flex;
-  gap: 24px;
-  justify-content: center;
-  padding: 12px 5%;
-  background: var(--dark);
-  color: #D6E8D8;
-  font-size: 12.5px;
-  font-weight: 600;
-  flex-wrap: wrap;
-}
+    .ad-wrapper {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
 
-.section {
-  max-width: 1160px;
-  margin: 0 auto;
-  padding: 26px 5% 60px;
-}
+    .ad-caption {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
 
-.grid-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.85fr);
-  gap: 20px;
-  align-items: start;
-}
+    .ad-stage {
+      width: 100%;
+      max-width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
 
-@media (max-width: 950px) {
-  .grid-main {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero-small h1 {
-    font-size: 30px;
-  }
-  nav {
-    display: none;
-  }
-}
+    .ad-stage iframe,
+    .ad-stage > div,
+    .ad-stage ins,
+    .ad-stage img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
 
-.side-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  position: sticky;
-  top: 82px;
-}
+    /* MINIMALIST HERO + SEARCH */
+    .hero {
+      padding-top: 28px;
+      padding-bottom: 22px;
+    }
 
-@media (max-width: 950px) {
-  .side-stack {
-    position: static;
-  }
-}
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
 
-.card-premium {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 20px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-tint);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
 
-.card-premium:hover {
-  box-shadow: 0 12px 28px rgba(14, 30, 20, 0.06);
-}
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+    }
 
-.top {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 6px;
-}
+    .hero p {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.5;
+    }
 
-.ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  font-size: 20px;
-  flex-shrink: 0;
-}
+    .search-bar {
+      position: relative;
+      max-width: 540px;
+      width: 100%;
+    }
 
-.badge {
-  margin-top: 14px;
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 700;
-}
+    .search-bar input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
 
-.badge-free {
-  background: #E8F5E9;
-  color: var(--green);
-  border: 1px solid #C8E6C9;
-}
+    .search-bar input:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(11, 15, 13, 0.06);
+    }
 
-.link-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  margin-top: 10px;
-  background: #FFFFFF;
-}
+    .search-bar svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+    }
 
-.link-card h4 {
-  font-size: 14px;
-  font-weight: 800;
-}
+    /* MAIN 2-COLUMN GRID */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.95fr);
+      gap: 20px;
+      align-items: start;
+      padding-bottom: 64px;
+    }
 
-.link-card p {
-  font-size: 12px;
-  color: #5C6F62;
-  margin-top: 3px;
-  line-height: 1.4;
-}
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero h1 {
+        font-size: 26px;
+      }
+    }
 
-.btn-go {
-  background: var(--green);
-  color: #FFFFFF;
-  padding: 8px 15px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
 
-.btn-go.yellow {
-  background: var(--yellow);
-  color: #0E1E14;
-}
+    .card:last-child {
+      margin-bottom: 0;
+    }
 
-.side-channel-btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 11px 14px;
-  border-radius: 12px;
-  text-decoration: none;
-  color: #FFFFFF;
-  font-size: 13px;
-  font-weight: 800;
-  margin-top: 10px;
-}
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
 
-.side-channel-btn.tg {
-  background: var(--tg);
-}
+    .card-header h2 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
 
-.side-channel-btn.wa {
-  background: var(--wa);
-}
+    .card-header span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 500;
+    }
 
-.calc-row {
-  display: grid;
-  grid-template-columns: 1.6fr 0.6fr 0.6fr 28px;
-  gap: 8px;
-  margin-bottom: 8px;
-  align-items: center;
-}
+    /* CLEAN PORTAL LIST */
+    .portal-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--surface);
+      margin-bottom: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
 
-.calc-row input,
-.calc-row select {
-  width: 100%;
-  padding: 10px 10px;
-  border: 1.5px solid #e5e5e5;
-  border-radius: 12px;
-  font-size: 13px;
-  outline: none;
-  background: #FFFFFF;
-}
+    .portal-item:last-child {
+      margin-bottom: 0;
+    }
 
-.calc-row input:focus,
-.calc-row select:focus {
-  border-color: var(--green);
-}
+    .portal-item:hover {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
 
-.del {
-  width: 28px;
-  height: 36px;
-  border: 1px solid #eee;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  background: #fff;
-  font-weight: 700;
-}
+    .portal-info h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
-.add-btn {
-  width: 100%;
-  padding: 11px;
-  border: 1px dashed #c5d6c8;
-  border-radius: 12px;
-  background: #F6FFF2;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-  margin-top: 6px;
-  color: var(--green);
-}
+    .portal-info p {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
 
-.result-dark {
-  background: var(--dark);
-  color: #fff;
-  border-radius: 18px;
-  padding: 16px 18px;
-  margin-top: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+    .portal-cta {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
 
-.result-dark .big {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.1;
-}
+    .portal-cta:hover {
+      background: var(--brand);
+    }
 
-.result-dark .label {
-  font-size: 11px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #A8BEAB;
-  font-weight: 700;
-}
+    .portal-cta.secondary {
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
 
-footer {
-  background: #0E1E14;
-  color: #C8D9CA;
-  padding: 28px 5%;
-  text-align: center;
-  font-size: 13px;
-}
-</style>
-<!-- SOCIAL BAR AD -->
-<script data-cfasync="false" src="https://bauval.org/14/81d98344f2f95ced9cf7369e6e207293"></script>
+    .portal-cta.secondary:hover {
+      border-color: var(--ink);
+      background: #FFFFFF;
+    }
+
+    .portal-cta.wa-btn {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    /* TMA NOTICE */
+    .notice-bar {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .notice-bar h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .notice-bar p {
+      font-size: 13px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    /* EMAIL DIRECTORY GRID */
+    .email-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .email-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .email-box {
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+    }
+
+    .email-box small {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .email-box span {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    /* CGPA CALCULATOR */
+    .sticky-side {
+      position: sticky;
+      top: 78px;
+    }
+
+    @media (max-width: 960px) {
+      .sticky-side {
+        position: static;
+      }
+    }
+
+    .calc-head-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) 64px 72px 32px;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .calc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) 64px 72px 32px;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .calc-row input,
+    .calc-row select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--ink);
+      background: #FFFFFF;
+      outline: none;
+    }
+
+    .calc-row input:focus,
+    .calc-row select:focus {
+      border-color: var(--ink);
+    }
+
+    .del-row {
+      width: 32px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: #B91C1C;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-row-btn {
+      width: 100%;
+      margin-top: 4px;
+      padding: 10px;
+      border-radius: 9px;
+      border: 1px dashed var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-row-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .cgpa-summary {
+      margin-top: 14px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cgpa-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94A3B8;
+    }
+
+    .cgpa-value {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+
+    .cgpa-meta {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 4px;
+    }
+
+    .calc-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .calc-btns button {
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-run {
+      background: var(--brand);
+      border: none;
+      color: #FFFFFF;
+    }
+
+    .btn-run:hover {
+      background: var(--brand-hover);
+    }
+
+    .grade-key {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+  </style>
+  <!-- SOCIAL BAR AD -->
+  <script data-cfasync="false" src="https://bauval.org/14/81d98344f2f95ced9cf7369e6e207293"></script>
 </head>
 <body>
 
-<!-- TOP BANNER AD INSIDE CONTAINER -->
-<div class="top-ad-strip">
-  <div class="ad-box" id="top-ad-box">
-    <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
-    <script src="https://bauval.org/22/883db4817d5e178b6cf1e171548f7d9f"></script>
-  </div>
-</div>
+  <!-- PINNED SIDE CHANNELS BESIDE THE PAGE -->
+  <aside class="side-channel-dock" aria-label="Official Channels">
+    <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="dock-pill wa">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"/></svg>
+      <span class="dock-text">WhatsApp</span>
+    </a>
+    <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="dock-pill tg">
+      <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span class="dock-text">Telegram</span>
+    </a>
+  </aside>
 
-<header>
-  <a href="index.html" class="logo">
-    <img src="logo.png" alt="logo" onerror="this.style.display='none';">
-    <div>Mr C Academy<br>Hub</div>
-  </a>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="tma.html">TMA Booking</a>
-    <a href="quiz.html">Quiz</a>
-    <a href="past-questions.html">Past Questions</a>
-    <a href="materials.html">Course Materials</a>
-    <a href="summary.html">Summary Shop</a>
-    <a href="project.html">Project</a>
-    <a href="resources.html" class="active">Resources</a>
-  </nav>
-  <a href="index.html" class="login">Hub</a>
-</header>
+  <!-- CLEAN TOP HEADER -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Mr C' Academy" onerror="this.style.display='none';">
+        <span class="brand-name">Mr C' Academy</span>
+      </a>
+      <a href="index.html" class="back-home">← Back to Home Page</a>
+    </div>
+  </header>
 
-<section class="hero-small">
-  <div class="hero-inner">
-    <h1>Official NOUN Portals &amp; <span>Student Resources</span></h1>
-    <p>Verified links for eLearn, student portal, support tickets, complaint emails, and our 5.0 CGPA calculator.</p>
-  </div>
-</section>
-
-<div class="trust">
-  <span>✓ Verified NOUN Links</span>
-  <span>★ Premium Tools</span>
-  <span>◍ Free For All Students</span>
-</div>
-
-<section class="section">
-  <div class="grid-main">
-    <div>
-      <div class="card-premium">
-        <div class="top">
-          <div class="ic" style="background:#DCF8C6">🔗</div>
-          <h3>Official NOUN Portals</h3>
-        </div>
-        <p style="color:#666;font-size:13px;margin-top:4px">Use matric number in small letters. Bookmark these links.</p>
-
-        <div class="link-card">
-          <div>
-            <h4>1. NOUN TMA Portal (eLearn)</h4>
-            <p>Submit TMA, watch GST videos • elearn.nou.edu.ng</p>
-          </div>
-          <a class="btn-go" href="https://elearn.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
-        </div>
-
-        <div class="link-card">
-          <div>
-            <h4>2. NOUN Students Portal</h4>
-            <p>Course reg, exam reg, results • nouonline.net</p>
-          </div>
-          <a class="btn-go" href="https://www.nouonline.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
-        </div>
-
-        <div class="link-card">
-          <div>
-            <h4>3. NOUN e-Ticket / Support</h4>
-            <p>Fix wallet, missing results, complaints • support.nou.edu.ng</p>
-          </div>
-          <a class="btn-go yellow" href="https://support.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
-        </div>
-
-        <div class="link-card">
-          <div>
-            <h4>4. NOUN Main Site</h4>
-            <p>News, calendar, centres • nou.edu.ng</p>
-          </div>
-          <a class="btn-go" style="background:#fff;color:var(--green);border:1.5px solid var(--green)" href="https://nou.edu.ng" target="_blank" rel="noopener">Open →</a>
-        </div>
-
-        <div class="link-card">
-          <div>
-            <h4>5. NOUN eLearn Login (New)</h4>
-            <p>Facilitation, TMAs, business plan • elearn.nou.edu.ng/login</p>
-          </div>
-          <a class="btn-go" href="https://elearn.nou.edu.ng/login/index.php" target="_blank" rel="noopener">Open →</a>
-        </div>
-
-        <div class="link-card" style="border-left:3px solid var(--yellow)">
-          <div>
-            <h4>6. NOUN Complaint Emails</h4>
-            <p>centralinfo@noun.edu.ng • dea@noun.edu.ng • noumis@noun.edu.ng</p>
-          </div>
-          <a class="btn-go yellow" href="mailto:centralinfo@noun.edu.ng">Email →</a>
-        </div>
-
-        <div class="link-card">
-          <div>
-            <h4>7. WhatsApp Channel</h4>
-            <p>Latest NOUN updates • Join channel</p>
-          </div>
-          <a class="btn-go" style="background:#25D366" href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener">Join →</a>
-        </div>
-
-        <span class="badge badge-free">✓ 100% Verified Links</span>
-      </div>
-
-      <!-- CONTAINED NATIVE BANNER -->
-      <div class="ad-box" id="bottom-ad-box" style="margin-top:16px;">
-        <script async="async" data-cfasync="false" src="https://bauval.org/21/0a49abfad0effb6be70938495889998a"></script>
-        <div id="container-0a49abfad0effb6be70938495889998a"></div>
-      </div>
-
-      <div class="card-premium" style="margin-top:16px;background:#0E1E14;color:#fff;border-color:#0E1E14">
-        <h3 style="font-size:18px">Pro Tip for TMA</h3>
-        <p style="font-size:13px;color:#A8BEAB;margin-top:6px;line-height:1.5">Always practice on our Quiz page before submitting on eLearn. TMA is 30% of your final grade. Submit 48hrs before deadline to avoid network issues.</p>
-      </div>
-
-      <div class="card-premium" style="margin-top:16px">
-        <div class="top">
-          <div class="ic" style="background:#E3F2FD">📧</div>
-          <h3>NOUN Official Complaint Emails</h3>
-        </div>
-        <div style="font-size:13px;line-height:1.7;color:#333;margin-top:10px">
-          <p><b>General:</b> centralinfo@noun.edu.ng</p>
-          <p><b>Exams:</b> dea@noun.edu.ng</p>
-          <p><b>Portal:</b> noumis@noun.edu.ng</p>
-          <p><b>Transcript:</b> spgs@noun.edu.ng</p>
-          <p><b>Projects:</b> lcms@noun.edu.ng</p>
-          <p><b>Payment:</b> noumis@noun.edu.ng CC studentaccount@noun.edu.ng</p>
-          <p><b>Missing GST:</b> ceags@noun.edu.ng CC dea@noun.edu.ng</p>
-          <p><b>Missing Grade:</b> dea@noun.edu.ng</p>
-          <p><b>SIWES:</b> siwes@noun.edu.ng CC lcms@noun.edu.ng</p>
-          <p style="margin-top:8px;color:#666;font-size:12px">Always include your CORRECT Matric number in the body of your mail.</p>
-        </div>
+  <!-- TOP CONTAINED BANNER AD -->
+  <div class="container">
+    <div class="ad-wrapper">
+      <div class="ad-caption">Sponsored</div>
+      <div class="ad-stage" id="top-banner-stage">
+        <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+        <script src="https://bauval.org/22/883db4817d5e178b6cf1e171548f7d9f"></script>
       </div>
     </div>
+  </div>
 
-    <!-- SIDEBAR: CHANNELS + CGPA CALCULATOR -->
-    <aside class="side-stack">
-      <div class="card-premium">
-        <h3 style="font-size:16px;font-weight:800;">Official Channels</h3>
-        <p style="color:#666;font-size:12px;margin-top:4px;">Follow our channels on the side for NOUN updates and study alerts.</p>
-        <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="side-channel-btn tg">
-          <span>Telegram Channel</span>
-          <span>↗</span>
-        </a>
-        <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="side-channel-btn wa">
-          <span>WhatsApp Channel</span>
-          <span>↗</span>
-        </a>
+  <!-- HERO & INSTANT FILTER -->
+  <section class="container hero">
+    <div class="hero-top">
+      <div>
+        <span class="hero-eyebrow">Verified Student Directory</span>
+        <h1>NOUN Portals &amp; Resources</h1>
+        <p>Direct links to official NOUN portals, support email desks, and a 5.0 CGPA calculator.</p>
+      </div>
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="resourceSearch" placeholder="Filter portals or complaint emails (e.g. eLearn, GST, Exam)..." oninput="filterDirectory()">
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="container main-grid">
+    <div>
+      <!-- OFFICIAL PORTALS -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Official NOUN Portals</h2>
+          <span>Enter matric number in lowercase</span>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>1. NOUN TMA Portal (eLearn)</h3>
+            <p>Submit TMA assignments and watch GST facilitation videos • elearn.nou.edu.ng</p>
+          </div>
+          <a class="portal-cta" href="https://elearn.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>2. NOUN Students Portal</h3>
+            <p>Course registration, exam registration, and semester results • nouonline.net</p>
+          </div>
+          <a class="portal-cta" href="https://www.nouonline.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>3. NOUN e-Ticket / Support</h3>
+            <p>Wallet funding issues, missing results, and student complaints • support.nou.edu.ng</p>
+          </div>
+          <a class="portal-cta secondary" href="https://support.nou.edu.ng" target="_blank" rel="noopener">Open →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>4. NOUN Main Website</h3>
+            <p>Official announcements, academic calendar, and study centres • nou.edu.ng</p>
+          </div>
+          <a class="portal-cta secondary" href="https://nou.edu.ng" target="_blank" rel="noopener">Open →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>5. NOUN eLearn Login (Direct)</h3>
+            <p>Facilitation sessions, TMAs, and business plan submission • elearn.nou.edu.ng/login</p>
+          </div>
+          <a class="portal-cta" href="https://elearn.nou.edu.ng/login/index.php" target="_blank" rel="noopener">Open →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>6. NOUN Complaint Emails</h3>
+            <p>centralinfo@noun.edu.ng • dea@noun.edu.ng • noumis@noun.edu.ng</p>
+          </div>
+          <a class="portal-cta secondary" href="mailto:centralinfo@noun.edu.ng">Email →</a>
+        </div>
+
+        <div class="portal-item filter-entry">
+          <div class="portal-info">
+            <h3>7. WhatsApp Update Channel</h3>
+            <p>Get real-time NOUN updates and study alerts on WhatsApp</p>
+          </div>
+          <a class="portal-cta wa-btn" href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener">Join →</a>
+        </div>
+      </section>
+
+      <!-- CONTAINED NATIVE AD -->
+      <div class="ad-wrapper" style="margin-top:0; margin-bottom:18px;">
+        <div class="ad-caption">Sponsored</div>
+        <div class="ad-stage" id="native-banner-stage">
+          <script async="async" data-cfasync="false" src="https://bauval.org/21/0a49abfad0effb6be70938495889998a"></script>
+          <div id="container-0a49abfad0effb6be70938495889998a"></div>
+        </div>
       </div>
 
-      <div class="card-premium">
-        <div class="top">
-          <div class="ic" style="background:#FFF3C4">🎓</div>
-          <h3>CGPA Calculator</h3>
+      <!-- TMA REMINDER -->
+      <div class="notice-bar">
+        <h3>TMA Submission Reminder (30% of Final Score)</h3>
+        <p>Practice on the Quiz page before submitting on eLearn, and complete submissions at least 48 hours before the deadline to avoid network congestion.</p>
+      </div>
+
+      <!-- OFFICIAL COMPLAINT EMAILS -->
+      <section class="card">
+        <div class="card-header">
+          <h2>NOUN Official Complaint Emails</h2>
+          <span>Always include your Matric number</span>
         </div>
-        <p style="color:#666;font-size:12px;margin:4px 0 14px">NOUN 5.0 Scale: A=5, B=4, C=3, D=2, E=1, F=0</p>
-        <div style="font-size:11px;color:#999;display:grid;grid-template-columns:1.6fr .6fr .6fr 28px;gap:8px;margin-bottom:6px">
-          <span>Course</span><span>Unit</span><span>Grade</span><span></span>
+        <div class="email-grid">
+          <div class="email-box filter-entry"><small>General Inquiries</small><span>centralinfo@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Exams &amp; Assessment</small><span>dea@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Student Portal</small><span>noumis@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Transcript</small><span>spgs@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Projects</small><span>lcms@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Payment Issues</small><span>noumis@noun.edu.ng CC studentaccount@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Missing GST</small><span>ceags@noun.edu.ng CC dea@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>Missing Grade</small><span>dea@noun.edu.ng</span></div>
+          <div class="email-box filter-entry"><small>SIWES</small><span>siwes@noun.edu.ng CC lcms@noun.edu.ng</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: CGPA CALCULATOR -->
+    <aside class="sticky-side">
+      <section class="card">
+        <div class="card-header">
+          <h2>CGPA Calculator</h2>
+          <span>NOUN 5.0 Scale</span>
+        </div>
+
+        <div class="calc-head-row">
+          <span>Course</span>
+          <span>Unit</span>
+          <span>Grade</span>
+          <span></span>
         </div>
         <div id="rows"></div>
-        <button class="add-btn" onclick="addRow()">+ Add Course</button>
-        <div class="result-dark">
+
+        <button type="button" class="add-row-btn" onclick="addRow()">+ Add Course</button>
+
+        <div class="cgpa-summary">
           <div>
-            <div class="label">CGPA</div>
-            <div class="big" id="cgpa">0.00</div>
-            <div style="font-size:12px;color:#A8BEAB;margin-top:4px">Class: <b id="class" style="color:var(--yellow)">-</b> • Units: <span id="units">0</span></div>
+            <div class="cgpa-label">Cumulative GPA</div>
+            <div class="cgpa-value" id="cgpa">0.00</div>
+            <div class="cgpa-meta">Class: <b id="class" style="color:#FFC300;">-</b> • Units: <span id="units">0</span></div>
           </div>
-          <div style="text-align:right">
-            <div class="label">GPA</div>
-            <div class="big" id="gpa" style="font-size:26px">0.00</div>
+          <div style="text-align:right;">
+            <div class="cgpa-label">GPA</div>
+            <div class="cgpa-value" id="gpa" style="font-size:24px;">0.00</div>
           </div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px">
-          <button onclick="resetCalc()" style="flex:1;padding:11px;border-radius:100px;border:1.5px solid #e5e5e5;background:#fff;font-weight:700;cursor:pointer">Reset</button>
-          <button onclick="calculate()" style="flex:1;padding:11px;border-radius:100px;border:none;background:var(--green);color:#fff;font-weight:700;cursor:pointer">Calculate</button>
+
+        <div class="calc-btns">
+          <button type="button" class="btn-clear" onclick="resetCalc()">Reset</button>
+          <button type="button" class="btn-run" onclick="calculate()">Calculate</button>
         </div>
-        <p style="font-size:11px;color:#888;margin-top:12px;line-height:1.5">First ≥4.5 | Second Upper ≥3.5 | Second Lower ≥2.4 | Third ≥1.5 | Pass ≥1.0</p>
-      </div>
+
+        <p class="grade-key">A=5, B=4, C=3, D=2, E=1, F=0 • First ≥4.5 | Second Upper ≥3.5 | Second Lower ≥2.4 | Third ≥1.5 | Pass ≥1.0</p>
+      </section>
     </aside>
-  </div>
-</section>
+  </main>
 
-<footer>© 2026 Mr C Academy Hub • Not affiliated with NOUN • Made for NOUN Students ❤️</footer>
+  <footer>© 2026 Mr C' Academy • Not affiliated with NOUN • Built for NOUN Students</footer>
 
-<script>
-const grades = { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 };
+  <script>
+    const grades = { A: 5, B: 4, C: 3, D: 2, E: 1, F: 0 };
 
-function addRow(c = '', u = '', g = 'A') {
-  const div = document.createElement('div');
-  div.className = 'calc-row';
-  div.innerHTML = `<input placeholder="e.g. GST101" value="${c}"><input type="number" min="1" max="6" value="${u}"><select><option ${g=='A'?'selected':''}>A</option><option ${g=='B'?'selected':''}>B</option><option ${g=='C'?'selected':''}>C</option><option ${g=='D'?'selected':''}>D</option><option ${g=='E'?'selected':''}>E</option><option ${g=='F'?'selected':''}>F</option></select><div class="del" onclick="this.parentElement.remove();calculate()">×</div>`;
-  div.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calculate));
-  document.getElementById('rows').appendChild(div);
-}
-
-function calculate() {
-  let tp = 0, tu = 0;
-  document.querySelectorAll('.calc-row').forEach(r => {
-    let unit = parseFloat(r.children[1].value) || 0;
-    let grade = r.children[2].value;
-    if (unit > 0) {
-      tp += unit * grades[grade];
-      tu += unit;
+    function addRow(c = '', u = '', g = 'A') {
+      const div = document.createElement('div');
+      div.className = 'calc-row';
+      div.innerHTML = `<input placeholder="GST101" value="${c}"><input type="number" min="1" max="6" placeholder="2" value="${u}"><select><option ${g=='A'?'selected':''}>A</option><option ${g=='B'?'selected':''}>B</option><option ${g=='C'?'selected':''}>C</option><option ${g=='D'?'selected':''}>D</option><option ${g=='E'?'selected':''}>E</option><option ${g=='F'?'selected':''}>F</option></select><button type="button" class="del-row" onclick="this.parentElement.remove();calculate()">×</button>`;
+      div.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calculate));
+      document.getElementById('rows').appendChild(div);
     }
-  });
-  let cgpa = tu ? tp / tu : 0;
-  document.getElementById('cgpa').textContent = cgpa.toFixed(2);
-  document.getElementById('gpa').textContent = cgpa.toFixed(2);
-  document.getElementById('units').textContent = tu;
-  let cls = '-';
-  if (cgpa >= 4.5) cls = 'First Class';
-  else if (cgpa >= 3.5) cls = 'Second Upper';
-  else if (cgpa >= 2.4) cls = 'Second Lower';
-  else if (cgpa >= 1.5) cls = 'Third Class';
-  else if (cgpa >= 1.0) cls = 'Pass';
-  else if (tu > 0) cls = 'Fail';
-  document.getElementById('class').textContent = cls;
-}
 
-function resetCalc() {
-  document.getElementById('rows').innerHTML = '';
-  addRow('GST101', '2', 'A');
-  addRow('CIT102', '3', 'B');
-  addRow('ENT101', '2', 'A');
-  calculate();
-}
+    function calculate() {
+      let tp = 0, tu = 0;
+      document.querySelectorAll('.calc-row').forEach(r => {
+        const unit = parseFloat(r.children[1].value) || 0;
+        const grade = r.children[2].value;
+        if (unit > 0) {
+          tp += unit * grades[grade];
+          tu += unit;
+        }
+      });
+      const cgpa = tu ? tp / tu : 0;
+      document.getElementById('cgpa').textContent = cgpa.toFixed(2);
+      document.getElementById('gpa').textContent = cgpa.toFixed(2);
+      document.getElementById('units').textContent = tu;
 
-function fitAds() {
-  document.querySelectorAll('.ad-box').forEach(box => {
-    const maxW = box.clientWidth - 16;
-    if (maxW <= 0) return;
-    box.querySelectorAll('iframe, ins, > div').forEach(el => {
-      if (el.id === 'container-0a49abfad0effb6be70938495889998a' && !el.children.length) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.width > maxW && rect.width > 0) {
-        const scale = maxW / rect.width;
-        el.style.transformOrigin = 'top center';
-        el.style.transform = `scale(${scale})`;
-      }
+      let cls = '-';
+      if (cgpa >= 4.5) cls = 'First Class';
+      else if (cgpa >= 3.5) cls = 'Second Upper';
+      else if (cgpa >= 2.4) cls = 'Second Lower';
+      else if (cgpa >= 1.5) cls = 'Third Class';
+      else if (cgpa >= 1.0) cls = 'Pass';
+      else if (tu > 0) cls = 'Fail';
+      document.getElementById('class').textContent = cls;
+    }
+
+    function resetCalc() {
+      document.getElementById('rows').innerHTML = '';
+      addRow('GST101', '2', 'A');
+      addRow('CIT102', '3', 'B');
+      addRow('ENT101', '2', 'A');
+      calculate();
+    }
+
+    function filterDirectory() {
+      const q = document.getElementById('resourceSearch').value.trim().toLowerCase();
+      document.querySelectorAll('.filter-entry').forEach(el => {
+        el.style.display = el.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    function fitAds() {
+      document.querySelectorAll('.ad-stage').forEach(stage => {
+        const available = stage.clientWidth;
+        if (available <= 0) return;
+        stage.querySelectorAll('iframe, ins, > div').forEach(el => {
+          if (el.id === 'container-0a49abfad0effb6be70938495889998a' && !el.children.length) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width > available && rect.width > 0) {
+            const scale = available / rect.width;
+            el.style.transformOrigin = 'top center';
+            el.style.transform = `scale(${scale})`;
+          }
+        });
+      });
+    }
+
+    resetCalc();
+    window.addEventListener('resize', fitAds);
+    window.addEventListener('load', () => {
+      fitAds();
+      setTimeout(fitAds, 1200);
     });
-  });
-}
-
-resetCalc();
-window.addEventListener('resize', fitAds);
-window.addEventListener('load', () => {
-  fitAds();
-  setTimeout(fitAds, 1200);
-});
-</script>
+  </script>
 </body>
 </html>
