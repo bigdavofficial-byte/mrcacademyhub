@@ -205,6 +205,12 @@ header {
   padding: 10px 4% 20px;
 }
 
+@media (max-width: 600px) {
+  .container {
+    padding-right: 76px;
+  }
+}
+
 /* SOCIAL PROOF BAR */
 .proof-card {
   background: #FFFFFF;
@@ -490,7 +496,7 @@ header {
   border-radius: 16px;
   padding: 15px;
   margin-bottom: 12px;
-  padding-right: 68px;
+  padding-right: 16px;
 }
 
 .post-card.pinned-post {
@@ -595,7 +601,7 @@ header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
   padding-top: 9px;
   border-top: 1px solid #F1F4F2;
 }
@@ -608,7 +614,7 @@ header {
   color: var(--muted);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
 }
 
@@ -616,27 +622,11 @@ header {
   color: #DC2626;
 }
 
-.admin-post-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
+.p-act-btn.pin-btn.pinned-active {
+  color: var(--green);
 }
 
-.mini-action-btn {
-  border: 1px solid var(--border);
-  background: #F7F8F4;
-  color: var(--dark);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.mini-action-btn.danger {
-  border-color: #FECACA;
-  background: #FEF2F2;
+.p-act-btn.del-btn:hover {
   color: #B91C1C;
 }
 
@@ -1030,9 +1020,6 @@ header {
 }
 
 @media (min-width: 768px) {
-  .post-card {
-    padding-right: 16px;
-  }
   .floating-stack {
     right: 28px;
   }
@@ -1051,7 +1038,7 @@ header {
     <div class="brand-info">
       <h1>Mr C Academy Hub</h1>
       <div class="brand-sub">
-        <span class="mini-avatar" id="user-initial">S</span>
+        <span class="mini-avatar" id="user-initial">G</span>
         <span id="greeting-text">Guest</span>
       </div>
     </div>
@@ -1545,8 +1532,8 @@ function syncAccountUI() {
     document.getElementById("profile-display-name").textContent = user.name;
     document.getElementById("profile-display-meta").textContent = user.dept || user.email || "Signed In";
   } else {
-    initialEl.textContent = "M";
-    greetEl.textContent = "Mr. Consistent";
+    initialEl.textContent = "G";
+    greetEl.textContent = "Guest";
     hdrBtn.textContent = "Sign In";
     profileBox.style.display = "none";
     authForms.style.display = "block";
@@ -1699,15 +1686,14 @@ function createPostElement({ id, author, category, timeText, title, body, url, l
     ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`
     : escapeHtml(title);
 
-  const adminControls = (isSupabase && isAdminUser()) ? `
-    <div class="admin-post-bar">
-      <button type="button" class="mini-action-btn" onclick="togglePinPost('${escapeAttr(id)}', ${!pinned})">
-        ${pinned ? "Unpin Post" : "Pin to Top"}
-      </button>
-      <button type="button" class="mini-action-btn danger" onclick="deleteSupabasePost('${escapeAttr(id)}')">
-        Delete Post
-      </button>
-    </div>
+  const canManage = isSupabase && isAdminUser();
+  const pinActionHtml = canManage ? `
+    <button class="p-act-btn pin-btn ${pinned ? "pinned-active" : ""}" onclick="togglePinPost('${escapeAttr(id)}', ${!pinned})">
+      📌 ${pinned ? "Unpin" : "Pin"}
+    </button>
+    <button class="p-act-btn del-btn" onclick="deleteSupabasePost('${escapeAttr(id)}')">
+      🗑 Delete
+    </button>
   ` : "";
 
   const article = document.createElement("article");
@@ -1726,9 +1712,9 @@ function createPostElement({ id, author, category, timeText, title, body, url, l
       <button class="p-act-btn ${likedByMe ? "liked" : ""}" onclick="toggleLike(this, '${escapeAttr(id)}', ${isSupabase})">♥ <span class="l-num">${likes}</span> Likes</button>
       <button class="p-act-btn" onclick="openCommentModal('${escapeAttr(id)}', '${escapeAttr(title)}', ${isSupabase})">💬 <span class="c-num">${commentCount}</span> Comments</button>
       <button class="p-act-btn" onclick="repostToFeed('${escapeAttr(id)}', '${escapeAttr(title)}', '${escapeAttr(body)}', ${isSupabase})">↻ Repost</button>
+      ${pinActionHtml}
       <button class="p-act-btn" onclick="shareItem('${escapeAttr(title)}', '${escapeAttr(url || window.location.href)}')">↗ Share</button>
     </div>
-    ${adminControls}
   `;
   return article;
 }
