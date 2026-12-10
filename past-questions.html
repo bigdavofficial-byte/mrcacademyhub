@@ -1,100 +1,633 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="logo.png">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Past Questions - Mr C Academy Hub - ₦100 for 2 PQs</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--green:#0B4D2A;--yellow:#FFC300;--dark:#0E1E14}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#F8FAF8;color:var(--dark)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid #eee}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green);font-size:18px;line-height:1}
-.logo img{width:44px;height:44px;border-radius:12px;background:#f6f6f6;object-fit:contain}
-nav{display:flex;gap:18px;align-items:center}
-nav a{text-decoration:none;color:#444;font-size:13.5px;font-weight:500}
-nav a.active{color:var(--green);font-weight:800}
-.hero{padding:34px 6% 26px;background:radial-gradient(120% 120% at 0% 0%,#E9F5EC 0%,#F6FFF2 45%,#FFF9E5 100%);border-bottom:1px solid #E9F0E9}
-.hero h1{font-size:38px;line-height:1.05;letter-spacing:-1px;color:var(--dark)}.hero h1 span{color:var(--green)}
-.hero p{margin:10px 0 18px;color:#5a6d5e;font-size:14.5px;max-width:700px;line-height:1.5}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
-.search-wrap{flex:1;min-width:300px;max-width:520px;position:relative}
-.search-input{width:100%;padding:16px 20px 16px 48px;border-radius:100px;border:1.5px solid #DDE8DE;font-size:14px;outline:none;background:#fff}
-.search-icon{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
-.wa-help{background:#fff;border:1.5px solid #25D366;color:#075E54;padding:13px 20px;border-radius:100px;font-weight:800;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.badge-price{background:var(--yellow);color:#111;padding:6px 14px;border-radius:100px;font-weight:800;font-size:12px;display:inline-block}
-.count-bar{padding:12px 6% 0;font-size:12px;color:#6B7F6D;font-weight:700}
-.section{padding:12px 6% 60px}
-.list{background:#fff;border:1px solid #EEF2EF;border-radius:16px;overflow:hidden}
-.row{display:grid;grid-template-columns:110px 1fr 110px 120px;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #F0F3F0}
-.row.head{background:#0E1E14;color:#fff;font-size:11px;font-weight:800}
-.code{font-weight:800;background:#111;color:#fff;padding:5px 10px;border-radius:100px;font-size:11px;text-align:center}
-.title{font-size:13px;font-weight:600}
-.title small{font-size:10px;color:#777;display:block;margin-top:2px}
-.price{font-weight:800;color:var(--green);font-size:12px;text-align:center}
-.price span{font-size:9px;color:#777;display:block}
-.btn-buy{background:#25D366;color:#fff;padding:9px 14px;border-radius:100px;font-size:11px;font-weight:800;text-decoration:none;display:inline-flex;gap:6px;justify-content:center;align-items:center}
-.whatsapp-box{background:linear-gradient(135deg,#E8F5E9,#FFF9E5);border:1.5px dashed var(--green);border-radius:16px;padding:18px;text-align:center;margin-top:18px;display:none}
-@media(max-width:850px){.row{grid-template-columns:1fr auto}.row.head{display:none}.hide-m{display:none}.hero h1{font-size:28px}}
-</style>
+  <link rel="icon" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E0B">
+  <title>Past Questions — Mr C' Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAF9;
+      --ink: #0B120E;
+      --muted: #56655D;
+      --line: #E1E8E4;
+      --line-strong: #C9D4CE;
+      --brand: #0B4D2A;
+      --brand-hover: #08391F;
+      --brand-glow: rgba(11, 77, 42, 0.14);
+      --brand-soft: #E9F5EE;
+      --gold: #FFC300;
+      --tg: #229ED9;
+      --wa: #16A34A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .go-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .go-home-btn:hover {
+      background: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    /* PINNED SIDE CHANNELS BESIDE THE PAGE */
+    .side-dock {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 0 6px 6px;
+    }
+
+    .dock-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 12px 11px 13px;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -4px 8px 20px rgba(11, 18, 14, 0.16);
+      transition: padding-right 0.15s ease, filter 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      padding-right: 18px;
+      filter: brightness(1.05);
+    }
+
+    .dock-btn.wa {
+      background: var(--wa);
+    }
+
+    .dock-btn.tg {
+      background: var(--tg);
+    }
+
+    .dock-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .dock-btn {
+        padding: 10px 9px 10px 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+      .dock-label {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        letter-spacing: 0.03em;
+      }
+    }
+
+    /* PAGE SHELL WITH SAFE SPACE BESIDE DOCK */
+    .shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 54px;
+    }
+
+    @media (min-width: 1280px) {
+      .shell {
+        padding-right: 20px;
+      }
+    }
+
+    /* CONTAINED AD BOX */
+    .ad-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .ad-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ad-box-inner {
+      width: 100%;
+      max-width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ad-box-inner iframe,
+    .ad-box-inner > div,
+    .ad-box-inner ins,
+    .ad-box-inner img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    /* SHINY HERO HEADER */
+    .hero {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #F2F9F5 55%, #FFFDF2 100%);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: 0 12px 30px var(--brand-glow);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid #C8E5D4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 680px;
+      line-height: 1.55;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 25px;
+      }
+      .hero {
+        padding: 20px 18px;
+      }
+    }
+
+    /* TWO MAIN OPTIONS GRID */
+    .options-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .option-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(11, 18, 14, 0.07);
+    }
+
+    .option-card.premium-buy {
+      background: linear-gradient(160deg, #0B4D2A 0%, #072F19 100%);
+      color: #FFFFFF;
+      border-color: #0B4D2A;
+      box-shadow: 0 14px 32px rgba(11, 77, 42, 0.22);
+    }
+
+    .opt-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .opt-badge {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .premium-buy .opt-badge {
+      background: rgba(255, 195, 0, 0.18);
+      color: var(--gold);
+    }
+
+    .price-tag {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+    }
+
+    .option-card h2 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .option-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .premium-buy p {
+      color: #D2E5DA;
+    }
+
+    .feature-points {
+      list-style: none;
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .feature-points li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .cta-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+    }
+
+    .cta-free {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .cta-free:hover {
+      background: var(--brand);
+    }
+
+    /* DIRECT FREE DOWNLOAD STRIP BELOW */
+    .free-link-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .free-link-panel h3 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .free-link-panel p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    .url-pill {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .direct-open-btn {
+      text-decoration: none;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 11px;
+      white-space: nowrap;
+    }
+
+    .direct-open-btn:hover {
+      background: var(--brand-hover);
+    }
+
+    footer {
+      margin-top: 52px;
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--muted);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+  </style>
+  <!-- SOCIAL BAR AD -->
+  <script data-cfasync="false" src="https://bauval.org/14/81d98344f2f95ced9cf7369e6e207293"></script>
 </head>
 <body>
-<!-- BANNER 1 - TOP BANNER -->
-<div style="text-align:center; padding:10px 0; background:#f5f5f5; position:sticky; top:0; z-index:9999;">
-<script>
-atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
-</div>
-<header>
-<div class="logo"><img src="logo.png" alt="logo"><div>Mr C Academy<br>Hub</div></div>
-<nav>
-<a href="index.html">Home</a>
-<a href="past-questions.html" class="active">Past Questions</a>
-<a href="summary.html">Comprehensive Summaries</a>
-<a href="https://wa.me/2349046023711" style="background:var(--green);color:#fff;padding:9px 18px;border-radius:100px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center;gap:6px;font-size:13px"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:18px;height:18px"> WhatsApp</a>
-</nav>
-</header>
-<section class="hero">
-<h1>NOUN Past Questions <span>₦100 for 2 PQs</span></h1>
-<p>Search 1500+ NOUN courses below. <b>Each course = ₦100 for 2 different past questions</b>.</p>
-<div class="badge-price">₦100 = 2 PQs • Instant WhatsApp Delivery</div>
-<div class="hero-actions">
-<div class="search-wrap"><span class="search-icon">🔍</span><input id="q" type="text" class="search-input" placeholder="Search: PAD101, NSC201, BFN302..." oninput="render()"></div>
-<a href="https://wa.me/2349046023711" class="wa-help"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:20px;height:20px"> Couldn't find your course? Chat on WhatsApp</a>
-</div>
-</section>
-<div class="count-bar"><span id="count">0 Courses</span></div>
-<section class="section">
-<div class="list"><div class="row head"><div>CODE</div><div>COURSE</div><div class="hide-m">PRICE</div><div>ACTION</div></div><div id="listBody"></div></div>
-<div id="whatsappBox" class="whatsapp-box"><h3>Course not in list?</h3><p style="font-size:12px;color:#555;margin-top:6px">Chat us - we have 10,000+ courses.</p><a href="https://wa.me/2349046023711" target="_blank" style="background:#25D366;color:#fff;padding:12px 22px;border-radius:100px;text-decoration:none;font-weight:800;display:inline-flex;align-items:center;gap:6px;margin-top:10px"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:18px;height:18px"> Chat 09046023711</a></div>
-<div style="text-align:center;margin-top:20px"><button id="loadMore" onclick="loadMore()" style="padding:12px 24px;border-radius:100px;border:1.5px solid var(--green);background:#fff;color:var(--green);font-weight:800;cursor:pointer">Load More Courses</button></div>
-</section>
-<script>
-const faculties = {"PAD":"Management Sciences","NSC":"Health Sciences","BFN":"Management Sciences","ACC":"Management Sciences","BUS":"Management Sciences","ENT":"Management Sciences","CIT":"Sciences","CSS":"Sciences","BIO":"Sciences","CHM":"Sciences","PHY":"Sciences","MTH":"Sciences","ECO":"Social Sciences","POL":"Social Sciences","SOC":"Social Sciences","EDU":"Education","LAW":"Law","AEM":"Agricultural Sciences","AGR":"Agricultural Sciences","GST":"General Studies","ENG":"Education","INR":"Social Sciences","PCR":"Social Sciences","CYS":"Sciences"};
-const titles = {"PAD":"Public Administration","NSC":"Nursing Science","BFN":"Banking & Finance","ACC":"Accounting","BUS":"Business Admin","ENT":"Entrepreneurship","CIT":"Computer Science","CSS":"Computer Science","BIO":"Biology","CHM":"Chemistry","PHY":"Physics","MTH":"Mathematics","ECO":"Economics","POL":"Political Science","SOC":"Sociology","EDU":"Education","LAW":"Law","AEM":"Agricultural Economics","AGR":"Agriculture","GST":"General Studies","ENG":"English","INR":"International Relations","PCR":"Peace & Conflict","CYS":"Cyber Security"};
-let courses = [];
-Object.keys(faculties).forEach(pre=>{for(let lvl=1; lvl<=4; lvl++){for(let i=1; i<=20; i++){let num=lvl*100+i;courses.push({c:pre+num,t:`${titles[pre]||pre} - ${pre+num}`,f:faculties[pre],l:`${lvl}00L`});}}});
-courses = [...new Map(courses.map(c=>[c.c,c])).values()].sort((a,b)=>a.c.localeCompare(b.c));
-let shown=200;
-function waLink(code){return `https://wa.me/2349046023711?text=${encodeURIComponent(`Hello Mr C, I want ${code} Past Question. 2 PQs for 100 naira`)}`;}
-function loadMore(){shown+=300;render();}
-function render(){
- const q=document.getElementById('q').value.toLowerCase().trim();
- let filtered=courses.filter(x=>x.c.toLowerCase().includes(q));
- let total=courses.length;
- if(q==='') filtered=filtered.slice(0,shown); else filtered=filtered.slice(0,500);
- document.getElementById('count').textContent=`${filtered.length} / ${total} Courses`;
- const body=document.getElementById('listBody');body.innerHTML='';
- document.getElementById('whatsappBox').style.display=filtered.length===0&&q!==''?'block':'none';
- filtered.forEach(o=>{body.innerHTML+=`<div class="row"><div><span class="code">${o.c}</span></div><div><div class="title">${o.t}<small>${o.f} • ${o.l}</small></div></div><div class="hide-m"><div class="price">₦100<span>for 2 PQs</span></div></div><div><a href="${waLink(o.c)}" target="_blank" class="btn-buy"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width:16px;height:16px"> Buy Now</a></div></div>`;});
- document.getElementById('loadMore').style.display=(q!==''||filtered.length>=total)?'none':'inline-block';
-}
-render();
-</script>
-<!-- BANNER 2 - BOTTOM BANNER -->
-<script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+
+  <!-- TELEGRAM & WHATSAPP CHANNELS PINNED BESIDE THE PAGE -->
+  <aside class="side-dock" aria-label="Official Channels">
+    <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="dock-btn wa">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"/></svg>
+      <span class="dock-label">WhatsApp</span>
+    </a>
+    <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="dock-btn tg">
+      <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span class="dock-label">Telegram</span>
+    </a>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Mr C' Academy" onerror="this.style.display='none';">
+        <span class="brand-name">Mr C' Academy</span>
+      </a>
+      <a href="index.html" class="go-home-btn">← Go Back to Home</a>
+    </div>
+  </header>
+
+  <!-- CONTAINED TOP BANNER AD -->
+  <div class="shell">
+    <div class="ad-card">
+      <div class="ad-title">Sponsored</div>
+      <div class="ad-box-inner" id="top-ad-stage">
+        <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+        <script src="https://bauval.org/22/883db4817d5e178b6cf1e171548f7d9f"></script>
+      </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <span class="hero-pill">✦ NOUN Past Questions Center</span>
+      <h1>Past Questions — Buy or Download Free</h1>
+      <p>
+        Purchase compiled past questions for any department and level directly from <strong>Mr. Consistent</strong> for just <strong>₦100</strong> on WhatsApp, or use the free download link below to access past questions at no cost.
+      </p>
+    </section>
+
+    <!-- TWO MAIN OPTIONS -->
+    <section class="options-grid">
+      <!-- OPTION 1: BUY FROM MR. CONSISTENT (₦100) -->
+      <article class="option-card premium-buy">
+        <div>
+          <div class="opt-top-row">
+            <span class="opt-badge">Direct From Mr. Consistent</span>
+            <span class="price-tag">₦100</span>
+          </div>
+          <h2>Buy All Past Questions for Any Department &amp; Level</h2>
+          <p>
+            Want organized, ready-to-study past questions for your exact department and level without hunting around? Send a direct message to <strong>Mr. Consistent</strong> on WhatsApp and get yours for <strong>₦100</strong>.
+          </p>
+          <ul class="feature-points">
+            <li>✓ Available for any department and level</li>
+            <li>✓ Fast WhatsApp delivery from Mr. Consistent</li>
+            <li>✓ Flat ₦100 student-friendly price</li>
+          </ul>
+        </div>
+
+        <a
+          href="https://wa.me/2349046023711?text=Hello%20Mr.%20Consistent%2C%20I%20want%20to%20buy%20past%20questions%20(%E2%82%A6100).%20My%20Department%20and%20Level%20is%3A%20"
+          target="_blank"
+          rel="noopener"
+          class="cta-btn cta-wa"
+        >
+          Message Mr. Consistent on WhatsApp (₦100) →
+        </a>
+      </article>
+
+      <!-- OPTION 2: DOWNLOAD FOR FREE BELOW -->
+      <article class="option-card">
+        <div>
+          <div class="opt-top-row">
+            <span class="opt-badge">Free Access Option</span>
+            <span style="font-size:12px;font-weight:800;color:var(--brand);">FREE</span>
+          </div>
+          <h2>Download for Free Below</h2>
+          <p>
+            Prefer to browse and download free past questions yourself? Use the free download link below to visit the past questions page and download available files at zero cost.
+          </p>
+          <ul class="feature-points">
+            <li>✓ Free download access via external link</li>
+            <li>✓ No payment required for free downloads</li>
+            <li>✓ Opens in a new tab for easy browsing</li>
+          </ul>
+        </div>
+
+        <a
+          href="https://puredu.net/PurePastQuestions.php"
+          target="_blank"
+          rel="noopener"
+          class="cta-btn cta-free"
+        >
+          Download Past Questions for Free →
+        </a>
+      </article>
+    </section>
+
+    <!-- DEDICATED FREE DOWNLOAD LINK BAR -->
+    <section class="free-link-panel">
+      <div>
+        <h3>Free Past Questions Download Link</h3>
+        <p>Click the button on the right to open the free past questions download page directly.</p>
+        <span class="url-pill">https://puredu.net/PurePastQuestions.php</span>
+      </div>
+      <a
+        href="https://puredu.net/PurePastQuestions.php"
+        target="_blank"
+        rel="noopener"
+        class="direct-open-btn"
+      >
+        Open Free Download Link ↗
+      </a>
+    </section>
+
+    <!-- CONTAINED BOTTOM NATIVE AD -->
+    <div class="ad-card" style="margin-top:18px;">
+      <div class="ad-title">Sponsored</div>
+      <div class="ad-box-inner" id="bottom-ad-stage">
+        <script async="async" data-cfasync="false" src="https://bauval.org/21/0a49abfad0effb6be70938495889998a"></script>
+        <div id="container-0a49abfad0effb6be70938495889998a"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Mr C' Academy • Not affiliated with NOUN • Built for NOUN Students</footer>
+
+  <script>
+    function fitAdStages() {
+      document.querySelectorAll('.ad-box-inner').forEach(stage => {
+        const maxW = stage.clientWidth;
+        if (maxW <= 0) return;
+        stage.querySelectorAll('iframe, ins, > div').forEach(el => {
+          if (el.id === 'container-0a49abfad0effb6be70938495889998a' && !el.children.length) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width > maxW && rect.width > 0) {
+            const scale = maxW / rect.width;
+            el.style.transformOrigin = 'top center';
+            el.style.transform = `scale(${scale})`;
+          }
+        });
+      });
+    }
+
+    window.addEventListener('resize', fitAdStages);
+    window.addEventListener('load', () => {
+      fitAdStages();
+      setTimeout(fitAdStages, 1200);
+    });
+  </script>
 </body>
 </html>
