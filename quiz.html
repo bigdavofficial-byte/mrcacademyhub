@@ -1,228 +1,734 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="logo.png">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOUN Quiz - Mr C Academy Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-:root{--green:#0B4D2A;--dark:#0E1E14}*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid #f0f0f0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green);font-size:18px;line-height:1}
-.logo img{width:48px;height:48px;border-radius:12px;background:#f6f6f6;object-fit:contain}
-nav{display:flex;gap:22px;align-items:center}
-nav a{text-decoration:none;color:#444;font-size:14px;font-weight:500}
-nav a.active{color:var(--green);font-weight:700}
-.login{border:1.5px solid var(--green);padding:8px 20px;border-radius:100px;color:var(--green);font-weight:700;text-decoration:none;cursor:pointer}
-.hero{padding:30px 6%;text-align:center;background:radial-gradient(120% 120% at 0% 0%,#E9F5EC 0%,#F6FFF2 40%,#FFF9E5 100%)}
-.hero h1{font-size:36px}.hero h1 span{color:var(--green)}
-.container{max-width:1250px;margin:20px auto;padding:0 6% 40px}
-.selector{background:#fff;border:1px solid #EEF2EF;border-radius:20px;padding:22px}
-.label{font-size:11px;font-weight:800;color:#888;margin:14px 0 8px}
-.grid{display:flex;flex-wrap:wrap;gap:8px;max-height:170px;overflow:auto;padding-bottom:6px}
-.pill{padding:10px 18px;border:1px solid #ddd;border-radius:100px;background:#fff;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.pill.active{background:var(--green);color:#fff;border-color:var(--green)}
-.courses-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin-top:16px}
-.course-card{padding:16px;border:1.5px solid #e8e8e8;border-radius:16px;background:#fff;cursor:pointer}
-.course-card:hover{border-color:var(--green);transform:translateY(-2px)}
-.attempt-btn{margin-top:10px;background:var(--green);color:#fff;border:none;padding:10px 14px;border-radius:100px;font-weight:800;font-size:12px;width:100%;cursor:pointer}
-.quiz-box{background:#fff;border:1px solid #e8e8e8;border-radius:20px;padding:26px;max-width:800px;margin:20px auto;display:none}
-.q-text{font-size:18px;font-weight:800;margin-bottom:18px}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{padding:14px;border:1.5px solid #e8e8e8;border-radius:12px;cursor:pointer;display:flex;gap:12px;font-size:14px}
-.opt.selected{border-color:var(--green);background:#E8F5E9}
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.show{display:flex!important}
-.modal{background:#fff;border-radius:20px;padding:28px;max-width:400px;width:100%}
-.input{width:100%;padding:14px;border:1.5px solid #e5e5e5;border-radius:12px;margin-bottom:12px;font-size:14px}
-.btn-login{width:100%;background:var(--green);color:#fff;padding:14px;border-radius:100px;border:none;font-weight:800;cursor:pointer}
-.search{width:100%;max-width:520px;padding:14px 18px;border-radius:100px;border:1.5px solid #DDE8DE;outline:none;margin:10px auto 0;display:block}
-.paywall-box{background:#fff;border:2px dashed var(--green);border-radius:16px;padding:24px;text-align:center;margin:20px auto;max-width:500px;display:none}
-@media(max-width:900px){nav{display:none}.hero h1{font-size:28px}}
-</style>
+  <link rel="icon" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090E0B">
+  <title>Practice Quiz — Mr C' Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7F5;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAF9;
+      --ink: #0B120E;
+      --muted: #56655D;
+      --line: #E1E8E4;
+      --line-strong: #C9D4CE;
+      --brand: #0B4D2A;
+      --brand-hover: #08391F;
+      --brand-soft: #E9F5EE;
+      --gold: #FFC300;
+      --ok: #15803D;
+      --ok-bg: #ECFDF3;
+      --bad: #B91C1C;
+      --bad-bg: #FEF2F2;
+      --tg: #229ED9;
+      --wa: #16A34A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+
+    .go-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .go-home-btn:hover {
+      background: var(--brand);
+      transform: translateY(-1px);
+    }
+
+    /* PINNED SIDE CHANNELS BESIDE THE PAGE */
+    .side-dock {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 6px 0 6px 6px;
+    }
+
+    .dock-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 11px 12px 11px 13px;
+      border-radius: 12px 0 0 12px;
+      box-shadow: -4px 8px 20px rgba(11, 18, 14, 0.16);
+      transition: padding-right 0.15s ease, filter 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      padding-right: 18px;
+      filter: brightness(1.05);
+    }
+
+    .dock-btn.wa {
+      background: var(--wa);
+    }
+
+    .dock-btn.tg {
+      background: var(--tg);
+    }
+
+    .dock-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .dock-btn {
+        padding: 10px 9px 10px 10px;
+        font-size: 11px;
+        gap: 5px;
+      }
+      .dock-label {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        letter-spacing: 0.03em;
+      }
+    }
+
+    /* SHELL WITH SAFE SPACE BESIDE SIDE CHANNELS */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 54px;
+      padding-bottom: 64px;
+    }
+
+    @media (min-width: 1260px) {
+      .shell {
+        padding-right: 20px;
+      }
+    }
+
+    /* CONTAINED AD BOX */
+    .ad-card {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .ad-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ad-box-inner {
+      width: 100%;
+      max-width: 100%;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .ad-box-inner iframe,
+    .ad-box-inner > div,
+    .ad-box-inner ins,
+    .ad-box-inner img {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+
+    /* QUIZ CARD */
+    .quiz-panel {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 10px 26px rgba(11, 18, 14, 0.04);
+    }
+
+    @media (max-width: 640px) {
+      .quiz-panel {
+        padding: 18px 16px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-panel h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .quiz-panel .lead {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .setup-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .setup-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .field-group select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .field-group select:focus {
+      border-color: var(--brand);
+    }
+
+    .count-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .count-pill {
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .count-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .setup-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ACTIVE QUIZ STAGE */
+    .quiz-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .chip.green {
+      background: var(--brand-soft);
+      border-color: #C8E5D4;
+      color: var(--brand);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--line);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    .q-prompt {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.4;
+      letter-spacing: -0.015em;
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--brand);
+      background: var(--surface-soft);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok);
+      background: var(--ok-bg);
+      color: #0F5132;
+    }
+
+    .opt-btn.correct .opt-key {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--bad);
+      background: var(--bad-bg);
+      color: #842029;
+    }
+
+    .opt-btn.wrong .opt-key {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #FFFFFF;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1px solid #BBF7D0;
+      color: #14532D;
+    }
+
+    .feedback-box.bad {
+      display: block;
+      background: var(--bad-bg);
+      border: 1px solid #FECACA;
+      color: #7F1D1D;
+    }
+
+    .quiz-footer-nav {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* RATING & SUMMARY SCREEN */
+    .rating-banner {
+      background: linear-gradient(155deg, #0B4D2A 0%, #072F19 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .score-big {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .rating-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 195, 0, 0.2);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .review-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 15px;
+      background: var(--surface-soft);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .review-item.ok {
+      border-left: 4px solid var(--ok);
+    }
+
+    .review-item.bad {
+      border-left: 4px solid var(--bad);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--muted);
+      padding: 24px 20px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+  </style>
 </head>
 <body>
 
-<!-- YOUR TOP BANNER - I KEEP AM -->
-<div style="text-align:center; padding:10px 0; background:#f5f5f5; position:sticky; top:0; z-index:9999;">
-<script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
-<script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
-</div>
+  <!-- PINNED SIDE CHANNELS BESIDE THE PAGE -->
+  <aside class="side-dock" aria-label="Official Channels">
+    <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="dock-btn wa">
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.74.82 2.04.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"/></svg>
+      <span class="dock-label">WhatsApp</span>
+    </a>
+    <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="dock-btn tg">
+      <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <span class="dock-label">Telegram</span>
+    </a>
+  </aside>
 
-<!-- YOUR HEADER WITH LOGO AND LINKS BACK -->
-<header>
-<div class="logo"><img src="logo.png" alt="logo"><div>Mr C Academy<br>Hub</div></div>
-<nav>
-<a href="index.html">Home</a>
-<a href="tma.html">TMA Booking</a>
-<a href="quiz.html" class="active">Quiz</a>
-<a href="past-questions.html">Past Questions</a>
-<a href="summary.html">Summaries</a>
-<a href="#" id="headerLoginBtn" class="login" onclick="openGlobalLogin();return false;">Login</a>
-<span id="loggedInfo" style="display:none;font-size:13px;margin-left:6px"></span>
-</nav>
-</header>
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Mr C' Academy" onerror="this.style.display='none';">
+        <span class="brand-name">Mr C' Academy</span>
+      </a>
+      <a href="index.html" class="go-home-btn">← Go Back to Home</a>
+    </div>
+  </header>
 
-<section class="hero">
-<h1>NOUN <span>CBT Quiz</span> Practice - All Courses</h1>
-<p style="color:#666;margin-top:8px;font-size:14px">All NOUN Departments: BIO, CHM, PHY, PHS, MTH, ENG, LIN, GST, CIT, CSS, BFN, ESM, ECO, ACC, etc.</p>
-<p style="color:var(--green);font-weight:800;margin-top:8px;font-size:12px" id="freeCounter">🎉 10 FREE Questions - No login to start!</p>
-<input id="search" class="search" placeholder="Search e.g. MTH101, ENG102, GST101, BIO101, BFN701...">
-</section>
+  <div class="shell">
+    <!-- CONTAINED TOP AD -->
+    <div class="ad-card">
+      <div class="ad-title">Sponsored</div>
+      <div class="ad-box-inner" id="top-ad-stage">
+        <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+        <script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
+      </div>
+    </div>
 
-<div class="container">
-<div class="selector">
-<div class="label">1. SELECT DEPARTMENT (40+ DEPTS) - <span id="countCourses">0</span></div>
-<div class="grid" id="deptGrid"></div>
-<div class="label">2. SELECT LEVEL</div>
-<div class="grid" style="max-height:70px"><div class="pill active" onclick="setLevel('ALL',this)">ALL</div><div class="pill" onclick="setLevel('100',this)">100L</div><div class="pill" onclick="setLevel('200',this)">200L</div><div class="pill" onclick="setLevel('300',this)">300L</div><div class="pill" onclick="setLevel('400',this)">400L</div><div class="pill" onclick="setLevel('800',this)">800L PG</div></div>
-<div class="label">3. ALL COURSES - <span id="showingCount">0</span> showing - Type to search, click Attempt (10 FREE then Login)</div>
-<div class="courses-grid" id="coursesGrid"></div>
-</div>
+    <!-- MAIN QUIZ WORKSPACE -->
+    <section class="quiz-panel" id="setup-view">
+      <span class="eyebrow">UTME-Style Quiz Practice</span>
+      <h1>Course &amp; Department Practice Quiz</h1>
+      <p class="lead">
+        Pick a course or department track, choose <strong>10, 20, or 30 questions</strong>, and practice UTME-style with instant right/wrong feedback and a rating at the end. Fresh questions are prioritized every time you start.
+      </p>
 
-<div class="quiz-box" id="quizBox"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#888;margin-bottom:10px"><span id="qCount"></span><span id="qStatus"></span></div><div style="height:6px;background:#f0f0f0;border-radius:100px;margin-bottom:18px"><div id="bar" style="height:100%;background:var(--green)"></div></div><div class="q-text" id="qText"></div><div class="opts" id="opts"></div><div style="display:flex;justify-content:space-between;margin-top:20px"><button style="padding:12px 22px;border-radius:100px;border:none;background:#f0f0f0;cursor:pointer;font-weight:700" onclick="prevQ()">← Prev</button><button style="padding:12px 22px;border-radius:100px;border:none;background:var(--green);color:#fff;cursor:pointer;font-weight:800" onclick="nextQ()">Next →</button></div></div>
-<div class="quiz-box" id="resultBox" style="text-align:center"><h2>Your Score</h2><div style="font-size:50px;font-weight:800;color:var(--green);margin:10px 0" id="scoreBig"></div><p id="resultMsg" style="color:#666;font-size:13px"></p><div id="correction" style="text-align:left;margin-top:20px"></div><button style="margin-top:20px;width:100%;padding:12px;border-radius:100px;border:none;background:var(--green);color:#fff;font-weight:800;cursor:pointer" onclick="continueQuiz()">Continue →</button></div>
-<div class="paywall-box" id="paywallBox"><h3>🔒 Login to Continue</h3><p style="font-size:13px;color:#666;margin:8px 0">You finished 10 FREE for <b id="payCourseCode"></b>. Login for unlimited FREE practice.</p><button style="background:var(--green);color:#fff;padding:14px 26px;border-radius:100px;border:none;font-weight:800;cursor:pointer;width:100%" onclick="openGlobalLogin()">Login / Create Account →</button></div>
-</div>
+      <div class="setup-grid">
+        <div class="field-group">
+          <label for="course-track">Department / Course Track</label>
+          <select id="course-track">
+            <option value="computing">Computer Science &amp; ICT</option>
+            <option value="gst_comms">General Studies &amp; Communication</option>
+            <option value="management">Management &amp; Entrepreneurship</option>
+            <option value="economics">Economics &amp; Business</option>
+            <option value="law_gov">Law &amp; Governance</option>
+          </select>
+        </div>
 
-<div id="globalLoginModal" class="modal-overlay"><div class="modal"><h3 style="font-size:22px;font-weight:800">Login / Create Account</h3><p style="font-size:13px;color:#666;margin:6px 0 18px">Login to continue unlimited practice. One login works everywhere.</p><input id="globalEmail" type="email" placeholder="Email e.g. student@gmail.com" class="input"><input id="globalPass" type="password" placeholder="Password (min 4 chars)" class="input"><div id="globalLoginMsg" style="font-size:12px;color:#ff5252;margin-bottom:10px;display:none"></div><button onclick="handleGlobalLogin()" class="btn-login">Login / Create Account →</button><button onclick="closeGlobalLogin()" style="width:100%;background:#f2f2f2;color:#333;padding:12px;border-radius:100px;border:none;font-weight:700;cursor:pointer;margin-top:10px">Cancel</button></div></div>
+        <div class="field-group">
+          <label>Number of Questions</label>
+          <div class="count-pills" id="count-pills">
+            <button type="button" class="count-pill active" data-count="10" onclick="selectCount(10)">10</button>
+            <button type="button" class="count-pill" data-count="20" onclick="selectCount(20)">20</button>
+            <button type="button" class="count-pill" data-count="30" onclick="selectCount(30)">30</button>
+          </div>
+        </div>
 
-<script src="auth.js"></script>
-<script>
-// === ALL NOUN DEPARTMENTS - COMPLETE ===
-const ALL_DEPTS = ["BIO","CHM","PHY","PHS","MTH","CIT","CSS","GST","ENG","LIN","FRE","ARA","CRS","EDU","PED","ECE","EDE","SED","BFN","ESM","ECO","ACC","BUS","ENT","MKT","PUB","POL","LAW","NSC","PCR","INR","MAC","JLS","AEM","ANP","AGR","HCM","DAM","MPA","BHM","MBA","MTH","ENG","GST","LIN","CSS","BIO","CHM","PHY"];
-const UNIQUE = [...new Set(ALL_DEPTS)];
+        <div class="field-group">
+          <label for="timer-mode">Practice Pacing</label>
+          <select id="timer-mode">
+            <option value="0">Untimed (Practice Mode)</option>
+            <option value="600">10 Minutes Timer</option>
+            <option value="1200">20 Minutes Timer</option>
+          </select>
+        </div>
+      </div>
 
-const BANK = {
-"CIT101":[{q:"Brain of computer is",opts:["CPU","RAM","ROM","Monitor"],ans:0},{q:"1 Byte =",opts:["8 bits","4 bits","16 bits","2 bits"],ans:0},{q:"Input device",opts:["Keyboard","Printer","Speaker","Monitor"],ans:0},{q:"Binary uses",opts:["0 and 1","0-9","A-F","0-7"],ans:0},{q:"ICT means",opts:["Information & Communication Tech","Internet Tech","Info Control","None"],ans:0}],
-"BIO101":[{q:"Basic unit of life",opts:["Cell","Tissue","Organ","System"],ans:0},{q:"Powerhouse of cell",opts:["Mitochondrion","Nucleus","Ribosome","Chloroplast"],ans:0}],
-"MTH101":[{q:"Derivative of x² is",opts:["2x","x²","x","0"],ans:0},{q:"Value of π approx",opts:["3.142","2.5","4","1.5"],ans:0},{q:"Quadratic has",opts:["2 roots","1 root","3 roots","No root"],ans:0}],
-"ENG101":[{q:"Concord means",opts:["Agreement between subject and verb","Writing essay","Reading","None"],ans:0},{q:"Noun is",opts:["Name of person place thing","Action","Description","None"],ans:0}],
-"GST101":[{q:"Use of English focuses on",opts:["Effective communication","Mathematics","Physics","Chemistry"],ans:0},{q:"Parts of speech",opts:["8","6","7","9"],ans:0}],
-"GST102":[{q:"Logic is study of",opts:["Correct reasoning","Plants","Money","Law"],ans:0}],
-"CHM101":[{q:"pH of neutral water",opts:["7","0","14","6"],ans:0}]
-};
+      <div class="setup-actions">
+        <button type="button" class="btn-primary" onclick="startQuizSession()">Start Practice Quiz →</button>
+        <button type="button" class="btn-ghost" onclick="resetSeenHistory()">Reset Fresh Question Memory</button>
+      </div>
+    </section>
 
-function genAllCourses(){
- let list=[];
- UNIQUE.forEach(dept=>{
-   for(let n=101;n<=115;n++) list.push(dept+n);
-   for(let n=201;n<=215;n++) list.push(dept+n);
-   for(let n=301;n<=315;n++) list.push(dept+n);
-   for(let n=401;n<=415;n++) list.push(dept+n);
-   for(let n=701;n<=715;n++) list.push(dept+n);
-   for(let n=801;n<=815;n++) list.push(dept+n);
- });
- // FULL GST LIST
- ["GST101","GST102","GST103","GST104","GST105","GST107","GST108","GST201","GST202","GST203","GST204","GST205","GST301","GST302","GST707","GST807","MTH101","MTH102","MTH103","MTH104","MTH105","MTH106","MTH122","MTH211","MTH212","ENG101","ENG102","ENG103","ENG104","ENG111","ENG112","ENG113","ENG114","ENG121","ENG122","ENG201","ENG202","ENG203","ENG204","ENG301","ENG302","ENG401","LIN101","LIN102","LIN111","LIN112","LIN121","LIN122","LIN201","LIN211","LIN212","LIN301"].forEach(c=>{if(!list.includes(c)) list.push(c)});
- return [...new Set(list)].sort();
-}
-const ALL_COURSES = genAllCourses();
+    <!-- ACTIVE QUESTION VIEW -->
+    <section class="quiz-panel" id="quiz-view" style="display:none;">
+      <div class="quiz-top-meta">
+        <div class="meta-badges">
+          <span class="chip green" id="q-track-label">Track</span>
+          <span class="chip" id="q-counter">Question 1 of 10</span>
+          <span class="chip" id="q-score-live">Score: 0</span>
+        </div>
+        <span class="chip" id="q-timer" style="display:none;">Time: --:--</span>
+      </div>
 
-function getQs(code,n){
- if(BANK[code]){let arr=[...BANK[code]];while(arr.length<n) arr=arr.concat(BANK[code]);return arr.slice(0,n).sort(()=>0.5-Math.random());}
- let pool=[{q:`${code}: Main focus of this NOUN course?`,opts:[`Core concept of ${code}`,`Unrelated`,`Myth`,`None`],ans:0},{q:`${code}: Which is relevant to TMA?`,opts:[`CBT multiple choice`,`Only oral`,`Only essay`,`None`],ans:0},...(BANK["CIT101"]||[])];
- while(pool.length<n) pool=pool.concat(BANK["CIT101"]||[]);
- return pool.slice(0,n);
-}
+      <div class="progress-track">
+        <div class="progress-fill" id="q-progress"></div>
+      </div>
 
-let selectedDept=UNIQUE[0],selectedLevel='ALL',selectedCourse=null,currentQuestions=[],current=0,answers={},FREE=10;
-function getUsed(){return parseInt(localStorage.getItem('free_q_used')||'0')}
-function addUsed(n){localStorage.setItem('free_q_used',getUsed()+n)}
-function isLoggedIn(){if(typeof window.isLoggedInOrig==='function'){try{return window.isLoggedInOrig()}catch(e){}}return localStorage.getItem('mrc_logged')==='yes'}
+      <h2 class="q-prompt" id="q-text"></h2>
+      <div class="options-list" id="q-options"></div>
 
-const deptGrid=document.getElementById('deptGrid');
-UNIQUE.forEach((d,i)=>{
- let el=document.createElement('div');el.className='pill'+(i===0?' active':'');el.textContent=d;
- el.onclick=()=>{deptGrid.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedDept=d;render();};
- deptGrid.appendChild(el);
-});
+      <div class="feedback-box" id="q-feedback"></div>
 
-function setLevel(lvl,el){el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));el.classList.add('active');selectedLevel=lvl;render();}
+      <div class="quiz-footer-nav">
+        <button type="button" class="btn-ghost" onclick="quitToSetup()">← Change Track / Count</button>
+        <button type="button" class="btn-primary" id="next-q-btn" onclick="nextQuestion()" disabled>Next Question →</button>
+      </div>
+    </section>
 
-function render(){
- let q=(document.getElementById('search').value||'').toLowerCase().trim();
- let filtered;
- if(q){ filtered=ALL_COURSES.filter(c=>c.toLowerCase().includes(q)); }
- else{
-   filtered=ALL_COURSES.filter(code=>{
-     if(!code.startsWith(selectedDept)) return false;
-     let num=parseInt(code.replace(/[^0-9]/g,''));
-     if(selectedLevel==='100' && !(num>=100&&num<=199)) return false;
-     if(selectedLevel==='200' && !(num>=200&&num<=299)) return false;
-     if(selectedLevel==='300' && !(num>=300&&num<=399)) return false;
-     if(selectedLevel==='400' && !(num>=400&&num<=499)) return false;
-     if(selectedLevel==='800' && !(num>=700&&num<=899)) return false;
-     return true;
-   });
- }
- document.getElementById('showingCount').textContent=filtered.length;
- document.getElementById('countCourses').textContent=ALL_COURSES.length+' Courses Total';
- let grid=document.getElementById('coursesGrid');grid.innerHTML='';
- filtered.slice(0,500).forEach(code=>{
-   let isReal=BANK[code]?'✅ REAL':'📚';
-   let card=document.createElement('div');card.className='course-card';
-   card.innerHTML=`<div style="font-weight:800;font-size:13px">${code}</div><div style="font-size:10px;color:#666;margin:3px 0">${isReal} TMA</div><button class="attempt-btn">Attempt ${isLoggedIn()?30:FREE} →</button>`;
-   card.onclick=()=>clickCourse(code);grid.appendChild(card);
- });
-}
+    <!-- END-OF-SESSION RATING VIEW -->
+    <section class="quiz-panel" id="result-view" style="display:none;">
+      <span class="eyebrow">Session Complete</span>
+      <h2>Your Practice Performance &amp; Rating</h2>
 
-function clickCourse(code){window.pending=code;if(!isLoggedIn()&&getUsed()>=FREE){openGlobalLogin();return;}start(code);}
-function start(code){
- selectedCourse={code};
- let total=isLoggedIn()?30:Math.min(FREE-getUsed(),FREE);
- if(total<=0){openGlobalLogin();return;}
- currentQuestions=getQs(code,total);current=0;answers={};
- document.getElementById('quizBox').style.display='block';document.getElementById('resultBox').style.display='none';document.getElementById('paywallBox').style.display='none';
- document.getElementById('qStatus').textContent=isLoggedIn()?'UNLIMITED':'FREE '+total;
- document.getElementById('freeCounter').textContent=isLoggedIn()?'✅ Logged in - Unlimited':'🎉 '+ (FREE-getUsed()) +' FREE left';
- load();
-}
-function load(){
- let q=currentQuestions[current];
- document.getElementById('qCount').textContent=selectedCourse.code+' Q'+(current+1)+'/'+currentQuestions.length;
- document.getElementById('bar').style.width=((current+1)/currentQuestions.length*100)+'%';
- document.getElementById('qText').textContent=q.q;
- let opts=document.getElementById('opts');opts.innerHTML='';
- q.opts.forEach((o,i)=>{
-   let d=document.createElement('div');d.className='opt'+(answers[current]===i?' selected':'');
-   d.innerHTML='<b>'+String.fromCharCode(65+i)+'</b> '+o;
-   d.onclick=()=>{answers[current]=i;load();};opts.appendChild(d);
- });
-}
-function nextQ(){if(current<currentQuestions.length-1){current++;load();}else{show();}}
-function prevQ(){if(current>0){current--;load();}}
-function show(){
- document.getElementById('quizBox').style.display='none';document.getElementById('resultBox').style.display='block';
- let correct=0;currentQuestions.forEach((q,i)=>{if(answers[i]===q.ans)correct++;});
- if(!isLoggedIn()) addUsed(currentQuestions.length);
- document.getElementById('scoreBig').textContent=correct+'/'+currentQuestions.length;
- document.getElementById('resultMsg').textContent=correct+'/'+currentQuestions.length+' in '+selectedCourse.code+' | Used: '+getUsed()+'/'+FREE;
- document.getElementById('correction').innerHTML=currentQuestions.map((q,i)=>`<div style="padding:8px;border-bottom:1px solid #eee;font-size:11px"><b>Q${i+1}:</b> ${q.q}<br><span style="color:${answers[i]===q.ans?'green':'red'}">Your: ${q.opts[answers[i]]||'No answer'}</span> | <span style="color:green">Correct: ${q.opts[q.ans]}</span></div>`).join('');
-}
-function continueQuiz(){
- if(!isLoggedIn()&&getUsed()>=FREE){document.getElementById('resultBox').style.display='none';document.getElementById('paywallBox').style.display='block';document.getElementById('payCourseCode').textContent=selectedCourse.code;}
- else{ if(isLoggedIn()) start(selectedCourse.code); else{ document.getElementById('resultBox').style.display='none'; render(); } }
-}
-function openGlobalLogin(){document.getElementById('globalLoginModal').classList.add('show');}
-function closeGlobalLogin(){document.getElementById('globalLoginModal').classList.remove('show');}
-function handleGlobalLogin(){
- let e=document.getElementById('globalEmail').value.trim();let p=document.getElementById('globalPass').value.trim();
- if(!e||p.length<4){document.getElementById('globalLoginMsg').style.display='block';document.getElementById('globalLoginMsg').textContent='Enter email & password min 4';return;}
- localStorage.setItem('mrc_logged','yes');localStorage.setItem('mrc_email',e);
- closeGlobalLogin();document.getElementById('headerLoginBtn').textContent='Logout';document.getElementById('loggedInfo').style.display='inline';document.getElementById('loggedInfo').textContent=e;
- if(window.pending) start(window.pending);
- updateCounter();
-}
-function updateCounter(){document.getElementById('freeCounter').textContent=isLoggedIn()?'✅ Logged in - Unlimited':'🎉 '+(FREE-getUsed())+' FREE left';}
+      <div class="rating-banner">
+        <div>
+          <div style="font-size:12px;text-transform:uppercase;letter-spacing:0.07em;opacity:0.85;">Final Score</div>
+          <div class="score-big" id="res-score">0 / 10</div>
+          <div class="rating-badge" id="res-rating">Rating: Good</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:12px;opacity:0.85;">Accuracy</div>
+          <div style="font-size:28px;font-weight:800;" id="res-pct">0%</div>
+          <div style="font-size:12px;opacity:0.85;" id="res-breakdown">0 Correct • 0 Wrong</div>
+        </div>
+      </div>
 
-document.getElementById('search').addEventListener('keyup',render);
-render();updateCounter();
+      <div class="setup-actions" style="margin-top:18px;">
+        <button type="button" class="btn-primary" onclick="startQuizSession()">Generate Another Fresh Set →</button>
+        <button type="button" class="btn-ghost" onclick="quitToSetup()">Choose Another Course</button>
+      </div>
 
-// keep original auth.js if e dey
-if(typeof isLoggedIn==='function'){window.isLoggedInOrig=isLoggedIn;}
-</script>
-<script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
-</body>
-</html>
+      <div class="review-list" id="res-review"></div>
+    </section>
+
+    <!-- CONTAINED BOTTOM AD -->
+    <div class="ad-card" style="margin-top:18px;">
+      <div class="ad-title">Sponsored</div>
+      <div class="ad-box-inner" id="bottom-ad-stage">
+        <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Mr C' Academy •  Quiz 
