@@ -165,7 +165,6 @@
       .shell { padding-right: 20px; }
     }
 
-    /* SANDBOXED AD CONTAINERS SO ADS CANNOT HIJACK CLICKS OR BREAK JS */
     .ad-card {
       margin-top: 16px;
       background: var(--surface);
@@ -186,18 +185,26 @@
       margin-bottom: 6px;
     }
 
-    .ad-frame {
+    .ad-box-inner {
       width: 100%;
-      height: 96px;
-      border: 0;
-      display: block;
+      max-width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
-      background: transparent;
+      position: relative;
+    }
+
+    .ad-box-inner iframe,
+    .ad-box-inner ins,
+    .ad-box-inner img {
+      max-width: 100% !important;
     }
 
     .quiz-panel {
       position: relative;
-      z-index: 30;
+      z-index: 40;
       margin-top: 18px;
       background: var(--surface);
       border: 1px solid var(--line);
@@ -577,18 +584,22 @@
   </header>
 
   <div class="shell">
-    <!-- SANDBOXED TOP AD -->
     <div class="ad-card">
       <div class="ad-title">Sponsored</div>
-      <iframe
-        class="ad-frame"
-        title="Sponsored Banner"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        srcdoc="<!DOCTYPE html><html><body style='margin:0;display:flex;justify-content:center;align-items:center;overflow:hidden;'><script>atOptions={'key':'883db4817d5e178b6cf1e171548f7d9f','format':'iframe','height':90,'width':728,'params':{}};<\/script><script src='https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js'><\/script></body></html>">
-      </iframe>
+      <div class="ad-box-inner" id="top-ad-stage">
+        <script>
+          window.atOptions = {
+            key: "883db4817d5e178b6cf1e171548f7d9f",
+            format: "iframe",
+            height: 90,
+            width: 728,
+            params: {}
+          };
+        </script>
+        <script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
+      </div>
     </div>
 
-    <!-- SETUP PANEL -->
     <section class="quiz-panel" id="setup-view">
       <span class="eyebrow">Quiz Practice</span>
       <h1>Interactive Multiple-Choice Quiz</h1>
@@ -628,12 +639,11 @@
       </div>
 
       <div class="setup-actions">
-        <button type="button" class="btn-primary" data-action="start">Start Quiz →</button>
-        <button type="button" class="btn-ghost" data-action="reset">Reset Seen Questions</button>
+        <button type="button" class="btn-primary" id="start-quiz-btn" data-action="start">Start Quiz →</button>
+        <button type="button" class="btn-ghost" id="reset-seen-btn" data-action="reset">Reset Seen Questions</button>
       </div>
     </section>
 
-    <!-- ACTIVE QUIZ PANEL -->
     <section class="quiz-panel" id="quiz-view" style="display:none;">
       <div class="quiz-top-meta">
         <div class="meta-badges">
@@ -654,12 +664,11 @@
       <div class="feedback-box" id="q-feedback"></div>
 
       <div class="quiz-footer-nav">
-        <button type="button" class="btn-ghost" data-action="quit">← Change Subject</button>
+        <button type="button" class="btn-ghost" id="quit-setup-btn" data-action="quit">← Change Subject</button>
         <button type="button" class="btn-primary" id="next-q-btn" data-action="next" disabled>Next Question →</button>
       </div>
     </section>
 
-    <!-- RESULT PANEL -->
     <section class="quiz-panel" id="result-view" style="display:none;">
       <span class="eyebrow">Quiz Result</span>
       <h2>Score &amp; Performance Rating</h2>
@@ -678,23 +687,18 @@
       </div>
 
       <div class="setup-actions" style="margin-top:18px;">
-        <button type="button" class="btn-primary" data-action="start">Play Again →</button>
-        <button type="button" class="btn-ghost" data-action="quit">Pick Another Subject</button>
+        <button type="button" class="btn-primary" id="play-again-btn" data-action="start">Play Again →</button>
+        <button type="button" class="btn-ghost" id="pick-subject-btn" data-action="quit">Pick Another Subject</button>
       </div>
 
       <div class="review-list" id="res-review"></div>
     </section>
 
-    <!-- SANDBOXED BOTTOM AD -->
     <div class="ad-card" style="margin-top:18px;">
       <div class="ad-title">Sponsored</div>
-      <iframe
-        class="ad-frame"
-        style="height:70px;"
-        title="Sponsored Banner Bottom"
-        sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-        srcdoc="<!DOCTYPE html><html><body style='margin:0;display:flex;justify-content:center;align-items:center;overflow:hidden;'><script src='https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js'><\/script></body></html>">
-      </iframe>
+      <div class="ad-box-inner" id="bottom-ad-stage">
+        <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+      </div>
     </div>
   </div>
 
@@ -709,4 +713,538 @@
           { q: "Solve for x: 3x + 7 = 22", opts: ["5", "6", "7", "9"], ans: 0, exp: "3x = 15, so x = 5." },
           { q: "What is the derivative of f(x) = 4x^3 with respect to x?", opts: ["12x^2", "4x^2", "12x^3", "7x^2"], ans: 0, exp: "d/dx(4x^3) = 4 * 3x^2 = 12x^2." },
           { q: "What is the area of a triangle with base 10 cm and height 6 cm?", opts: ["30 cm^2", "60 cm^2", "16 cm^2", "20 cm^2"], ans: 0, exp: "Area = 1/2 * 10 * 6 = 30 cm^2." },
-          { q: "Find the value of log_2(32).", opts: ["5", "4", "6", "8"], ans: 0, exp: "2^5 = 32
+          { q: "Find the value of log_2(32).", opts: ["5", "4", "6", "8"], ans: 0, exp: "2^5 = 32, so log_2(32) = 5." },
+          { q: "What is 15% of 240?", opts: ["36", "24", "42", "30"], ans: 0, exp: "0.15 * 240 = 36." },
+          { q: "Factorize x^2 - 9.", opts: ["(x - 3)(x + 3)", "(x - 9)(x + 1)", "(x - 3)^2", "(x + 9)(x - 1)"], ans: 0, exp: "Difference of two squares: (x - 3)(x + 3)." },
+          { q: "What is the mean of 4, 8,  12, 16, and 20?", opts: ["12", "10", "14", "15"], ans: 0, exp: "Sum = 60; 60 / 5 = 12." },
+          { q: "What is the gradient of the line through (2, 3) and (6, 11)?", opts: ["2", "3", "4", "1.5"], ans: 0, exp: "m = (11 - 3) / (6 - 2) = 8 / 4 = 2." },
+          { q: "Simplify: (2^4 * 2^3) / 2^2.", opts: ["2^5", "2^6", "2^4", "2^3"], ans: 0, exp: "2^(4 + 3 - 2) = 2^5." },
+          { q: "What is the value of sin(30 degrees)?", opts: ["0.5", "sqrt(3)/2", "1", "0"], ans: 0, exp: "sin(30 degrees) = 1/2 = 0.5." },
+          { q: "Find the roots of x^2 - 5x + 6 = 0.", opts: ["x = 2 and x = 3", "x = -2 and x = -3", "x = 1 and x = 6", "x = -1 and x = 6"], ans: 0, exp: "(x - 2)(x - 3) = 0 gives x = 2 or x = 3." },
+          { q: "A fair coin is tossed once. Probability of heads is:", opts: ["1/2", "1/3", "1/4", "2/3"], ans: 0, exp: "1 favorable outcome out of 2 equally likely outcomes." },
+          { q: "Circumference of a circle of radius 7 cm (pi = 22/7) is:", opts: ["44 cm", "22 cm", "154 cm", "14 cm"], ans: 0, exp: "C = 2 * (22/7) * 7 = 44 cm." },
+          { q: "Evaluate: integral of 3x^2 dx.", opts: ["x^3 + C", "3x^3 + C", "6x + C", "x^2 + C"], ans: 0, exp: "integral of 3x^2 dx = x^3 + C." },
+          { q: "What is the median of 9, 3, 7, 1, and 5?", opts: ["5", "7", "3", "6"], ans: 0, exp: "Ordered: 1, 3, 5, 7, 9; middle term is 5." },
+          { q: "If 5 workers finish in 12 days, 10 workers at the same rate take:", opts: ["6 days", "24 days", "10 days", "8 days"], ans: 0, exp: "(5 * 12) / 10 = 6 days." },
+          { q: "What is 5! (5 factorial)?", opts: ["120", "25", "60", "24"], ans: 0, exp: "5 * 4 * 3 * 2 * 1 = 120." },
+          { q: "In a right triangle with hypotenuse 13 and leg 5, the other leg is:", opts: ["12", "8", "10", "9"], ans: 0, exp: "sqrt(169 - 25) = sqrt(144) = 12." },
+          { q: "Convert 0.75 to a fraction in simplest form.", opts: ["3/4", "7/5", "3/5", "2/3"], ans: 0, exp: "75/100 = 3/4." },
+          { q: "nth term of arithmetic sequence 3, 7, 11, 15, ... is:", opts: ["4n - 1", "3n + 1", "4n + 1", "3n - 1"], ans: 0, exp: "3 + (n - 1)4 = 4n - 1." },
+          { q: "What is the value of cos(60 degrees)?", opts: ["0.5", "sqrt(3)/2", "0", "1"], ans: 0, exp: "cos(60 degrees) = 1/2 = 0.5." },
+          { q: "Solve for y: 2(y - 4) = 10.", opts: ["9", "7", "5", "6"], ans: 0, exp: "y - 4 = 5, so y = 9." },
+          { q: "Volume of a cube with side 4 cm is:", opts: ["64 cm^3", "16 cm^3", "48 cm^3", "12 cm^3"], ans: 0, exp: "4^3 = 64 cm^3." },
+          { q: "If f(x) = 2x + 3, what is f(4)?", opts: ["11", "10", "9", "12"], ans: 0, exp: "2(4) + 3 = 11." },
+          { q: "What is the next prime number after 17?", opts: ["19", "18", "21", "20"], ans: 0, exp: "19 has only two factors: 1 and 19." },
+          { q: "Simplify: sqrt(81) + sqrt(16).", opts: ["13", "97", "12", "7"], ans: 0, exp: "9 + 4 = 13." },
+          { q: "What is the mode of 2, 4, 4, 6, 7, 4, 9?", opts: ["4", "6", "2", "7"], ans: 0, exp: "4 occurs 3 times." },
+          { q: "Sale price of an $80 item after 25% discount is:", opts: ["$60", "$55", "$65", "$20"], ans: 0, exp: "80 - 0.25(80) = $60." },
+          { q: "Sum of interior angles of a quadrilateral is:", opts: ["360 degrees", "180 degrees", "540 degrees", "270 degrees"], ans: 0, exp: "2 * 180 = 360 degrees." },
+          { q: "Evaluate: 10 - 3 * 2 + 4.", opts: ["8", "18", "10", "6"], ans: 0, exp: "10 - 6 + 4 = 8." },
+          { q: "What is 20% of 450?", opts: ["90", "80", "100", "75"], ans: 0, exp: "0.20 * 450 = 90." },
+          { q: "Solve: 5x - 10 = 0.", opts: ["2", "5", "-2", "10"], ans: 0, exp: "5x = 10, so x = 2." },
+          { q: "Area of a rectangle with length 12 cm and width 5 cm is:", opts: ["60 cm^2", "34 cm^2", "17 cm^2", "24 cm^2"], ans: 0, exp: "12 * 5 = 60 cm^2." },
+          { q: "What is the value of 2^5?", opts: ["32", "10", "25", "16"], ans: 0, exp: "2 * 2 * 2 * 2 * 2 = 32." },
+          { q: "Find x if x/4 = 9.", opts: ["36", "13", "2.25", "24"], ans: 0, exp: "x = 4 * 9 = 36." },
+          { q: "What is the square root of 144?", opts: ["12", "14", "16", "11"], ans: 0, exp: "12 * 12 = 144." },
+          { q: "Convert 2/5 to a percentage.", opts: ["40%", "25%", "50%", "20%"], ans: 0, exp: "(2 / 5) * 100% = 40%." },
+          { q: "What is the value of tan(45 degrees)?", opts: ["1", "0", "0.5", "sqrt(3)"], ans: 0, exp: "tan(45 degrees) = 1." },
+          { q: "Find the perimeter of a square of side 9 cm.", opts: ["36 cm", "81 cm", "18 cm", "27 cm"], ans: 0, exp: "4 * 9 = 36 cm." },
+          { q: "Evaluate: 3^2 + 4^2.", opts: ["25", "49", "14", "12"], ans: 0, exp: "9 + 16 = 25." }
+        ],
+        business_admin: [
+          { q: "Which management function groups tasks, assigns authority, and coordinates resources?", opts: ["Organizing", "Liquidating", "Auditing", "Forecasting only"], ans: 0, exp: "Organizing structures roles, resources, and reporting lines." },
+          { q: "In SWOT analysis, what do 'S' and 'W' stand for?", opts: ["Strengths and Weaknesses", "Sales and Wages", "Supply and Worth", "Strategy and Workload"], ans: 0, exp: "SWOT stands for Strengths, Weaknesses, Opportunities, and Threats." },
+          { q: "A business reaches its break-even point when:", opts: ["Total revenue equals total costs", "Fixed costs are zero", "Cash balance is zero", "Taxes are zero"], ans: 0, exp: "Total revenue covers both fixed and variable costs." },
+          { q: "Which cost changes directly with output volume?", opts: ["Variable cost", "Fixed cost", "Sunk overhead", "Annual lease"], ans: 0, exp: "Variable costs vary with units produced or sold." },
+          { q: "Which cost stays relatively constant in the short run regardless of output?", opts: ["Fixed cost", "Marginal unit cost", "Piece-rate pay", "Commission per sale"], ans: 0, exp: "Fixed costs like rent do not immediately vary with short-term output." },
+          { q: "A job description primarily defines:", opts: ["Duties, responsibilities, and reporting lines for a role", "Retail price lists", "Tax returns", "Logo colors"], ans: 0, exp: "It states what a position does and who it reports to." },
+          { q: "Span of control refers to:", opts: ["Subordinates a manager directly supervises", "Office floor area", "Fiscal year length", "Unit profit"], ans: 0, exp: "Span of control is the number of direct reports under a manager." },
+          { q: "Delegation assigns tasks and authority while:", opts: ["Retaining ultimate accountability for outcomes", "Abandoning all oversight", "Doing every task alone", "Removing guidelines"], ans: 0, exp: "Accountability for results remains with the delegating manager." },
+          { q: "Which statement reports assets, liabilities, and equity at a given date?", opts: ["Balance Sheet", "Cash Receipt Book", "Payroll Roster", "Packing List"], ans: 0, exp: "The balance sheet shows financial position at a point in time." },
+          { q: "Working capital equals:", opts: ["Current assets minus current liabilities", "Fixed land value", "Marketing budget", "Exports minus imports"], ans: 0, exp: "Working capital measures short-term operating liquidity." },
+          { q: "A Minimum Viable Product (MVP) is built to:", opts: ["Test core customer value early with minimal waste", "Serve as a ten-year final product", "Replace accounting", "Write legal contracts"], ans: 0, exp: "An MVP validates demand with real users early." },
+          { q: "Which is one of the traditional '4 Ps' of marketing?", opts: ["Price", "Payroll", "Patent", "Protocol"], ans: 0, exp: "The 4 Ps are Product, Price, Place, and Promotion." },
+          { q: "Customer retention is valuable because:", opts: ["Keeping existing buyers often costs less than acquiring new ones", "New buyers never leave", "Retention removes pricing", "Repeat buyers double tax"], ans: 0, exp: "Retention supports steady revenue and lowers acquisition cost." },
+          { q: "Cash flow tracks:", opts: ["Cash moving into and out of a business over time", "Only unpaid invoices", "Fixed asset age", "Shareholder votes"], ans: 0, exp: "Cash flow monitors actual cash inflows and outflows." },
+          { q: "A sole proprietorship is owned and operated by:", opts: ["One individual", "A state legislature", "Fifty shareholders", "A central bank"], ans: 0, exp: "A sole proprietorship has one owner." },
+          { q: "Democratic leadership typically:", opts: ["Invites team input before deciding", "Ignores all staff views", "Leaves work unguided", "Relies on coin flips"], ans: 0, exp: "Democratic leaders consult team members before final decisions." },
+          { q: "Quality control in operations aims to:", opts: ["Keep outputs aligned with defined quality standards", "Raise defect rates", "Hide feedback", "Delay shipping"], ans: 0, exp: "Quality control checks and maintains standards." },
+          { q: "A Unique Selling Proposition (USP) states:", opts: ["What distinctly sets an offer apart for customers", "A tax registration code", "A shelf number", "An attendance rule"], ans: 0, exp: "A USP highlights why buyers choose your offer over alternatives." },
+          { q: "Inventory management helps prevent:", opts: ["Stockouts and excess cash tied up in unsold goods", "Bookkeeping", "Customer service", "Hiring staff"], ans: 0, exp: "It balances stock availability against holding cost." },
+          { q: "In project management, a milestone is:", opts: ["A key checkpoint or completed phase in a schedule", "A coffee break", "A stationery item", "An unrecorded bill"], ans: 0, exp: "Milestones mark major progress points in a project." },
+          { q: "A business plan outlines:", opts: ["Value proposition, market, operations, and financial plan", "Daily delivery routes only", "Petty cash slips", "Attendance sheets"], ans: 0, exp: "A business plan details how the business operates and grows." },
+          { q: "Corporate social responsibility (CSR) involves:", opts: ["Ethical conduct and positive impact on society and environment", "Breaking laws for profit", "Refusing wages", "Hiding accounts"], ans: 0, exp: "CSR reflects responsible business impact on stakeholders." },
+          { q: "Market segmentation means:", opts: ["Dividing a market into distinct groups with shared needs", "Selling once a year", "Charging one price everywhere", "Closing support"], ans: 0, exp: "Segmentation groups customers by shared characteristics or needs." },
+          { q: "Performance appraisals are used to:", opts: ["Review work against goals, give feedback, and plan growth", "Replace contracts", "Set import tariffs", "Audit bank vaults"], ans: 0, exp: "Appraisals support feedback, alignment, and training." },
+          { q: "A business stakeholder is:", opts: ["Any party affected by or able to affect the business", "Only a delivery rider", "Only a tax officer", "Only a rival supplier"], ans: 0, exp: "Stakeholders include customers, staff, owners, suppliers, and community." },
+          { q: "Gross profit margin measures:", opts: ["Gross profit as a percentage of net sales", "Staff turnover", "Delivery days", "Stock age"], ans: 0, exp: "Gross margin = (Gross Profit / Net Sales) * 100%." },
+          { q: "Supply chain management coordinates:", opts: ["Sourcing, production, storage, and delivery of goods", "Only ad captions", "Only office cleaning", "Only meeting minutes"], ans: 0, exp: "It links supply, making, storage, and distribution." },
+          { q: "A partnership agreement clarifies:", opts: ["Capital, profit/loss sharing, roles, and dispute rules", "Weather forecasts", "Bus routes", "Film copyright"], ans: 0, exp: "Clear terms prevent partnership disputes." },
+          { q: "Outsourcing means:", opts: ["Hiring an external provider for a function or service", "Promoting a clerk", "Raising power bills", "Printing more paper"], ans: 0, exp: "Outsourcing delegates specific functions to outside specialists." },
+          { q: "Clear internal business communication helps:", opts: ["Align teams, cut errors, and speed coordination", "Spread rumors", "Hide targets", "Slow service"], ans: 0, exp: "Good internal communication keeps teams coordinated." },
+          { q: "Which document confirms goods were received by a buyer?", opts: ["Goods Received Note (GRN)", "Pay slip", "Tax clearance", "Share certificate"], ans: 0, exp: "A GRN records quantity and condition of delivered goods." },
+          { q: "Opportunity cost in business choice is:", opts: ["Value of the next best alternative given up", "Total rent paid", "Cash on hand", "Gross sales"], ans: 0, exp: "Choosing one option forfeits the next best alternative." },
+          { q: "A brand's visual identity typically includes:", opts: ["Logo, colors, typography, and consistent styling", "Warehouse bins", "Tax laws", "Payroll formulas"], ans: 0, exp: "Visual identity makes a brand recognizable across touchpoints." },
+          { q: "Accounts receivable represents:", opts: ["Money owed to the business by credit customers", "Money owed to suppliers", "Fixed land", "Tax penalties"], ans: 0, exp: "Accounts receivable are unpaid customer invoices." },
+          { q: "Accounts payable represents:", opts: ["Money the business owes to suppliers or creditors", "Customer cash deposits", "Net profit", "Share capital"], ans: 0, exp: "Accounts payable are short-term obligations to vendors." },
+          { q: "Motivation in management aims to:", opts: ["Encourage willing, high-effort performance toward goals", "Eliminate rules", "Freeze salaries forever", "Stop feedback"], ans: 0, exp: "Motivated teams perform more consistently toward shared targets." },
+          { q: "Economies of scale occur when:", opts: ["Average cost per unit falls as production scale increases", "Fixed costs double overnight", "Sales drop to zero", "Quality fails"], ans: 0, exp: "Larger scale often spreads fixed costs across more units." },
+          { q: "A purchase order (PO) is issued to:", opts: ["Authorize and specify goods/services to buy from a vendor", "Pay staff bonuses", "File tax returns", "Close a bank account"], ans: 0, exp: "A PO formalizes a buyer's order to a supplier." },
+          { q: "Customer lifetime value (CLV) estimates:", opts: ["Total net value a customer brings over their relationship", "One single receipt", "Office rent", "Tax rate"], ans: 0, exp: "CLV looks at ongoing value from a repeat customer." },
+          { q: "Risk management in business involves:", opts: ["Identifying, assessing, and reducing potential threats", "Ignoring hazards", "Guaranteeing zero loss", "Skipping insurance"], ans: 0, exp: "Risk management protects operations and capital against disruptions." }
+        ],
+        computing: [
+          { q: "Smallest unit of data in a computer is:", opts: ["Bit", "Byte", "Kilobyte", "Megabyte"], ans: 0, exp: "A bit holds a single binary value (0 or 1)." },
+          { q: "Component often called the brain of a computer is:", opts: ["CPU", "RAM", "Hard Disk", "Monitor"], ans: 0, exp: "The CPU executes program instructions." },
+          { q: "Non-volatile memory that keeps data when power is off:", opts: ["ROM", "RAM", "Cache", "CPU Register"], ans: 0, exp: "ROM retains data without power." },
+          { q: "Recognized as an early pioneer of computer programming:", opts: ["Ada Lovelace", "Grace Hopper", "Hedy Lamarr", "Radia Perlman"], ans: 0, exp: "Ada Lovelace wrote an algorithm for Babbage's Analytical Engine." },
+          { q: "Which of these is an input device?", opts: ["Scanner", "Monitor", "Printer", "Speaker"], ans: 0, exp: "A scanner inputs physical text/images into a computer." },
+          { q: "How many digits are in the binary number system?", opts: ["Two (0 and 1)", "Eight (0 to 7)", "Ten (0 to 9)", "Sixteen (0 to F)"], ans: 0, exp: "Binary is base-2: 0 and 1." },
+          { q: "What does URL stand for?", opts: ["Uniform Resource Locator", "Universal Routing Link", "Unified Registry Line", "User Reference Location"], ans: 0, exp: "URL is the web address of a resource." },
+          { q: "Protocol used for encrypted web browsing:", opts: ["HTTPS", "FTP", "TELNET", "SMTP"], ans: 0, exp: "HTTPS encrypts web traffic." },
+          { q: "Protocol used to send outbound email:", opts: ["SMTP", "POP3", "IMAP", "DHCP"], ans: 0, exp: "SMTP transfers outbound email messages." },
+          { q: "Protocol that assigns IP addresses automatically:", opts: ["DHCP", "DNS", "ARP", "SNMP"], ans: 0, exp: "DHCP assigns IP addresses dynamically." },
+          { q: "Database key that uniquely identifies each row:", opts: ["Primary Key", "Foreign Key", "Index Key", "Candidate Alias"], ans: 0, exp: "Primary keys uniquely identify records." },
+          { q: "Data structure using Last-In, First-Out (LIFO):", opts: ["Stack", "Queue", "Linked List", "Graph"], ans: 0, exp: "Stacks pop the most recently pushed item first." },
+          { q: "Data structure using First-In, First-Out (FIFO):", opts: ["Queue", "Stack", "Tree", "Heap"], ans: 0, exp: "Queues dequeue items in arrival order." },
+          { q: "Translates high-level code line by line during execution:", opts: ["Interpreter", "Assembler", "Linker", "Decompiler"], ans: 0, exp: "An interpreter executes code line by line." },
+          { q: "Scrambles readable data into ciphertext:", opts: ["Encryption", "Compression", "Defragmentation", "Caching"], ans: 0, exp: "Encryption protects data confidentiality." },
+          { q: "Forwards packets between different networks:", opts: ["Router", "Hub", "Repeater", "Patch Panel"], ans: 0, exp: "Routers route packets across networks." },
+          { q: "Which is an open-source operating system?", opts: ["Linux", "Windows 11", "macOS", "iPadOS"], ans: 0, exp: "Linux source code is open-source." },
+          { q: "SQL command used to query rows from a table:", opts: ["SELECT", "DROP", "TRUNCATE", "GRANT"], ans: 0, exp: "SELECT retrieves data from tables." },
+          { q: "What does GUI stand for?", opts: ["Graphical User Interface", "General Utility Installer", "Global Unix Interpreter", "Gateway User Index"], ans: 0, exp: "GUI uses visual elements like windows and icons." },
+          { q: "Storage medium read/written using a laser:", opts: ["Optical Disc (CD/DVD)", "SSD", "Magnetic Tape", "SRAM Cache"], ans: 0, exp: "Optical discs use laser optics." },
+          { q: "Decimal value of binary 11010 is:", opts: ["26", "22", "28", "18"], ans: 0, exp: "16 + 8 + 2 = 26." },
+          { q: "Software built to harm or disrupt systems is:", opts: ["Malware", "Firmware", "Driver", "Spreadsheet"], ans: 0, exp: "Malware includes viruses, trojans, and ransomware." },
+          { q: "CPU unit that performs math and logic operations:", opts: ["ALU (Arithmetic Logic Unit)", "BIOS Chip", "Power Supply", "Optical Drive"], ans: 0, exp: "The ALU executes arithmetic and logical instructions." },
+          { q: "Allows programs to use address space beyond physical RAM:", opts: ["Virtual Memory", "CMOS Battery", "RAID Mirroring", "Bus Arbitration"], ans: 0, exp: "Virtual memory maps pages across RAM and disk." },
+          { q: "Provides an encrypted remote shell session:", opts: ["SSH", "HTTP", "FTP", "Telnet"], ans: 0, exp: "SSH encrypts remote terminal connections." },
+          { q: "How many bytes are in 1 KiB (binary)?", opts: ["1,024 bytes", "100 bytes", "512 bytes", "8 bytes"], ans: 0, exp: "2^10 = 1,024 bytes." },
+          { q: "Short-range wireless standard for personal devices:", opts: ["Bluetooth", "Ethernet Cat6", "Fiber Optic", "VDSL"], ans: 0, exp: "Bluetooth covers short-range PAN links." },
+          { q: "What does HTML stand for?", opts: ["HyperText Markup Language", "High Transfer Machine Logic", "Hyperlink Text Mail Layer", "Hardware Terminal Markup List"], ans: 0, exp: "HTML structures web documents." },
+          { q: "Scheduling that runs processes in arrival order:", opts: ["First-Come, First-Served (FCFS)", "Round Robin", "Shortest Job First", "Multilevel Feedback"], ans: 0, exp: "FCFS serves jobs in arrival sequence." },
+                    { q: "Converts paper documents into digital files:", opts: ["Scanner", "Plotter", "Projector", "Speaker"], ans: 0, exp: "A scanner digitizes physical documents." },
+          { q: "Resolves domain names to IP addresses:", opts: ["DNS", "ARP", "SNMP", "LDAP"], ans: 0, exp: "DNS maps hostnames like example.com to IPs." },
+          { q: "Which is a non-relational / document database style?", opts: ["Document store", "Strict flat CSV only", "Tape reel", "Punch card"], ans: 0, exp: "Document databases store structured JSON/BSON documents." },
+          { q: "Git command to download updates from a remote repository:", opts: ["git fetch", "git init", "git rm", "git blame"], ans: 0, exp: "git fetch retrieves remote commits/refs." },
+          { q: "CSS property controlling text size is:", opts: ["font-size", "line-wrap", "text-flow", "box-type"], ans: 0, exp: "font-size sets text size in CSS." },
+          { q: "In boolean logic, 1 AND 0 equals:", opts: ["0", "1", "2", "True only"], ans: 0, exp: "AND requires both inputs to be 1." },
+          { q: "In boolean logic, 1 OR 0 equals:", opts: ["1", "0", "2", "Null"], ans: 0, exp: "OR returns 1 if at least one input is 1." },
+          { q: "A strong password practice is using:", opts: ["Long unique passphrases with multi-factor authentication", "Your birthdate", "123456", "The same password everywhere"], ans: 0, exp: "Length, uniqueness, and MFA greatly reduce account risk." },
+          { q: "HTTP method commonly used to create a new resource:", opts: ["POST", "TRACE", "OPTIONS", "HEAD"], ans: 0, exp: "POST submits new data to create or process a resource." },
+          { q: "HTTP method commonly used to retrieve a resource:", opts: ["GET", "DELETE", "PURGE", "LOCK"], ans: 0, exp: "GET requests data from a specified resource." },
+          { q: "Backing up important files to separate locations protects against:", opts: ["Hardware failure, accidental deletion, or ransomware", "Keyboard wear", "Screen brightness", "Mouse clicks"], ans: 0, exp: "Off-device backups help recover data after loss." }
+        ],
+        economics: [
+          { q: "Economic scarcity exists because:", opts: ["Human wants are unlimited while resources are limited", "Money cannot buy goods", "Production is free", "Population is fixed"], ans: 0, exp: "Scarcity means limited resources vs. unlimited wants." },
+          { q: "Opportunity cost of a choice is:", opts: ["Next best alternative forgone", "Total money spent", "Checkout discount", "Zero cost"], ans: 0, exp: "It is the value of the best foregone alternative." },
+          { q: "Law of demand states that as price rises (ceteris paribus), quantity demanded:", opts: ["Falls", "Rises endlessly", "Becomes negative", "Never changes"], ans: 0, exp: "Higher price usually lowers quantity demanded, ceteris paribus." },
+          { q: "'Ceteris paribus' means:", opts: ["All other things being equal", "Supply exceeds demand", "Prices are fixed", "Trade is banned"], ans: 0, exp: "It holds other variables constant." },
+          { q: "Which is NOT one of the four traditional factors of production?", opts: ["Money", "Land", "Labor", "Capital"], ans: 0, exp: "The four factors are land, labor, capital, and entrepreneurship." },
+          { q: "Market equilibrium occurs where:", opts: ["Quantity demanded equals quantity supplied", "Price is zero", "Exports are zero", "Only buyers set price"], ans: 0, exp: "Demand and supply balance at equilibrium." },
+          { q: "Sustained rise in general price level is:", opts: ["Inflation", "Deflation", "Barter", "Depreciation"], ans: 0, exp: "Inflation erodes purchasing power over time." },
+          { q: "GDP measures:", opts: ["Market value of final goods/services produced domestically in a period", "Printed banknotes", "Only tax revenue", "Savings balances"], ans: 0, exp: "GDP tracks domestic final output." },
+          { q: "Monetary policy is mainly directed by:", opts: ["The Central Bank", "Supermarkets", "Stockbrokers", "Local courts"], ans: 0, exp: "Central banks manage money supply and rates." },
+          { q: "Taxation and government spending are tools of:", opts: ["Fiscal policy", "Monetary policy", "Embargo", "Price ceiling"], ans: 0, exp: "Fiscal policy uses budgets, spending, and taxes." },
+          { q: "Tea and coffee are typically:", opts: ["Substitute goods", "Complements", "Free goods", "Factor inputs"], ans: 0, exp: "Substitutes can replace one another." },
+          { q: "Cars and fuel are typically:", opts: ["Complementary goods", "Substitutes", "Giffen goods", "Free goods"], ans: 0, exp: "Complements are used together." },
+          { q: "Comparative advantage exists when a producer has a:", opts: ["Lower opportunity cost", "Higher wage", "Bigger plant", "Higher tariff"], ans: 0, exp: "Lower opportunity cost drives gains from trade." },
+          { q: "A price ceiling set below equilibrium often causes:", opts: ["A shortage", "A surplus", "Higher output", "Zero demand"], ans: 0, exp: "Lower cap raises demand and trims supply." },
+          { q: "Division of labor raises productivity by:", opts: ["Building specialization and cutting task-switching time", "Removing tools", "Lowering output", "Skipping checks"], ans: 0, exp: "Specializing improves speed and skill." },
+          { q: "Short-run fixed cost example for a shop:", opts: ["Monthly rent", "Flour per loaf", "Sugar per batch", "Bags per order"], ans: 0, exp: "Rent is fixed in the short run." },
+          { q: "A budget deficit occurs when:", opts: ["Government spending exceeds revenue", "Revenue exceeds spending", "Debt is zero", "Rates float"], ans: 0, exp: "Outflows exceed inflows." },
+          { q: "Unemployment from skill mismatch is called:", opts: ["Structural unemployment", "Frictional", "Seasonal", "Retirement"], ans: 0, exp: "Structural unemployment reflects skill/industry shifts." },
+          { q: "Price elasticity of demand measures responsiveness of:", opts: ["Quantity demanded to a price change", "Tax to inflation", "Land to rent", "Population to wages"], ans: 0, exp: "% change in quantity demanded / % change in price." },
+          { q: "Trading goods directly for goods without money is:", opts: ["Barter", "Credit clearing", "Seigniorage", "Arbitrage"], ans: 0, exp: "Barter requires double coincidence of wants." },
+          { q: "Curve showing efficient output trade-offs is the:", opts: ["Production Possibility Frontier (PPF)", "Indifference Curve", "Lorenz Curve", "Phillips Curve"], ans: 0, exp: "PPF shows trade-offs under full resource use." },
+          { q: "Marginal cost is the cost of producing:", opts: ["One additional unit", "All past units", "Fixed land only", "Zero units"], ans: 0, exp: "Marginal cost = change in total cost / 1 unit." },
+          { q: "Progressive tax means:", opts: ["Higher incomes pay a higher percentage rate", "Flat dollar fee for all", "Only sales taxed", "Rate falls as income rises"], ans: 0, exp: "Tax rate rises with income." },
+          { q: "A tariff is a tax on:", opts: ["Imported goods", "Domestic exports", "Farm subsidies", "Bank reserves"], ans: 0, exp: "Tariffs are customs duties on imports." },
+          { q: "Non-rival and non-excludable goods are:", opts: ["Public goods", "Private goods", "Takeaway meals", "Personal phones"], ans: 0, exp: "Classic public goods are non-rival and non-excludable." },
+          { q: "Real GDP adjusts nominal GDP for:", opts: ["Price level changes (inflation)", "Population only", "FX reserves", "Tariffs only"], ans: 0, exp: "Real GDP uses constant prices." },
+          { q: "A monopoly market has:", opts: ["One seller with no close substitutes", "Many small identical sellers", "Charities only", "Barter only"], ans: 0, exp: "A monopoly has a single dominant seller." },
+          { q: "Open market operations involve:", opts: ["Buying or selling government securities", "Setting school syllabi", "Issuing licenses", "Collecting local rates"], ans: 0, exp: "Central banks buy/sell bonds to adjust liquidity." },
+          { q: "For a normal good, as income rises, demand:", opts: ["Rises", "Falls sharply", "Is always zero", "Cannot be stored"], ans: 0, exp: "Normal goods see higher demand as income rises." },
+          { q: "Liquidity refers to:", opts: ["Ease of converting an asset to cash without major loss", "Coin weight", "Mortgage interest", "Annual profit"], ans: 0, exp: "Cash is maximally liquid." },
+          { q: "Deflation is a sustained:", opts: ["Fall in general price level", "Rise in prices", "Wage hike", "Tax cut"], ans: 0, exp: "Deflation means falling average prices." },
+          { q: "A subsidy given to producers generally:", opts: ["Lowers production cost and can shift supply right", "Raises cost per unit", "Bans sales", "Removes markets"], ans: 0, exp: "Subsidies reduce producer costs." },
+          { q: "Consumer surplus is:", opts: ["Difference between what buyers are willing to pay and market price", "Total tax collected", "Unpaid wages", "Import duty"], ans: 0, exp: "It measures buyer benefit above market price." },
+          { q: "Producer surplus is:", opts: ["Difference between market price and minimum price sellers accept", "Household savings", "Budget deficit", "Tariff rate"], ans: 0, exp: "It measures seller benefit above supply cost." },
+          { q: "A quota in international trade restricts:", opts: ["Physical quantity of a good imported or exported", "Interest rates", "Minimum wage", "Sales tax"], ans: 0, exp: "Quotas cap quantities." },
+          { q: "Specialization allows countries to:", opts: ["Consume beyond their domestic PPF through trade", "Produce nothing", "Eliminate scarcity", "Stop learning"], ans: 0, exp: "Trade from specialization expands consumption possibilities." },
+          { q: "Microeconomics studies:", opts: ["Individual consumers, firms, and markets", "Global inflation alone", "GDP growth alone", "National debt alone"], ans: 0, exp: "Microeconomics focuses on individual units and markets." },
+          { q: "Macroeconomics studies:", opts: ["Economy-wide totals like inflation, GDP, and jobs", "One shop's price tag", "One recipe", "One household budget"], ans: 0, exp: "Macroeconomics examines aggregate economic performance." },
+          { q: "Externalities occur when:", opts: ["A transaction affects third parties not directly involved", "Prices are fixed", "Taxes are zero", "Trade is local"], ans: 0, exp: "Externalities create spillover costs or benefits." },
+          { q: "Savings in a bank typically earn:", opts: ["Interest over time", "Zero always", "Custom duties", "Voting rights"], ans: 0, exp: "Deposited funds commonly earn interest." }
+        ],
+        government: [
+          { q: "Sovereignty in a state means:", opts: ["Supreme authority within its territory", "Club membership", "Street map", "Company charter"], ans: 0, exp: "Sovereignty is supreme state authority." },
+          { q: "Separation of powers divides government into:", opts: ["Executive, Legislative, and Judicial branches", "Police, customs, immigration", "Banks, schools, hospitals", "States, wards, councils"], ans: 0, exp: "Three branches make, execute, and interpret law." },
+          { q: "The rule of law holds that:", opts: ["Everyone is subject to fair, clear, equally applied law", "Rulers are above law", "Laws are secret", "Evidence is ignored"], ans: 0, exp: "Rule of law prevents arbitrary rule." },
+          { q: "In a parliamentary system, the Prime Minister is typically:", opts: ["Head of government accountable to parliament", "Appointed by courts", "Hereditary monarch", "Unaccountable"], ans: 0, exp: "The executive sits in and answers to parliament." },
+          { q: "In a presidential system, the President is:", opts: ["Both Head of State and Head of Government", "Speaker of the house", "Chief Justice", "Ceremonial only"], ans: 0, exp: "Presidential systems combine state and government head roles." },
+          { q: "Federalism divides power between:", opts: ["Central and regional/state governments", "One local council", "Foreign embassies", "Private firms"], ans: 0, exp: "Federalism shares constitutional powers across levels." },
+          { q: "A bicameral legislature has:", opts: ["Two legislative chambers", "One chamber", "No voters", "Military judges only"], ans: 0, exp: "Bicameral means two houses/chambers." },
+          { q: "Universal adult suffrage grants voting rights to:", opts: ["Eligible adult citizens broadly", "Landowners only", "Graduates only", "Officials only"], ans: 0, exp: "Eligible adults can vote regardless of wealth/status." },
+          { q: "Checks and balances exist to:", opts: ["Prevent any branch from having unchecked power", "End elections", "Hide budgets", "Ignore courts"], ans: 0, exp: "Each branch can restrain overreach by others." },
+          { q: "Primary function of the legislature is:", opts: ["Making and amending laws", "Policing streets", "Printing currency", "Running banks"], ans: 0, exp: "Legislatures enact statutory laws." },
+          { q: "Primary function of the judiciary is:", opts: ["Interpreting laws and settling disputes", "Drafting posters", "Setting shop prices", "Managing bank accounts"], ans: 0, exp: "Courts interpret and apply law." },
+          { q: "A rigid constitution requires:", opts: ["Special formal procedures to amend", "Casual oral change", "No written rules", "Foreign approval"], ans: 0, exp: "Rigid constitutions have stricter amendment rules." },
+          { q: "Delegated legislation is made by:", opts: ["Executive agencies under statutory authority", "Social media users", "Foreign parliaments", "Sports clubs"], ans: 0, exp: "Agencies issue detailed rules authorized by statute." },
+          { q: "Public elections are typically run by:", opts: ["An independent Electoral Commission", "Ministry of Works", "Chamber of Commerce", "Party treasurers"], ans: 0, exp: "An electoral body manages fair elections." },
+          { q: "Opposition parties in a democracy mainly:", opts: ["Scrutinize policy and offer alternatives", "Ban other parties", "Command troops", "Print money"], ans: 0, exp: "Opposition holds government accountable." },
+          { q: "Local government exists mainly to:", opts: ["Serve local communities and grassroots needs", "Sign treaties alone", "Declare war", "Mint currency"], ans: 0, exp: "Local councils handle local services." },
+          { q: "Civil service neutrality means civil servants:", opts: ["Serve the government of the day impartially", "Campaign on duty", "Refuse lawful duties", "Hold partisan office"], ans: 0, exp: "Neutrality supports professional continuity." },
+          { q: "Fundamental human rights include:", opts: ["Fair hearing, personal liberty, and expression", "Breaking criminal laws", "Tax immunity for all", "Silencing voters"], ans: 0, exp: "Core rights protect dignity and liberty." },
+          { q: "A referendum puts a proposal directly to:", opts: ["The electorate/citizens", "Judges alone", "Ministers in secret", "Party executives"], ans: 0, exp: "Referendums are direct public votes on a measure." },
+          { q: "A pressure group seeks to:", opts: ["Influence public policy without running as a party for office", "Command an army", "Run a bank", "Conduct censuses"], ans: 0, exp: "Pressure groups advocate on specific issues/interests." },
+          { q: "Diplomacy primarily uses:", opts: ["Negotiation and peaceful state representation", "Invasion", "Local traffic fines", "School grading"], ans: 0, exp: "Diplomacy manages peaceful relations between states." },
+          { q: "Double jeopardy protection bars:", opts: ["Being tried/punished twice for the same offense", "Voting", "Free speech", "Taxation"], ans: 0, exp: "It protects against repeat prosecution for the same offense." },
+          { q: "Habeas corpus challenges:", opts: ["Unlawful detention before a court", "Business names", "Customs fees", "Syllabi"], ans: 0, exp: "It requires lawful justification for detention." },
+          { q: "Constitutionalism means government power is:", opts: ["Limited by a constitution", "Unlimited", "Ruleless", "Above courts"], ans: 0, exp: "Power operates under constitutional limits." },
+          { q: "A unitary state concentrates power in:", opts: ["One central government", "Independent states loosely allied", "Foreign powers", "No government"], ans: 0, exp: "Unitary systems centralize authority." },
+          { q: "Public opinion is shaped by:", opts: ["Media, education, family, and civic life", "One memo", "Banning speech", "Secret ballots alone"], ans: 0, exp: "Many everyday institutions shape public opinion." },
+          { q: "A vote of no confidence can force:", opts: ["The Prime Minister/cabinet to step down", "Central bank closure", "Sunset", "Road widening"], ans: 0, exp: "Loss of confidence can unseat a parliamentary executive." },
+          { q: "A public budget plans:", opts: ["Expected revenue and authorized spending", "Criminal codes", "Censuses", "Court appointments"], ans: 0, exp: "Budgets map public receipts and outlays." },
+          { q: "Civic responsibility includes:", opts: ["Obeying laws and paying lawful taxes", "Evading duties", "Intimidating voters", "Destroying records"], ans: 0, exp: "Rights come with civic obligations." },
+          { q: "An oligarchy is rule by:", opts: ["A small elite group", "Every citizen directly", "All voters equally", "No ruler"], ans: 0, exp: "Power sits with a small minority." },
+          { q: "The manifesto of a political party states:", opts: ["Its goals, principles, and planned policies", "Voting results", "Court verdicts", "Census totals"], ans: 0, exp: "A manifesto outlines what a party promises to do." },
+          { q: "Constituency means:", opts: ["A body of voters or district electing a representative", "A bank branch", "A court robe", "A tax form"], ans: 0, exp: "Constituencies elect representatives." },
+          { q: "Judicial review is the power of courts to:", opts: ["Review laws/actions for constitutional validity", "Print banknotes", "Approve budgets", "Set speed limits"], ans: 0, exp: "Courts can strike down unconstitutional acts." },
+          { q: "A coalition government is formed when:", opts: ["Two or more parties cooperate to govern", "One judge rules alone", "Elections are banned", "Taxes end"], ans: 0, exp: "Coalitions combine parties to form a majority/government." },
+          { q: "Transparency in governance helps:", opts: ["Build public trust and deter corruption", "Hide spending", "Skip audits", "Block citizens"], ans: 0, exp: "Open processes improve accountability." },
+          { q: "A bill becomes an Act after:", opts: ["Legislative passage and required executive assent", "First idea", "Media rumor", "Drafting note"], ans: 0, exp: "Enactment follows legislative approval and assent." },
+          { q: "Civil society organizations are:", opts: ["Non-governmental civic and community groups", "Armed forces", "Central banks", "Tax courts"], ans: 0, exp: "Civil society operates outside state and commercial firms." },
+          { q: "Separation of church and state separates:", opts: ["Religious institutions from state authority", "Courts from lawyers", "Schools from books", "Banks from cash"], ans: 0, exp: "It distinguishes religious authority from state governance." },
+          { q: "Accountability in public office means:", opts: ["Answerability for decisions and public funds", "Secret spending", "Refusing audits", "No records"], ans: 0, exp: "Officials must answer for their actions and funds." },
+          { q: "By-election is held to:", opts: ["Fill a vacant legislative/elective seat between general elections", "End democracy", "Change currency", "Close courts"], ans: 0, exp: "By-elections fill mid-term vacancies." }
+        ],
+        english_gk: [
+          { q: "Word closest in meaning to 'Benevolent':", opts: ["Kind and charitable", "Hostile and cruel", "Careless and lazy", "Secretive and shy"], ans: 0, exp: "Benevolent means  kind and well-meaning." },
+          { q: "Word opposite in meaning to 'Scarcity':", opts: ["Abundance", "Shortage", "Rarity", "Lack"], ans: 0, exp: "Abundance is plenty, opposite to scarcity." },
+          { q: "Neither the manager nor the clerks ___ present.", opts: ["were", "was", "is being", "has"], ans: 0, exp: "Verb agrees with plural 'clerks' -> 'were'." },
+          { q: "She has worked on this project ___ Monday.", opts: ["since", "for", "during", "by"], ans: 0, exp: "'Since' marks a starting point like Monday." },
+          { q: "Word closest in meaning to 'Ambiguous':", opts: ["Unclear or open to multiple meanings", "Completely obvious", "Strictly factual", "Brief and silent"], ans: 0, exp: "Ambiguous means unclear or dual-meaning." },
+          { q: "Word opposite in meaning to 'Transparent':", opts: ["Opaque", "Clear", "Lucid", "Visible"], ans: 0, exp: "Opaque blocks light/sight, opposite to transparent." },
+          { q: "Correctly spelled word:", opts: ["Accommodation", "Accomodation", "Acommodation", "Acomodation"], ans: 0, exp: "Double 'c' and double 'm': accommodation." },
+          { q: "They congratulated her ___ passing.", opts: ["on", "for", "at", "with"], ans: 0, exp: "Standard phrase: congratulate someone on." },
+          { q: "Word closest in meaning to 'Meticulous':", opts: ["Careful and thorough with detail", "Rushed and sloppy", "Loud and boastful", "Indifferent"], ans: 0, exp: "Meticulous means very careful about details." },
+          { q: "Word opposite in meaning to 'Diligent':", opts: ["Lazy / Negligent", "Hardworking", "Industrious", "Attentive"], ans: 0, exp: "Diligent means hardworking; opposite is lazy/negligent." },
+          { q: "Planet known as the Red Planet:", opts: ["Mars", "Venus", "Mercury", "Neptune"], ans: 0, exp: "Mars has iron oxide dust giving a reddish look." },
+          { q: "Chemical formula for water:", opts: ["H2O", "CO2", "NaCl", "O3"], ans: 0, exp: "Two hydrogens and one oxygen: H2O." },
+          { q: "Largest gas in Earth's dry atmosphere:", opts: ["Nitrogen", "Oxygen", "Argon", "Carbon dioxide"], ans: 0, exp: "Nitrogen is about 78% of dry air." },
+          { q: "Continent with the largest land area:", opts: ["Asia", "Africa", "North America", "Europe"], ans: 0, exp: "Asia is the largest continent." },
+          { q: "Instrument used to measure atmospheric pressure:", opts: ["Barometer", "Thermometer", "Anemometer", "Hygrometer"], ans: 0, exp: "A barometer measures air pressure." },
+          { q: "Had I known earlier, I ___ come.", opts: ["would have", "will have", "am having", "had"], ans: 0, exp: "Third conditional uses 'would have + past participle'." },
+          { q: "Word closest in meaning to 'Candid':", opts: ["Frank and honest", "Deceitful", "Hesitant", "Arrogant"], ans: 0, exp: "Candid means frank and honest." },
+          { q: "Word opposite in meaning to 'Expand':", opts: ["Contract", "Enlarge", "Broaden", "Extend"], ans: 0, exp: "Contract means shrink, opposite to expand." },
+          { q: "Longest river in Africa:", opts: ["Nile", "Amazon", "Danube", "Mekong"], ans: 0, exp: "The Nile is Africa's longest river." },
+          { q: "Organ that pumps blood through the body:", opts: ["Heart", "Liver", "Kidney", "Lungs"], ans: 0, exp: "The heart pumps blood around the body." },
+          { q: "The committee ___ divided in its opinion.", opts: ["was", "were", "are being", "have"], ans: 0, exp: "Singular 'was' fits the collective unit here." },
+          { q: "Word closest in meaning to 'Reluctant':", opts: ["Unwilling and hesitant", "Eager and keen", "Certain", "Cheerful"], ans: 0, exp: "Reluctant means unwilling or hesitant." },
+          { q: "Word opposite in meaning to 'Ancient':", opts: ["Modern", "Old", "Antique", "Historic"], ans: 0, exp: "Modern is opposite to ancient." },
+          { q: "Sum of interior angles of a triangle:", opts: ["180 degrees", "90 degrees", "270 degrees", "360 degrees"], ans: 0, exp: "Triangle interior angles sum to 180 degrees." },
+          { q: "Liquid turning into vapor is:", opts: ["Evaporation", "Condensation", "Freezing", "Melting"], ans: 0, exp: "Evaporation turns liquid into gas/vapor." },
+          { q: "He is senior ___ me in service.", opts: ["to", "than", "over", "by"], ans: 0, exp: "'Senior to' is standard usage." },
+          { q: "Word closest in meaning to 'Prudent':", opts: ["Wise and careful", "Reckless", "Impulsive", "Greedy"], ans: 0, exp: "Prudent means wise and cautious." },
+          { q: "Word opposite in meaning to 'Hostile':", opts: ["Friendly", "Unfriendly", "Bitter", "Adversarial"], ans: 0, exp: "Friendly is opposite to hostile." },
+          { q: "Largest ocean on Earth:", opts: ["Pacific Ocean", "Indian Ocean", "Atlantic Ocean", "Arctic Ocean"], ans: 0, exp: "The Pacific is the largest ocean." },
+          { q: "Plant part mainly performing photosynthesis:", opts: ["Leaves", "Roots", "Thorns", "Bark"], ans: 0, exp: "Leaves capture light for photosynthesis." },
+          { q: "Correctly spelled word:", opts: ["Occurrence", "Occurence", "Ocurrence", "Ocurrance"], ans: 0, exp: "Occurrence has two 'c's and two 'r's." },
+          { q: "Word opposite in meaning to 'Rare':", opts: ["Common", "Scarce", "Elusive", "Isolated"], ans: 0, exp: "Common is opposite to rare." },
+          { q: "Planet closest to the Sun:", opts: ["Mercury", "Venus", "Earth", "Saturn"], ans: 0, exp: "Mercury orbits closest to the Sun." },
+          { q: "Gas plants take in during photosynthesis:", opts: ["Carbon dioxide", "Neon", "Argon", "Helium"], ans: 0, exp: "Plants use carbon dioxide and light to make sugars." },
+          { q: "Capital city of Japan:", opts: ["Tokyo", "Seoul", "Bangkok", "Kyoto"], ans: 0, exp: "Tokyo is the capital of Japan." },
+          { q: "Word closest in meaning to 'Vague':", opts: ["Unclear or imprecise", "Exact", "Loud", "Bright"], ans: 0, exp: "Vague means not clearly defined." },
+          { q: "Word opposite in meaning to 'Temporary':", opts: ["Permanent", "Brief", "Short-lived", "Fleeting"], ans: 0, exp: "Permanent is opposite to temporary." },
+          { q: "Device used to measure temperature:", opts: ["Thermometer", "Barometer", "Compass", "Sextant"], ans: 0, exp: "A thermometer measures temperature." },
+          { q: "Largest mammal on Earth:", opts: ["Blue whale", "African elephant", "Giraffe", "Orca"], ans: 0, exp: "The blue whale is the largest known animal/mammal." },
+          { q: "Word closest in meaning to 'Brief':", opts: ["Short in duration", "Endless", "Noisy", "Heavy"], ans: 0, exp: "Brief means concise or short." }
+        ]
+      };
+
+      const SUBJECT_LABELS = {
+        mathematics: "Mathematics",
+        business_admin: "Business Administration",
+        computing: "Computer & ICT",
+        economics: "Economics",
+        government: "Government & Civics",
+        english_gk: "English & General Knowledge"
+      };
+
+      const SEEN_STORAGE_KEY = "qp_seen_questions_v5";
+      let selectedCount = 10;
+      let sessionQuestions = [];
+      let currentIdx = 0;
+      let score = 0;
+      let records = [];
+      let timerInterval = null;
+      let remainingSeconds = 600;
+      let answeredCurrent = false;
+
+      function selectCount(n) {
+        selectedCount = Number(n) || 10;
+        document.querySelectorAll("#count-pills .count-pill").forEach(function (btn) {
+          btn.classList.toggle("active", Number(btn.getAttribute("data-count")) === selectedCount);
+        });
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function getSeenSet() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(SEEN_STORAGE_KEY) || "[]");
+          return new Set(Array.isArray(raw) ? raw : []);
+        } catch (e) {
+          return new Set();
+        }
+      }
+
+      function saveSeenSet(set) {
+        try {
+          const arr = Array.from(set).slice(-600);
+          localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      function resetSeenHistory() {
+        try { localStorage.removeItem(SEEN_STORAGE_KEY); } catch (e) {}
+        alert("Seen question memory cleared.");
+      }
+
+      function buildSessionQuestions(subjectKey) {
+        const bank = QUESTION_BANKS[subjectKey] || QUESTION_BANKS.mathematics;
+        const seen = getSeenSet();
+
+        const enriched = bank.map(function (item, idx) {
+          const qId = subjectKey + "-" + idx;
+          const mapped = item.opts.map(function (text, oIdx) {
+            return { text: text, isCorrect: oIdx === item.ans };
+          });
+          const shuffledOpts = shuffleArray(mapped);
+          return {
+            qId: qId,
+            q: item.q,
+            opts: shuffledOpts.map(function (o) { return o.text; }),
+            ans: shuffledOpts.findIndex(function (o) { return o.isCorrect; }),
+            exp: item.exp
+          };
+        });
+
+        const unseen = shuffleArray(enriched.filter(function (item) { return !seen.has(item.qId); }));
+        const alreadySeen = shuffleArray(enriched.filter(function (item) { return seen.has(item.qId); }));
+        const ordered = unseen.concat(alreadySeen);
+
+        const picked = ordered.slice(0, Math.min(selectedCount, ordered.length));
+        picked.forEach(function (item) { seen.add(item.qId); });
+        saveSeenSet(seen);
+
+        return picked;
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      function renderTimer() {
+        const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+        const secs = Math.max(0, remainingSeconds) % 60;
+        const tEl = document.getElementById("q-timer");
+        if (tEl) {
+          tEl.textContent = "Time: " + String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        }
+      }
+
+      function startQuizSession() {
+        const subjectEl = document.getElementById("subject-select");
+        const timerSelect = document.getElementById("timer-mode");
+        const setupView = document.getElementById("setup-view");
+        const resultView = document.getElementById("result-view");
+        const quizView = document.getElementById("quiz-view");
+
+        const subjectKey = subjectEl && subjectEl.value ? subjectEl.value : "mathematics";
+        const timerSec = timerSelect ? (Number(timerSelect.value) || 600) : 600;
+
+        sessionQuestions = buildSessionQuestions(subjectKey);
+        currentIdx = 0;
+        score = 0;
+        records = [];
+        answeredCurrent = false;
+
+        setupView.style.display = "none";
+        resultView.style.display = "none";
+        quizView.style.display = "block";
+
+        document.getElementById("q-subject-label").textContent = SUBJECT_LABELS[subjectKey] || "Quiz";
+
+        clearInterval(timerInterval);
+        remainingSeconds = timerSec;
+        renderTimer();
+        timerInterval = setInterval(function () {
+          remainingSeconds -= 1;
+          renderTimer();
+          if (remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            finishQuizSession();
+          }
+        }, 1000);
+
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const item = sessionQuestions[currentIdx];
+        if (!item) return;
+
+        answeredCurrent = false;
+        const total = sessionQuestions.length;
+        const letters = ["A", "B", "C", "D"];
+
+        document.getElementById("q-counter").textContent = "Question " + (currentIdx + 1) + " of " + total;
+        document.getElementById("q-score-live").textContent = "Score: " + score;
+        document.getElementById("q-progress").style.width = Math.round((currentIdx / total) * 100) + "%";
+        document.getElementById("q-text").textContent = item.q;
+
+        const fb = document.getElementById("q-feedback");
+        fb.className = "feedback-box";
+        fb.textContent = "";
+        fb.style.display = "none";
+
+        const nextBtn = document.getElementById("next-q-btn");
+        nextBtn.disabled = true;
+        nextBtn.textContent = currentIdx === total - 1 ? "See Final Rating →" : "Next Question →";
+
+        const optsWrap = document.getElementById("q-options");
+        optsWrap.innerHTML = item.opts.map(function (optText, idx) {
+          return (
+            '<button type="button" class="opt-btn" data-action="answer" data-opt-idx="' + idx + '">' +
+              '<span class="opt-key">' + letters[idx] + "</span>" +
+              "<span>" + escapeHtml(optText) + "</span>" +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      function handleAnswer(chosenIdx, clickedBtn) {
+        if (answeredCurrent) return;
+        answeredCurrent = true;
+
+        const item = sessionQuestions[currentIdx];
+        const allBtns = Array.from(document.querySelectorAll("#q-options .opt-btn"));
+        allBtns.forEach(function (b) { b.disabled = true; });
+
+        const isCorrect = chosenIdx === item.ans;
+        if (isCorrect) {
+          score += 1;
+          clickedBtn.classList.add("correct");
+        } else {
+          clickedBtn.classList.add("wrong");
+          if (allBtns[item.ans]) allBtns[item.ans].classList.add("correct");
+        }
+
+        document.getElementById("q-score-live").textContent = "Score: " + score;
+
+        const fb = document.getElementById("q-feedback");
+        fb.style.display = "block";
+        fb.className = "feedback-box " + (isCorrect ? "ok" : "bad");
+        fb.innerHTML = isCorrect
+          ? "<strong>Correct!</strong> " + escapeHtml(item.exp)
+          : "<strong>Incorrect.</strong> Answer: <strong>" + escapeHtml(item.opts[item.ans]) + "</strong>. " + escapeHtml(item.exp);
+
+        records.push({
+          q: item.q,
+          chosen: item.opts[chosenIdx],
+          correct: item.opts[item.ans],
+          isCorrect: isCorrect,
+          exp: item.exp
+        });
+
+        document.getElementById("next-q-btn").disabled = false;
+      }
+
+      function nextQuestion() {
+        if (currentIdx + 1 < sessionQuestions.length) {
+          currentIdx += 1;
+          renderQuestion();
+        } else {
+          finishQuizSession();
+        }
+      }
+
+      function finishQuizSession() {
+        clearInterval(timerInterval);
+        const total = sessionQuestions.length || 1;
+        const pct = Math.round((score / total) * 100);
+        const wrong = total - score;
+
+        let ratingLabel = "Needs More Practice";
+        if (pct >= 80) ratingLabel = "Excellent (80%+)";
+        else if (pct >= 65) ratingLabel = "Very Good (65-79%)";
+        else if (pct >= 50) ratingLabel = "Fair (50-64%)";
+
+        document.getElementById("quiz-view").style.display = "none";
+        document.getElementById("result-view").style.display = "block";
+        document.getElementById("q-progress").style.width = "100%";
+
+        document.getElementById("res-score").textContent = score + " / " + total;
+        document.getElementById("res-pct").textContent = pct + "%";
+        document.getElementById("res-rating").textContent = "Rating: " + ratingLabel;
+        document.getElementById("res-breakdown").textContent = score + " Correct • " + wrong + " Wrong";
+
+        const revList = document.getElementById("res-review");
+        revList.innerHTML = records.map(function (r, i) {
+          return (
+            '<div class="review-item ' + (r.isCorrect ? "ok" : "bad") + '">' +
+              "<strong>Q" + (i + 1) + ":</strong> " + escapeHtml(r.q) + "<br>" +
+              '<span style="color:' + (r.isCorrect ? "var(--ok)" : "var(--bad)") + ';font-weight:700;">' +
+                (r.isCorrect ? "✓ Correct" : "✕ Wrong") + " — Your pick: " + escapeHtml(r.chosen) +
+              "</span>" +
+              (!r.isCorrect ? "<br><span>Correct answer: <strong>" + escapeHtml(r.correct) + "</strong></span>" : "") +
+              '<div style="color:var(--muted);font-size:12px;margin-top:3px;">' + escapeHtml(r.exp) + "</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function quitToSetup() {
+        clearInterval(timerInterval);
+        document.getElementById("quiz-view").style.display = "none";
+        document.getElementById("result-view").style.display = "none";
+        document.getElementById("setup-view").style.display = "block";
+      }
+
+      document.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        if (action === "count") {
+          selectCount(btn.getAttribute("data-count"));
+        } else if (action === "start") {
+          startQuizSession();
+        } else if (action === "reset") {
+          resetSeenHistory();
+        } else if (action === "answer") {
+          handleAnswer(Number(btn.getAttribute("data-opt-idx")), btn);
+        } else if (action === "next") {
+          nextQuestion();
+        } else if (action === "quit") {
+          quitToSetup();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+  
