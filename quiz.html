@@ -397,6 +397,12 @@
       color: var(--brand);
     }
 
+    .chip.warn {
+      background: #FEF9C3;
+      border-color: #FDE047;
+      color: #854D0E;
+    }
+
     .progress-track {
       width: 100%;
       height: 7px;
@@ -615,7 +621,15 @@
     <div class="ad-card">
       <div class="ad-title">Sponsored</div>
       <div class="ad-box-inner" id="top-ad-stage">
-        <script>atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script>
+        <script>
+          window.atOptions = {
+            key: "883db4817d5e178b6cf1e171548f7d9f",
+            format: "iframe",
+            height: 90,
+            width: 728,
+            params: {}
+          };
+        </script>
         <script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
       </div>
     </div>
@@ -624,7 +638,7 @@
       <span class="eyebrow">Quiz Practice</span>
       <h1>Interactive Multiple-Choice Quiz</h1>
       <p class="lead">
-        Select a subject—including <strong>Mathematics</strong> and <strong>Business Administration</strong>—choose <strong>10, 20, or 30 questions</strong>, and start answering with instant feedback and an end-of-quiz rating.
+        Pick a subject, choose <strong>10, 20, or 30 questions</strong>, set your <strong>10 or 20 minute</strong> timer, and click <strong>Start Quiz</strong> to begin.
       </p>
 
       <div class="setup-grid">
@@ -650,18 +664,17 @@
         </div>
 
         <div class="field-group">
-          <label for="timer-mode">Mode</label>
+          <label for="timer-mode">Timer Duration</label>
           <select id="timer-mode">
-            <option value="0">Untimed Practice</option>
-            <option value="600">10 Minutes Timer</option>
-            <option value="1200">20 Minutes Timer</option>
+            <option value="600" selected>10 Minutes</option>
+            <option value="1200">20 Minutes</option>
           </select>
         </div>
       </div>
 
       <div class="setup-actions">
-        <button type="button" class="btn-primary" onclick="startQuizSession()">Start Quiz →</button>
-        <button type="button" class="btn-ghost" onclick="resetSeenHistory()">Reset Seen Questions</button>
+        <button type="button" class="btn-primary" id="start-quiz-btn" onclick="startQuizSession()">Start Quiz →</button>
+        <button type="button" class="btn-ghost" id="reset-seen-btn" onclick="resetSeenHistory()">Reset Seen Questions</button>
       </div>
     </section>
 
@@ -672,7 +685,7 @@
           <span class="chip" id="q-counter">Question 1 of 10</span>
           <span class="chip" id="q-score-live">Score: 0</span>
         </div>
-        <span class="chip" id="q-timer" style="display:none;">Time: --:--</span>
+        <span class="chip warn" id="q-timer">Time: 10:00</span>
       </div>
 
       <div class="progress-track">
@@ -685,7 +698,7 @@
       <div class="feedback-box" id="q-feedback"></div>
 
       <div class="quiz-footer-nav">
-        <button type="button" class="btn-ghost" onclick="quitToSetup()">← Change Subject</button>
+        <button type="button" class="btn-ghost" id="quit-setup-btn" onclick="quitToSetup()">← Change Subject</button>
         <button type="button" class="btn-primary" id="next-q-btn" onclick="nextQuestion()" disabled>Next Question →</button>
       </div>
     </section>
@@ -708,8 +721,8 @@
       </div>
 
       <div class="setup-actions" style="margin-top:18px;">
-        <button type="button" class="btn-primary" onclick="startQuizSession()">Play Again →</button>
-        <button type="button" class="btn-ghost" onclick="quitToSetup()">Pick Another Subject</button>
+        <button type="button" class="btn-primary" id="play-again-btn" onclick="startQuizSession()">Play Again →</button>
+        <button type="button" class="btn-ghost" id="pick-subject-btn" onclick="quitToSetup()">Pick Another Subject</button>
       </div>
 
       <div class="review-list" id="res-review"></div>
@@ -728,6 +741,5 @@
   <script>
     const QUESTION_BANKS = {
       mathematics: [
-        { q: "Solve for x: 3x + 7 = 22", opts: ["5", "6", "7", "9"], ans: 0, exp: "3x = 22 - 7 = 15, so x = 15 / 3 = 5." },
-        { q: "What is the derivative of f(x) = 4x^3 with respect to x?", opts: ["12x^2", "4x^2", "12x^3", "7x^2"], ans: 0, exp: "Using the power rule d/dx(x^n) = nx^(n-1): 4 * 3x^2 = 12x^2." },
-        { q: "What is the area of a triangle with base 10 cm and height 6 cm?", opts: ["30
+        { q: "Solve for x: 3x + 7 = 22", opts: ["5", "6", "7", "9"], ans: 0, exp: "3x = 15, so x = 5." },
+        { q: "What is the derivative of f(x) = 4x^3 with respect to x?", opts: ["12x^2", "4x^2", "12x^3", "7x^2"], ans: 0, exp: "d/dx(4x^3)
