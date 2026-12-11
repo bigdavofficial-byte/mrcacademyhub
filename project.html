@@ -1,168 +1,995 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="logo.png">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Topics - Mr C Academy Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<script src="https://js.paystack.co/v1/inline.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<style>
-:root{--green:#0B4D2A;--dark:#0E1E14}
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
-body{background:#F8FAF8;color:var(--dark)}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:#fff;position:sticky;top:0;z-index:100;border-bottom:1px solid #f0f0f0}
-.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--green);font-size:18px;line-height:1}
-.logo img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain}
-nav{display:flex;gap:18px;align-items:center}
-nav a{text-decoration:none;color:#444;font-size:13px}
-nav a.active{color:var(--green);font-weight:800}
-.wa-btn{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#fff;padding:9px 16px;border-radius:100px;font-weight:700;font-size:12px;text-decoration:none}
-.hero{padding:36px 6% 26px;background:radial-gradient(120% 120% at 0% 0%,#E9F5EC 0%,#F6FFF2 45%,#FFF9E5 100%)}
-.hero h1{font-size:38px;line-height:1.05;letter-spacing:-1px}.hero h1 span{color:var(--green)}
-.hero p{max-width:720px;margin-top:10px;color:#5a6d5e;font-size:14px;line-height:1.6}
-.badge{display:inline-block;background:#FFC300;color:#111;padding:7px 16px;border-radius:100px;font-weight:800;font-size:12px;margin-top:12px}
-.trust{background:#0E1E14;color:#D6E8D8;text-align:center;padding:10px;font-size:11px;display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
-.section{padding:24px 6% 60px;display:grid;grid-template-columns:1.1fr.9fr;gap:20px}
-.card{background:#fff;border:1px solid #EEF2EF;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.03)}
-.input,select{width:100%;padding:13px 15px;border:1.5px solid #e5e5e5;border-radius:12px;font-size:13px;outline:none;margin-bottom:12px;background:#fff}
-.btn-pay{width:100%;background:var(--green);color:#fff;padding:15px;border-radius:100px;border:none;font-weight:800;font-size:14px;cursor:pointer}
-.info{background:#0E1E14;color:#A8BEAB;border-radius:16px;padding:18px;font-size:12px;line-height:1.6;margin-top:16px}
-.topics{display:none}
-.topic-box{border:1px solid #E2EFE3;border-radius:16px;padding:16px;margin-bottom:12px;background:linear-gradient(135deg,#fff,#F6FFF6);position:relative}
-.topic-num{background:var(--green);color:#fff;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;position:absolute;top:-8px;left:-8px}
-.success{display:none;background:#E8F5E9;border:1.5px solid #C8E6C9;border-radius:16px;padding:16px;text-align:center;margin-bottom:16px}
-@media(max-width:900px){.section{grid-template-columns:1fr}.hero h1{font-size:28px} nav{display:none}}
-</style>
+  <link rel="icon" href="logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B4D2A">
+  <title>Project &amp; Seminar Topics - Mr C Academy Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #F6F8F7;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FBFA;
+      --ink: #0E1E14;
+      --muted: #56695D;
+      --line: #E1E8E4;
+      --brand: #0B4D2A;
+      --brand-mid: #12693B;
+      --brand-soft: #E9F5EE;
+      --accent: #D97706;
+      --accent-soft: #FEF3C7;
+      --wa: #16A34A;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: contain;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
+      line-height: 1.15;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid #C6E2D1;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .home-link:hover {
+      background: var(--brand);
+      color: #FFFFFF;
+      border-color: var(--brand);
+    }
+
+    .page-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    .ad-container {
+      margin-top: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 14px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .ad-inner {
+      min-height: 90px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 32px 24px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--brand);
+    }
+
+    .hero p {
+      margin-top: 10px;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .hero-pills {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--brand-soft);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .pill.warn {
+      background: var(--accent-soft);
+      color: #92400E;
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 16px; }
+      .hero h1 { font-size: 26px; }
+    }
+
+    .main-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(14, 30, 20, 0.03);
+    }
+
+    .card h2, .card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      outline: none;
+    }
+
+    .input:focus, select:focus {
+      border-color: var(--brand);
+      background: var(--surface);
+    }
+
+    .quota-banner {
+      background: var(--brand-soft);
+      border: 1px solid #C6E2D1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .quota-banner.locked {
+      background: #FEF9EC;
+      border-color: #FDE68A;
+    }
+
+    .btn-pay {
+      width: 100%;
+      background: var(--brand);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-pay:hover {
+      background: var(--brand-mid);
+    }
+
+    .btn-gen {
+      width: 100%;
+      margin-top: 10px;
+      background: var(--wa);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-gen:disabled {
+      background: #CBD5CE;
+      color: #56695D;
+      cursor: not-allowed;
+    }
+
+    .status-note {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      min-height: 18px;
+    }
+
+    .how-box {
+      margin-top: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .how-box strong {
+      color: var(--ink);
+    }
+
+    .how-list {
+      padding-left: 18px;
+      margin-top: 6px;
+    }
+
+    .topic-card {
+      border: 1px solid #CBE4D4;
+      background: var(--brand-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .topic-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .topic-badge {
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .topic-type {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .topic-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .topic-guide {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-pdf {
+      flex: 1;
+      min-width: 150px;
+      background: var(--brand);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-wa-share {
+      flex: 1;
+      min-width: 150px;
+      background: var(--wa);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .sample-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sample-item {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .sample-item span {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand);
+      margin-bottom: 3px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+      font-size: 12.5px;
+    }
+  </style>
 </head>
 <body>
-<!-- TOP BANNER -->
-<div style="text-align:center; padding:10px 0; background:#f5f5f5; position:sticky; top:0; z-index:9999;">
-<script>
-atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-</script>
-<script src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script>
-</div>
-<header>
-<div class="logo"><img src="logo.png" alt="logo"><div>Mr C Academy<br>Hub</div></div>
-<nav>
-<a href="index.html">Home</a>
-<a href="past-questions.html">Past Questions</a>
-<a href="project.html" class="active">Project Topics</a>
-<a href="resources.html">Resources</a>
-<a href="https://wa.me/2349046023711" class="wa-btn">
-<svg width="16" height="16" viewBox="0 0 448 512" fill="white"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-Chat on WhatsApp
-</a>
-</nav>
-</header>
 
-<section class="hero">
-<h1>NOUN Project Topics <span>₦1,000 for 3 Topics</span></h1>
-<p>Approved NOUN project topics auto-generated for your department. Pay once with Paystack, payment verifies automatically, and you get 3 different professional topics instantly with real PDF download. No waiting.</p>
-<div class="badge">💳 Pay ₦1,000 Once → Get 3 Topics Instantly • Auto PDF Download</div>
-</section>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <img src="logo.png" alt="Mr C Academy Hub" onerror="this.style.display='none';">
+        <div class="brand-text">
+          <strong>Mr C Academy Hub</strong>
+          <span>Project &amp; Seminar Topics</span>
+        </div>
+      </a>
+      <a href="index.html" class="home-link">← Home</a>
+    </div>
+  </header>
 
-<div class="trust"><span>✓ 500+ Departments</span><span>✓ 3 Topics Per Payment</span><span>✓ Paystack Auto-Verify</span><span>✓ Instant PDF</span></div>
+  <div class="page-wrap">
+    <!-- TOP AD CONTAINER -->
+    <div class="ad-container">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-inner" id="top-ad-slot">
+        <script type="text/javascript">
+          atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
+      </div>
+    </div>
 
-<section class="section">
-<div>
-<div class="card">
-<h3>🎓 Get Your 3 Project Topics</h3>
-<input id="name" class="input" placeholder="Full Name">
-<input id="email" class="input" type="email" placeholder="Email (for receipt)">
-<input id="mat" class="input" placeholder="Matric Number e.g. NOU123456789">
-<select id="dept" class="input">
-<option value="">Select Department</option>
-<option>Public Administration (PAD)</option><option>Business Administration (BUS)</option><option>Accounting (ACC)</option><option>Banking and Finance (BFN)</option><option>Computer Science (CIT)</option><option>Nursing Science (NSC)</option><option>Economics (ECO)</option><option>Political Science</option><option>Mass Communication</option><option>Education</option><option>Law</option><option>Agricultural Extension</option>
-</select>
-<div style="background:#FFF9E5;border:1px solid #FFE082;border-radius:12px;padding:12px;font-size:11px;margin-bottom:12px">
-<b>What you get for ₦1,000:</b><br>✓ 3 approved topics ✓ Chapter 1 guide ✓ Instant PDF download ✓ WhatsApp copy sent to us
-</div>
-<button class="btn-pay" onclick="payWithPaystack()">💳 Pay ₦1,000 - Auto Generate 3 Topics</button>
-</div>
+    <section class="hero">
+      <h1>NOUN Project &amp; Seminar Topics — <span>₦1,000 for 3 Topics</span></h1>
+      <p>
+        Select your department and work type (Research Project or Seminar Topic), complete payment via Paystack, and generate up to <strong>3 topics</strong> per payment with a Chapter 1 guide and PDF download.
+      </p>
+      <div class="hero-pills">
+        <span class="pill">₦1,000 = 3 Topics Max</span>
+        <span class="pill">Research &amp; Seminar Topics</span>
+        <span class="pill warn">New Payment Required After 3 Topics</span>
+      </div>
+    </section>
 
-<div class="info">
-<b style="color:#fff">How it works (100% automatic):</b><br>
-1. Fill name, email, department<br>
-2. Click Pay → Paystack popup<br>
-3. Pay with card / transfer<br>
-4. Paystack verifies automatically<br>
-5. 3 topics appear instantly + PDF downloads automatically<br>
-6. We also receive your order on WhatsApp for backup<br><br>
-<a href="https://wa.me/2349046023711" style="color:#25D366;text-decoration:none;font-weight:800;display:inline-flex;gap:6px;align-items:center">
-<svg width="14" height="14" viewBox="0 0 448 512" fill="#25D366"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157z"/></svg>
-Need help? Contact us on WhatsApp
-</a>
-</div>
-</div>
+    <section class="main-grid">
+      <div>
+        <div class="card">
+          <h2>Unlock Your 3 Topics</h2>
 
-<div>
-<div id="success" class="success"><h3 style="color:var(--green)">✅ Payment Successful!</h3><p style="font-size:12px;margin-top:6px">Your 3 topics generated for <span id="sDept"></span></p></div>
-<div id="topics" class="topics">
-<div class="card">
-<h3>📚 Your 3 Topics - <span id="tDept"></span></h3>
-<p style="font-size:11px;color:#777">For <span id="tName"></span> • Ref: <span id="tRef"></span></p>
-<div id="topicList" style="margin-top:14px"></div>
-<div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap">
-<button onclick="downloadPDF()" style="flex:1;background:var(--green);color:#fff;padding:12px;border-radius:100px;border:none;font-weight:800;cursor:pointer">📄 Download PDF Now</button>
-<a id="waShare" href="#" target="_blank" style="flex:1;background:#25D366;color:#fff;padding:12px;border-radius:100px;text-align:center;text-decoration:none;font-weight:800;font-size:12px">💬 Contact us on WhatsApp</a>
-</div>
-</div>
-</div>
-<div id="preview" class="card"><h3>🔍 Sample Topics</h3><p style="font-size:11px;color:#666">Pay to unlock your department's real topics</p></div>
-</div>
-</div>
-</section>
+          <div class="field-group">
+            <label for="name">Full Name</label>
+            <input id="name" class="input" type="text" placeholder="Enter your full name">
+          </div>
 
-<script>
-const PAYSTACK_PUBLIC_KEY = "pk_live_YOUR_REAL_KEY_HERE";
-const topicsDB = {
- "Public Administration (PAD)":[
-  ["Impact of E-Governance on Public Service Delivery in Nigeria","Examine how e-governance enhances transparency and efficiency."],
-  ["Assessment of Performance Appraisal in Local Government","Evaluate appraisal and productivity."],
-  ["Role of Public Enterprises in Economic Development","Contribution to GDP and employment."],
-  ["Bureaucracy and Development in Nigeria","Bottlenecks affecting development."],
-  ["Public Policy Implementation and National Development","Case study of policy success/failure."]
- ],
- "Computer Science (CIT)":[
-  ["Design of NOUN Online TMA Submission System","Automated TMA with anti-plagiarism."],
-  ["AI-Powered CBT Quiz System for NOUN","ML for personalized quizzes."],
-  ["Cybersecurity Awareness Among NOUN Students","Survey security practices."],
-  ["Mobile Learning App for NOUN Materials","Offline e-courseware access."],
-  ["Blockchain Certificate Verification for NOUN","Prevent fake certificates."]
- ]
-};
-function getFallback(dept){return [[`Impact of Technology on ${dept} in Nigeria`,`Transforming ${dept}`],[`Assessment of ${dept} Education and Development`,`Role in sustainable development`],[`${dept} Management Strategies in Lagos`,`Management practices`],[`Government Policy and ${dept} Sector`,`Policy effects`],[`Improving ${dept} Performance`,`Strategies`]];}
-let current=[];
-function payWithPaystack(){
-  const name=document.getElementById('name').value.trim(), email=document.getElementById('email').value.trim(), dept=document.getElementById('dept').value;
-  if(!name||!email||!dept){alert("Fill Name, Email, Department");return;}
-  if(PAYSTACK_PUBLIC_KEY.includes("YOUR_REAL_KEY")){
-    if(confirm("Demo mode (key not set). Click OK to simulate payment and generate PDF now.")){onSuccess({reference:"DEMO_"+Date.now()});}
-    return;
-  }
-  const handler=PaystackPop.setup({key:PAYSTACK_PUBLIC_KEY,email:email,amount:100000,currency:"NGN",ref:"MRC_"+Math.floor(Math.random()*1e9),callback:function(r){onSuccess(r);},onClose:function(){alert("Closed - not paid yet");}});
-  handler.openIframe();
-}
-function onSuccess(res){
-  const name=document.getElementById('name').value, email=document.getElementById('email').value, dept=document.getElementById('dept').value;
-  let pool=topicsDB[dept]||getFallback(dept); pool=pool.sort(()=>0.5-Math.random()).slice(0,3); current=pool;
-  document.getElementById('success').style.display='block'; document.getElementById('topics').style.display='block'; document.getElementById('preview').style.display='none';
-  document.getElementById('sDept').textContent=dept; document.getElementById('tDept').textContent=dept; document.getElementById('tName').textContent=name; document.getElementById('tRef').textContent=res.reference;
-  const list=document.getElementById('topicList'); list.innerHTML=''; pool.forEach((t,i)=>{list.innerHTML+=`<div class="topic-box"><div class="topic-num">${i+1}</div><b>${t[0]}</b><p style="font-size:11.5px;color:#555;margin-top:6px">${t[1]}</p></div>`;});
-  const waMsg=`Hello Mr C Academy Hub, I just paid ₦1000 for project topics. Name: ${name}, Dept: ${dept}, Ref: ${res.reference}. Topics:\n1. ${pool[0][0]}\n2. ${pool[1][0]}\n3. ${pool[2][0]}\nEmail: ${email}`; document.getElementById('waShare').href=`https://wa.me/2349046023711?text=${encodeURIComponent(waMsg)}`;
-  setTimeout(()=>downloadPDF(),800);
-}
-function downloadPDF(){
-  const {jsPDF}=window.jspdf; const doc=new jsPDF(); const name=document.getElementById('name').value||"Student", dept=document.getElementById('dept').value||"Dept", ref=document.getElementById('tRef').textContent||"REF";
-  doc.setFontSize(16); doc.text("Mr C Academy Hub",10,15); doc.setFontSize(12); doc.text(`Project Topics - ${dept}`,10,23);
-  doc.setFontSize(10); doc.text(`Name: ${name} | Dept: ${dept} | Ref: ${ref} | Date: ${new Date().toLocaleDateString()}`,10,30);
-  let y=40; current.forEach((t,i)=>{doc.setFontSize(11); doc.setFont(undefined,'bold'); doc.text(`TOPIC ${i+1}: ${t[0]}`,10,y,{maxWidth:190}); y+=10; doc.setFont(undefined,'normal'); doc.setFontSize(10); doc.text(`Guide: ${t[1]}`,10,y,{maxWidth:190}); y+=20; if(y>270){doc.addPage(); y=20;}});
-  doc.text("Contact us on WhatsApp: https://wa.me/2349046023711 - Mr C Academy Hub",10,y+10);
-  doc.save(`${dept.replace(/[^a-zA-Z]/g,'_')}_3_Topics.pdf`);
-}
-</script>
-<script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+          <div class="field-group">
+            <label for="email">Email Address (for Paystack receipt)</label>
+            <input id="email" class="input" type="email" placeholder="student@example.com">
+          </div>
+
+          <div class="field-group">
+            <label for="mat">Matric Number</label>
+            <input id="mat" class="input" type="text" placeholder="e.g. NOU231234567">
+          </div>
+
+          <div class="field-group">
+            <label for="workType">Project / Seminar Type</label>
+            <select id="workType">
+              <option value="Research Project">Research Project</option>
+              <option value="Seminar Topic">Seminar Topic</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="dept">Department</label>
+            <select id="dept">
+              <option value="">Select Department</option>
+              <option value="Public Administration (PAD)">Public Administration (PAD)</option>
+              <option value="Business Administration (BUS)">Business Administration (BUS)</option>
+              <option value="Accounting (ACC)">Accounting (ACC)</option>
+              <option value="Banking and Finance (BFN)">Banking and Finance (BFN)</option>
+              <option value="Computer Science (CIT)">Computer Science (CIT)</option>
+              <option value="Nursing Science (NSC)">Nursing Science (NSC)</option>
+              <option value="Economics (ECO)">Economics (ECO)</option>
+              <option value="Political Science">Political Science</option>
+              <option value="Mass Communication">Mass Communication</option>
+              <option value="Education">Education</option>
+              <option value="Law">Law</option>
+              <option value="Agricultural Extension">Agricultural Extension</option>
+            </select>
+          </div>
+
+          <div id="quotaBox" class="quota-banner locked">
+            <strong>Status: Locked (0 of 3 topics unlocked)</strong><br>
+            Pay ₦1,000 to unlock 3 topic generations. Once all 3 topics are generated, a fresh ₦1,000 payment is required for another 3 topics.
+          </div>
+
+          <button type="button" class="btn-pay" onclick="payWithPaystack()">
+            Pay ₦1,000 via Paystack (Unlocks 3 Topics)
+          </button>
+
+          <button type="button" id="generateBtn" class="btn-gen" onclick="generateNextTopic()" disabled>
+            Generate Topic (0 / 3 Used)
+          </button>
+
+          <div id="statusNote" class="status-note"></div>
+        </div>
+
+        <div class="how-box">
+          <strong>How This Works:</strong>
+          <ol class="how-list">
+            <li>Enter your details, work type, and department.</li>
+            <li>Complete the <strong>₦1,000</strong> Paystack payment to unlock your 3-topic allowance.</li>
+            <li>Click <strong>Generate Topic</strong> up to <strong>3 times</strong> to reveal 3 topics for your payment.</li>
+            <li>After 3 topics are generated, the generator locks until you make a new ₦1,000 payment.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div>
+        <div id="unlockedCard" class="card" style="display:none;">
+          <h3>Generated Topics (<span id="genCountLabel">0</span> / 3)</h3>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">
+            Student: <strong id="outName">-</strong> • Dept: <strong id="outDept">-</strong> • Ref: <span id="outRef">-</span>
+          </p>
+
+          <div id="generatedList"></div>
+
+          <div class="action-row">
+            <button type="button" class="btn-pdf" onclick="downloadPDF()">Download PDF</button>
+            <a id="waShareLink" href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="btn-wa-share">Send Copy on WhatsApp</a>
+          </div>
+        </div>
+
+        <div id="previewCard" class="card">
+          <h3>Sample Topics by Department</h3>
+          <p style="font-size:12.5px;color:var(--muted);">
+            Preview examples below. Pay ₦1,000 to unlock 3 full topics with Chapter 1 focus for your chosen department.
+          </p>
+          <ul class="sample-list">
+            <li class="sample-item">
+              <span>Public Administration (PAD)</span>
+              Impact of Digital Service Portals on Public Service Delivery in Selected Nigerian Ministries
+            </li>
+            <li class="sample-item">
+              <span>Computer Science (CIT)</span>
+              Design and Implementation of a Web-Based Academic Resource &amp; CBT Practice Portal for Open Distance Learners
+            </li>
+            <li class="sample-item">
+              <span>Accounting (ACC)</span>
+              Effect of Internal Control Systems on Fraud Prevention in Small and Medium Enterprises in Lagos
+            </li>
+            <li class="sample-item">
+              <span>Mass Communication</span>
+              Influence of Social Media Fact-Checking on Public Trust in News Reporting Among University Students
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM AD CONTAINER -->
+    <div class="ad-container" style="margin-top:24px;">
+      <div class="ad-label">Sponsored</div>
+      <div class="ad-inner" id="bottom-ad-slot">
+        <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 Mr C Academy Hub — WhatsApp: 09046023711 | Independent academic support for NOUN students
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
+      const PRICE_KOBO = 100000; // ₦1,000
+      const MAX_TOPICS_PER_PAYMENT = 3;
+      const STORAGE_KEY = "mrc_project_quota_v1";
+
+      const TOPIC_BANK = {
+        "Public Administration (PAD)": [
+          ["Impact of E-Governance on Public Service Delivery in Nigerian Local Governments", "Examine how digital administration reduces delays, improves record transparency, and affects citizen service delivery."],
+          ["Assessment of Performance Appraisal Systems in Public Sector Institutions", "Evaluate appraisal criteria, staff motivation, and productivity outcomes in public agencies."],
+          ["Role of Public Enterprises in Infrastructure and Economic Development", "Analyze contributions, operational constraints, and reform needs of public enterprises."],
+          ["Bureaucratic Red Tape and Policy Implementation in Nigeria", "Investigate administrative bottlenecks slowing down public policy execution."],
+          ["Citizen Participation and Accountability in Local Government Administration", "Assess community engagement channels and fiscal accountability at the grassroots level."],
+          ["Public Sector Wage Reforms and Employee Morale in Civil Service", "Study how compensation adjustments influence retention and workplace output."]
+        ],
+        "Business Administration (BUS)": [
+          ["Effect of Strategic Planning on the Survival of SMEs in Lagos State", "Examine business planning habits, market adaptation, and survival rates among small enterprises."],
+          ["Impact of Inventory Management Practices on Operational Efficiency", "Assess stock control methods, holding costs, and order fulfillment speed in trading firms."],
+          ["Leadership Styles and Employee Productivity in Service Organizations", "Compare transactional and participative leadership effects on team output and morale."],
+          ["Customer Relationship Management and Repeat Patronage in Retail Businesses", "Evaluate loyalty practices, service speed, and customer retention rates."],
+          ["Supply Chain Disruptions and Business Continuity in Manufacturing SMEs", "Identify sourcing risks and practical resilience strategies used by local businesses."],
+          ["Role of Entrepreneurship Training in Youth Enterprise Sustainability", "Analyze how practical business skills shape early-stage venture longevity."]
+        ],
+        "Accounting (ACC)": [
+          ["Effect of Internal Control Systems on Fraud Prevention in SMEs", "Examine segregation of duties, authorization checks, and asset protection in growing businesses."],
+          ["Impact of Electronic Accounting Software on Financial Reporting Accuracy", "Evaluate speed, error reduction, and audit trail clarity compared to manual ledgers."],
+          ["Working Capital Management and Liquidity in Nigerian Trading Firms", "Analyze receivables, payables, and cash conversion cycles on short-term solvency."],
+          ["Tax Compliance Challenges Among Small Business Owners", "Investigate recordkeeping gaps, tax awareness, and compliance costs."],
+          ["Audit Quality and Investor Confidence in Listed Companies", "Review independence, disclosure clarity, and financial statement reliability."],
+          ["Cost Control Techniques and Profitability in Production Firms", "Assess direct/indirect cost tracking and margin protection."]
+        ],
+        "Banking and Finance (BFN)": [
+          ["Impact of Mobile Banking and USSD Channels on Financial Inclusion", "Examine access, transaction convenience, and adoption barriers among everyday users."],
+          ["Credit Risk Assessment and Non-Performing Loans in Microfinance Banks", "Analyze lending screening steps, collateral practices, and repayment performance."],
+          ["Interest Rate Movements and Small Business Borrowing Decisions", "Study how lending rates affect expansion plans and financing choices."],
+          ["Digital Payment Security and Customer Trust in Commercial Banks", "Assess fraud awareness, security controls, and user confidence in e-channels."],
+          ["Liquidity Management Practices in Nigerian Deposit Money Banks", "Examine reserve buffers, cash flow forecasting, and operational stability."],
+          ["Role of Microfinance Credit in Supporting Women-Owned Enterprises", "Evaluate access to capital and business growth among women entrepreneurs."]
+        ],
+        "Computer Science (CIT)": [
+          ["Design and Implementation of a Web-Based CBT Practice & Course Summary Portal", "Focus on question randomization, session timing, scoring feedback, and responsive web architecture."],
+          ["Cybersecurity Awareness and Password Hygiene Among University Students", "Assess phishing recognition, two-factor adoption, and device security habits."],
+          ["Design of an Offline-Capable Study Material Reader for Low-Bandwidth Users", "Examine local caching, lightweight UI design, and fast load times on mobile connections."],
+          ["Role of Automated Grading and Analytics in Continuous Assessment Systems", "Evaluate instant feedback, item difficulty tracking, and student self-study progress."],
+          ["Data Backup and Recovery Practices for Personal & Academic Files", "Analyze backup frequency, cloud/local redundancy, and recovery readiness against data loss."],
+          ["Usability Evaluation of Student Portals on Mobile Devices", "Test navigation clarity, form ergonomics, and page speed on smartphones."]
+        ],
+        "Nursing Science (NSC)": [
+          ["Knowledge and Practice of Infection Prevention and Control Among Clinical Staff", "Assess hand hygiene, PPE compliance, and standard precautions in clinical settings."],
+          ["Maternal Health Awareness and Antenatal Care Attendance in Rural Communities", "Examine factors influencing early booking and consistent antenatal visits."],
+          ["Occupational Stress and Burnout Coping Strategies Among Nurses", "Study shift workload pressures, support systems, and wellbeing practices."],
+          ["Patient Education and Medication Adherence in Chronic Illness Management", "Evaluate counseling clarity and follow-up support for long-term treatment adherence."],
+          ["Immunization Uptake and Vaccine Hesitancy Among Parents/Caregivers", "Identify information gaps, misconceptions, and outreach improvements."],
+          ["Triage Readiness and Emergency Response in Primary Health Centres", "Review equipment readiness, workflow speed, and staff preparedness."]
+        ],
+        "Economics (ECO)": [
+          ["Inflation Dynamics and Household Purchasing Power in Urban Centres", "Analyze price changes, food/transport costs, and household spending adjustments."],
+          ["Exchange Rate Volatility and Import Costs for Small Businesses", "Examine how currency shifts affect input pricing and profit margins."],
+          ["Public Infrastructure Spending and Regional Economic Growth", "Assess transport, power, and public investment links to economic activity."],
+          ["Youth Unemployment and Informal Sector Employment in Nigeria", "Study labor market entry barriers and growth of self-employment."],
+          ["Agricultural Output and Food Price Stability", "Analyze supply factors, post-harvest losses, and market price movements."],
+          ["Small-Scale Savings Habits and Household Financial Resilience", "Evaluate savings barriers and emergency buffer capacity."]
+        ],
+        "Political Science": [
+          ["Voter Turnout and Civic Engagement in Off-Cycle and General Elections", "Examine factors driving participation, apathy, and voter confidence."],
+          ["Role of Civil Society Organizations in Promoting Electoral Transparency", "Assess observer activities, civic education, and accountability advocacy."],
+          ["Legislative Oversight and Public Accountability at State Level", "Analyze committee oversight functions and executive responsiveness."],
+          ["Local Government Autonomy and Grassroots Service Delivery", "Study intergovernmental relations and local council capacity."],
+          ["Social Media Mobilization and Youth Political Participation", "Evaluate how digital platforms shape political awareness and mobilization."],
+          ["Conflict Resolution Mechanisms in Community Disputes", "Examine traditional and institutional mediation approaches."]
+        ],
+        "Mass Communication": [
+          ["Influence of Social Media Algorithms on News Consumption Among Youth", "Study how feeds shape topic exposure, attention span, and news habits."],
+          ["Fact-Checking Practices and Misinformation Spread in Digital Media", "Examine verification habits and the impact of false claims online."],
+          ["Public Relations Strategies for Crisis Management in Corporate Brands", "Analyze message timing, transparency, and reputation recovery."],
+          ["Advertising Appeals and Consumer Purchase Intent on Social Platforms", "Evaluate persuasive messaging, credibility, and viewer response."],
+          ["Community Radio Programming and Rural Information Access", "Assess local language broadcasts in health, agriculture, and civic updates."],
+          ["Framing of Educational Policies in Nigerian Print and Online News", "Examine media angles and public discussion around policy changes."]
+        ],
+        "Education": [
+          ["Use of Digital Study Tools and Self-Paced Learning Among Open University Students", "Examine study routines, digital resource use, and exam preparation habits."],
+          ["Continuous Assessment Practices and Student Academic Performance", "Analyze how regular practice tests and feedback affect mastery."],
+          ["Teacher Motivation and Instructional Quality in Secondary Schools", "Study working conditions, training access, and classroom delivery."],
+          ["Reading Habits and Comprehension Outcomes Among Students", "Evaluate reading frequency, study environments, and comprehension skills."],
+          ["Role of Mentorship and Study Groups in Academic Persistence", "Assess peer support and guidance on course completion."],
+          ["Classroom Assessment Feedback and Learner Self-Correction", "Examine how timely explanations help students fix recurring mistakes."]
+        ],
+        "Law": [
+          ["Consumer Protection in E-Commerce and Digital Transactions in Nigeria", "Examine buyer rights, dispute resolution avenues, and regulatory enforcement."],
+          ["Data Privacy and Personal Information Protection in Digital Services", "Review consent, data handling duties, and user remedies."],
+          ["Alternative Dispute Resolution and Decongestion of Conventional Courts", "Assess mediation and arbitration speed, cost, and accessibility."],
+          ["Intellectual Property Protection for Creative and Digital Works", "Examine copyright basics, infringement risks, and creator rights."],
+          ["Legal Framework of Electronic Contracts and Digital Signatures", "Analyze validity requirements and evidentiary considerations."],
+          ["Access to Justice and Legal Aid for Low-Income Citizens", "Review barriers to legal representation and support mechanisms."]
+        ],
+        "Agricultural Extension": [
+          ["Adoption of Improved Crop Varieties Among Smallholder Farmers", "Examine extension contact, input access, and yield outcomes."],
+          ["Post-Harvest Storage Practices and Produce Loss Reduction", "Assess drying, storage methods, and loss reduction among farmers."],
+          ["Use of Mobile Advisory Services by Agricultural Extension Officers", "Study timely weather, pest, and market alerts delivered to farmers."],
+          ["Youth Participation in Agribusiness and Value-Chain Farming", "Identify capital, land, and training factors shaping youth involvement."],
+          ["Climate-Smart Farming Practices Among Rural Households", "Evaluate adaptation techniques for changing rainfall and heat patterns."],
+          ["Cooperative Societies and Input Access for Small-Scale Farmers", "Analyze bulk buying, credit access, and marketing support through cooperatives."]
+        ]
+      };
+
+      function buildGenericTopics(dept) {
+        return [
+          ["Impact of Digital Transformation on Operations in " + dept, "Examine how modern tools change workflows, speed, and service delivery in " + dept + "."],
+          ["Assessment of Service Quality and User Satisfaction in " + dept, "Evaluate service standards, bottlenecks, and practical improvements for " + dept + "."],
+          ["Policy Implementation and Institutional Challenges in " + dept, "Analyze policy goals, execution gaps, and recommendations relevant to " + dept + "."],
+          ["Skill Development and Capacity Building Within " + dept, "Study training needs, practical readiness, and performance outcomes in " + dept + "."],
+          ["Risk Management and Sustainability Practices in " + dept, "Identify key operational risks and sustainable practices for " + dept + "."],
+          ["Comparative Review of Traditional vs. Modern Approaches in " + dept, "Compare conventional methods with current practices in " + dept + "."]
+        ];
+      }
+
+      function loadState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+          if (raw && typeof raw === "object") {
+            return {
+              paid: Boolean(raw.paid),
+              used: Math.min(MAX_TOPICS_PER_PAYMENT, Math.max(0, Number(raw.used) || 0)),
+              ref: raw.ref || "",
+              dept: raw.dept || "",
+              workType: raw.workType || "Research Project",
+              studentName: raw.studentName || "",
+              generated: Array.isArray(raw.generated) ? raw.generated.slice(0, MAX_TOPICS_PER_PAYMENT) : []
+            };
+          }
+        } catch (e) {}
+        return {
+          paid: false,
+          used: 0,
+          ref: "",
+          dept: "",
+          workType: "Research Project",
+          studentName: "",
+          generated: []
+        };
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      function pickUniqueTopic(dept, workType, alreadyGenerated) {
+        const basePool = TOPIC_BANK[dept] || buildGenericTopics(dept);
+        const usedTitles = new Set(alreadyGenerated.map(function (t) { return t.title; }));
+        const available = basePool.filter(function (item) { return !usedTitles.has(item[0]); });
+        const source = available.length > 0 ? available : basePool;
+        const chosen = source[Math.floor(Math.random() * source.length)];
+        return {
+          title: chosen[0],
+          guide: chosen[1],
+          type: workType
+        };
+      }
+
+      function syncUI() {
+        const quotaBox = document.getElementById("quotaBox");
+        const genBtn = document.getElementById("generateBtn");
+        const unlockedCard = document.getElementById("unlockedCard");
+        const previewCard = document.getElementById("previewCard");
+        const remaining = MAX_TOPICS_PER_PAYMENT - state.used;
+
+        if (!state.paid) {
+          quotaBox.className = "quota-banner locked";
+          quotaBox.innerHTML =
+            "<strong>Status: Locked (0 of 3 topics unlocked)</strong><br>" +
+            "Pay ₦1,000 via Paystack to unlock up to 3 topic generations for this payment.";
+          genBtn.disabled = true;
+          genBtn.textContent = "Generate Topic (Pay ₦1,000 First)";
+        } else if (remaining > 0) {
+          quotaBox.className = "quota-banner";
+          quotaBox.innerHTML =
+            "<strong>Payment Verified • " + remaining + " of 3 Topics Remaining</strong><br>" +
+            "Click below to generate your next topic (" + state.used + " of 3 used on Ref: " + escapeHtml(state.ref) + ").";
+          genBtn.disabled = false;
+          genBtn.textContent = "Generate Topic (" + (state.used + 1) + " of 3)";
+        } else {
+          quotaBox.className = "quota-banner locked";
+          quotaBox.innerHTML =
+            "<strong>Limit Reached (3 of 3 Topics Generated)</strong><br>" +
+            "You have used all 3 topics for payment ref " + escapeHtml(state.ref) + ". Pay ₦1,000 again to unlock another 3 topics.";
+          genBtn.disabled = true;
+          genBtn.textContent = "3 / 3 Used — Pay ₦1,000 for More";
+        }
+
+        if (state.generated.length > 0 || state.paid) {
+          unlockedCard.style.display = "block";
+          previewCard.style.display = "none";
+          document.getElementById("genCountLabel").textContent = String(state.used);
+          document.getElementById("outName").textContent = state.studentName || (document.getElementById("name").value.trim() || "Student");
+          document.getElementById("outDept").textContent = state.dept || (document.getElementById("dept").value || "-");
+          document.getElementById("outRef").textContent = state.ref || "-";
+
+          const listEl = document.getElementById("generatedList");
+          listEl.innerHTML = state.generated.map(function (item, idx) {
+            return (
+              '<div class="topic-card">' +
+                '<div class="topic-meta">' +
+                  '<span class="topic-badge">Topic ' + (idx + 1) + " of 3</span>" +
+                  '<span class="topic-type">' + escapeHtml(item.type || "Research Project") + "</span>" +
+                "</div>" +
+                '<div class="topic-title">' + escapeHtml(item.title) + "</div>" +
+                '<div class="topic-guide"><strong>Chapter 1 Focus:</strong> ' + escapeHtml(item.guide) + "</div>" +
+              "</div>"
+            );
+          }).join("");
+
+          const summaryLines = state.generated.map(function (item, idx) {
+            return (idx + 1) + ". " + item.title + " (" + (item.type || "Research Project") + ")";
+          }).join("\n");
+
+          const waText =
+            "Hello Mr C Academy Hub, I paid ₦1,000 for project topics.\n" +
+            "Name: " + (state.studentName || "") + "\n" +
+            "Dept: " + (state.dept || "") + "\n" +
+            "Ref: " + (state.ref || "") + "\n" +
+            "Topics:\n" + summaryLines;
+
+          document.getElementById("waShareLink").href =
+            "https://wa.me/2349046023711?text=" + encodeURIComponent(waText);
+        } else {
+          unlockedCard.style.display = "none";
+          previewCard.style.display = "block";
+        }
+      }
+
+      window.payWithPaystack = function () {
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const dept = document.getElementById("dept").value;
+        const workType = document.getElementById("workType").value;
+        const note = document.getElementById("statusNote");
+
+        if (!name || !email || !dept) {
+          note.textContent = "Please enter your Full Name, Email Address, and select a Department first.";
+          return;
+        }
+
+        if (typeof PaystackPop === "undefined" || !PaystackPop.setup) {
+          note.textContent = "Payment gateway script did not load. Check your connection and refresh.";
+          return;
+        }
+
+        note.textContent = "Opening Paystack payment window for ₦1,000...";
+
+        const ref = "MRC_PRJ_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+        const handler = PaystackPop.setup({
+          key: PAYSTACK_PUBLIC_KEY,
+          email: email,
+          amount: PRICE_KOBO,
+          currency: "NGN",
+          ref: ref,
+          callback: function (response) {
+            state = {
+              paid: true,
+              used: 0,
+              ref: (response && response.reference) ? response.reference : ref,
+              dept: dept,
+              workType: workType,
+              studentName: name,
+              generated: []
+            };
+            saveState();
+            note.textContent = "Payment confirmed! Click Generate Topic to create up to 3 topics.";
+            syncUI();
+          },
+          onClose: function () {
+            if (!state.paid || state.used >= MAX_TOPICS_PER_PAYMENT) {
+              note.textContent = "Payment window closed without completion.";
+            }
+          }
+        });
+
+        handler.openIframe();
+      };
+
+      window.generateNextTopic = function () {
+        const note = document.getElementById("statusNote");
+        const currentName = document.getElementById("name").value.trim() || state.studentName || "Student";
+        const currentDept = state.dept || document.getElementById("dept").value;
+        const currentType = document.getElementById("workType").value || state.workType || "Research Project";
+
+        if (!state.paid) {
+          note.textContent = "Locked: Complete a ₦1,000 payment first to generate topics.";
+          syncUI();
+          return;
+        }
+
+        if (!currentDept) {
+          note.textContent = "Please select a Department.";
+          return;
+        }
+
+        if (state.used >= MAX_TOPICS_PER_PAYMENT) {
+          note.textContent = "You have already generated all 3 topics for this payment. Make a new ₦1,000 payment to unlock 3 more.";
+          syncUI();
+          return;
+        }
+
+        const nextTopic = pickUniqueTopic(currentDept, currentType, state.generated);
+        state.studentName = currentName;
+        state.dept = currentDept;
+        state.workType = currentType;
+        state.generated.push(nextTopic);
+        state.used = state.generated.length;
+        saveState();
+
+        if (state.used >= MAX_TOPICS_PER_PAYMENT) {
+          note.textContent = "Topic 3 of 3 generated. Further generation is now locked until a new ₦1,000 payment is made.";
+        } else {
+          note.textContent = "Generated Topic " + state.used + " of 3. " + (MAX_TOPICS_PER_PAYMENT - state.used) + " generation(s) remaining.";
+        }
+
+        syncUI();
+      };
+
+      window.downloadPDF = function () {
+        if (!state.generated.length) return;
+        const jsPdfLib = window.jspdf && window.jspdf.jsPDF;
+        if (!jsPdfLib) {
+          alert("PDF library is unavailable right now.");
+          return;
+        }
+
+        const doc = new jsPdfLib();
+        const name = state.studentName || "Student";
+        const dept = state.dept || "Department";
+        const ref = state.ref || "REF";
+
+        doc.setFontSize(16);
+        doc.text("Mr C Academy Hub", 12, 16);
+        doc.setFontSize(12);
+        doc.text("Project & Seminar Topics - " + dept, 12, 24);
+        doc.setFontSize(10);
+        doc.text("Name: " + name + " | Ref: " + ref + " | Date: " + new Date().toLocaleDateString(), 12, 31);
+
+        let y = 42;
+        state.generated.forEach(function (item, idx) {
+          doc.setFontSize(11);
+          doc.setFont(undefined, "bold");
+          doc.text("TOPIC " + (idx + 1) + " (" + (item.type || "Research Project") + "): " + item.title, 12, y, { maxWidth: 186 });
+          y += 12;
+          doc.setFont(undefined, "normal");
+          doc.setFontSize(10);
+          doc.text("Chapter 1 Focus: " + item.guide, 12, y, { maxWidth: 186 });
+          y += 18;
+          if (y > 265) {
+            doc.addPage();
+            y = 20;
+          }
+        });
+
+        doc.setFontSize(10);
+        doc.text("WhatsApp Support: https://wa.me/2349046023711 - Mr C Academy Hub", 12, Math.min(y + 6, 285));
+        doc.save(dept.replace(/[^a-zA-Z0-9]+/g, "_") + "_Topics.pdf");
+      };
+
+      syncUI();
+    })();
+  </script>
 </body>
 </html>
