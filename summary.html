@@ -137,8 +137,14 @@ header {
 
 .ad-slot {
   margin: 14px 0;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   text-align: center;
-  opacity: 0.92;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ad-caption {
@@ -147,7 +153,16 @@ header {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #8A9C90;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
+}
+
+.ad-banner-box {
+  min-height: 90px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .checker-card {
@@ -519,7 +534,7 @@ header {
 
   <div class="ad-slot">
     <div class="ad-caption">Ad</div>
-    <div style="min-height:90px;display:grid;place-items:center">
+    <div class="ad-banner-box">
       <script type="text/javascript">
         atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
       </script>
@@ -554,6 +569,17 @@ header {
     <p>
       See the structure and clarity of our summaries before placing your order.
     </p>
+
+    <div class="ad-slot">
+      <div class="ad-caption">Ad</div>
+      <div class="ad-banner-box">
+        <script type="text/javascript">
+          atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
+      </div>
+    </div>
+
     <div class="sample-img-wrap">
       <img
         src="Screenshot_20261209-121257_1.jpg"
@@ -561,8 +587,18 @@ header {
         onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';"
       >
       <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">
-        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root[span_1](start_span)[span_1](end_span).
+        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root.
       </p>
+    </div>
+
+    <div class="ad-slot">
+      <div class="ad-caption">Ad</div>
+      <div class="ad-banner-box">
+        <script type="text/javascript">
+          atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
+      </div>
     </div>
   </section>
 
@@ -721,8 +757,3 @@ function escapeAttr(str) {
 
 <script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
 </html>
-
-
-
-
-
