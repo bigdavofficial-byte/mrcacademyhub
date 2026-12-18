@@ -69,13 +69,19 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 4%;
+  padding: 10px 12px;
   background: linear-gradient(90deg, #072617 0%, #0B4D2A 100%);
   border-bottom: 2px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 100;
   color: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  header {
+    padding: 12px 24px;
+  }
 }
 
 .header-inner {
@@ -85,32 +91,41 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  min-width: 0;
 }
 
 .brand-wrap {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: #FFFFFF;
   min-width: 0;
+  flex: 1 1 auto;
 }
 
 .logo-circle {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #072617;
-  border: 2px solid var(--gold);
+  border: 1.5px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
+}
+
+@media (min-width: 768px) {
+  .logo-circle {
+    width: 42px;
+    height: 42px;
+  }
 }
 
 .logo-circle img {
@@ -120,36 +135,57 @@ header {
   background: #FFFFFF;
 }
 
+.brand-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
 .brand-info h1 {
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 800;
   color: #FFFFFF;
   line-height: 1.15;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.2px;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .brand-info h1 {
+    font-size: 16px;
+  }
 }
 
 .brand-sub {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #D4E6DA;
   font-weight: 600;
   margin-top: 2px;
+  min-width: 0;
+}
+
+.brand-sub #greeting-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .mini-avatar {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: var(--gold);
   color: #072617;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 800;
+  flex-shrink: 0;
 }
 
 .owner-badge {
@@ -158,23 +194,24 @@ header {
   gap: 3px;
   background: var(--gold);
   color: #072617;
-  font-size: 9.5px;
+  font-size: 9px;
   font-weight: 800;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
   margin-left: 4px;
+  flex-shrink: 0;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
 }
 
 .icon-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 1px solid rgba(200, 162, 77, 0.35);
   background: rgba(255, 255, 255, 0.08);
@@ -184,6 +221,7 @@ header {
   justify-content: center;
   cursor: pointer;
   position: relative;
+  flex-shrink: 0;
 }
 
 .icon-btn:hover {
@@ -192,8 +230,8 @@ header {
 
 .notif-dot {
   position: absolute;
-  top: 6px;
-  right: 7px;
+  top: 5px;
+  right: 6px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -208,15 +246,16 @@ header {
 .signin-pill {
   border: 1.5px solid var(--gold);
   background: transparent;
-  padding: 6px 14px;
+  padding: 5px 11px;
   border-radius: 100px;
   color: #FFFFFF;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 11px;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .signin-pill:hover {
@@ -228,17 +267,23 @@ header {
 .ad-slot-wrap {
   max-width: 1120px;
   width: 100%;
-  margin: 12px auto 0;
-  padding: 0 4%;
+  margin: 10px auto 0;
+  padding: 0 12px;
+}
+
+@media (min-width: 768px) {
+  .ad-slot-wrap {
+    padding: 0 24px;
+  }
 }
 
 .ad-box {
   width: 100%;
-  min-height: 60px;
+  min-height: 54px;
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 8px;
+  border-radius: 12px;
+  padding: 6px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -254,16 +299,17 @@ header {
   height: auto !important;
 }
 
-/* RESPONSIVE MAIN CONTAINER */
+/* FULL-WIDTH RESPONSIVE CONTAINER */
 .container {
   max-width: 1120px;
+  width: 100%;
   margin: 0 auto;
-  padding: 14px 4% 24px;
+  padding: 12px 12px 24px;
 }
 
-@media (max-width: 600px) {
+@media (min-width: 768px) {
   .container {
-    padding-right: 72px;
+    padding: 16px 24px 28px;
   }
 }
 
@@ -271,179 +317,154 @@ header {
 .proof-card {
   background: linear-gradient(90deg, #072617 0%, #0D4B2A 100%);
   border: 1px solid var(--gold);
-  border-radius: 14px;
-  padding: 13px 16px;
+  border-radius: 12px;
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 10px;
+  margin-bottom: 12px;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(7, 38, 23, 0.12);
 }
 
 .proof-card p {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .live-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 11px;
+  gap: 5px;
+  font-size: 10.5px;
   font-weight: 800;
   color: #6EE7A0;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .live-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #22C55E;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22);
 }
 
-/* DUAL DARK GREEN HERO CARDS */
-.dual-cards {
+/* SLIM EQUAL-HEIGHT HORIZONTAL BARS (NOUN ACADEMY + TECH SERVICES) */
+.dual-bars {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-bottom: 22px;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
 }
 
-.academy-card {
-  background: linear-gradient(150deg, #0C4F2C 0%, #062515 100%);
+@media (min-width: 768px) {
+  .dual-bars {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+
+.slim-bar {
+  background: linear-gradient(90deg, #072617 0%, #0C4F2C 100%);
   color: #FFFFFF;
-  border: 1.5px solid var(--gold);
-  border-radius: 18px;
-  padding: 18px 16px;
+  border: 1.2px solid var(--gold);
+  border-radius: 12px;
+  padding: 11px 14px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 185px;
-  position: relative;
-  box-shadow: 0 8px 20px rgba(7, 38, 23, 0.16);
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.academy-card:hover {
-  transform: translateY(-2px);
-}
-
-.card-top-row {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 54px;
+  cursor: pointer;
+  transition: transform 0.16s ease;
 }
 
-.card-eyebrow {
-  font-size: 10px;
+.slim-bar:hover {
+  transform: translateY(-1px);
+}
+
+.slim-bar-left {
+  min-width: 0;
+}
+
+.slim-bar-eyebrow {
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.7px;
   text-transform: uppercase;
   color: var(--gold);
+  line-height: 1.1;
 }
 
-.dots-trigger {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid rgba(200, 162, 77, 0.4);
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.academy-card h2 {
-  font-size: 16px;
+.slim-bar-title {
+  font-size: 13px;
   font-weight: 800;
+  color: #FFFFFF;
   line-height: 1.25;
-  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.academy-card p {
-  font-size: 11.5px;
-  line-height: 1.45;
-  color: #D4ECDC;
-  margin-bottom: 12px;
-}
-
-.card-tap-hint {
+.slim-bar-cta {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--gold);
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* SECTION HEADINGS */
 .sec-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--dark);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
   letter-spacing: -0.2px;
 }
 
-/* RESPONSIVE QUICK SERVICES GRID (3-col mobile, 4-col tablet/laptop) */
-.bento-grid {
+/* OPAY-STYLE 5x2 LIST (NO CARDS, NO BORDERS, 5 UP / 5 DOWN) */
+.opay-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 6px;
+  padding: 10px 4px 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
 }
 
 @media (min-width: 768px) {
-  .bento-grid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
+  .opay-strip {
+    gap: 14px 12px;
+    padding: 12px 8px 18px;
   }
 }
 
-.bento-box {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 8px 12px;
-  min-height: 116px;
-  text-align: center;
-  text-decoration: none;
-  color: var(--dark);
+.opay-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  box-shadow: 0 2px 6px rgba(7, 38, 23, 0.03);
-  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+  text-align: center;
+  text-decoration: none;
+  color: var(--dark);
+  gap: 5px;
+  padding: 4px 2px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
 }
 
-.bento-box:hover {
-  transform: translateY(-2px);
-  border-color: var(--gold);
-  box-shadow: 0 6px 16px rgba(7, 38, 23, 0.08);
+.opay-item:hover {
+  background: var(--green-light);
 }
 
-.bento-box.special-slot {
-  background: var(--gold-light);
-  border-color: var(--gold-border);
-}
-
-.bento-svg {
-  width: 28px;
-  height: 28px;
+.opay-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--green-light);
   color: var(--green);
   display: flex;
   align-items: center;
@@ -451,72 +472,52 @@ header {
   flex-shrink: 0;
 }
 
-.bento-name {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--dark);
-  line-height: 1.2;
-  flex-grow: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.opay-item.help-item .opay-icon {
+  background: var(--gold-light);
+  color: #7A5A10;
+  border: 1px solid var(--gold-border);
 }
 
-.bento-pill {
-  font-size: 9.5px;
+.opay-label {
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 100px;
-  background: var(--surface-soft);
-  color: var(--muted);
-  border: 1px solid var(--border);
-  white-space: nowrap;
+  color: var(--dark);
+  line-height: 1.15;
+  word-break: break-word;
 }
 
-.bento-pill.green-tint {
-  background: var(--green-light);
-  color: var(--green);
-  border-color: transparent;
+@media (min-width: 768px) {
+  .opay-label {
+    font-size: 12px;
+  }
 }
 
-.bento-pill.gold-tint {
-  background: #F5E8C2;
-  color: #6B4F0A;
-  border-color: transparent;
-}
-
-/* LONG HORIZONTAL MR. C STORE BANNER (OPay Refer & Earn style) */
+/* LONG HORIZONTAL MR. C STORE BANNER */
 .store-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  padding: 16px 18px;
-  border-radius: 18px;
-  margin-bottom: 24px;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  margin-bottom: 20px;
   background: linear-gradient(100deg, #072617 0%, #0E5631 100%);
   border: 1.5px solid var(--gold);
   text-decoration: none;
   color: #FFFFFF;
-  box-shadow: 0 6px 18px rgba(7, 38, 23, 0.14);
-  transition: transform 0.18s ease;
-}
-
-.store-banner:hover {
-  transform: translateY(-2px);
 }
 
 .store-banner-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
   min-width: 0;
 }
 
 .store-banner-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   background: rgba(200, 162, 77, 0.16);
   border: 1px solid var(--gold);
   color: var(--gold);
@@ -527,31 +528,31 @@ header {
 }
 
 .store-banner-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--gold);
   line-height: 1.2;
 }
 
 .store-banner-desc {
-  font-size: 12px;
+  font-size: 11.5px;
   color: #E2EFE6;
-  line-height: 1.4;
+  line-height: 1.35;
   margin-top: 2px;
 }
 
 .store-banner-btn {
   background: var(--gold);
   color: #072617;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
-  padding: 9px 16px;
+  padding: 8px 13px;
   border-radius: 999px;
   flex-shrink: 0;
   white-space: nowrap;
 }
 
-/* LATEST UPDATES & FEED (1-col mobile, 2-col laptop) */
+/* LATEST UPDATES & FEED */
 .feed-header {
   display: flex;
   justify-content: space-between;
@@ -560,12 +561,12 @@ header {
 }
 
 .feed-header h3 {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
 }
 
 .feed-filter {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--green);
   background: var(--green-light);
@@ -589,8 +590,8 @@ header {
   grid-column: 1 / -1;
   background: var(--card-bg);
   border: 1px dashed var(--border);
-  border-radius: 16px;
-  padding: 24px 16px;
+  border-radius: 14px;
+  padding: 22px 16px;
   text-align: center;
   color: var(--muted);
   font-size: 12.5px;
@@ -599,8 +600,8 @@ header {
 .post-card {
   background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 15px;
+  border-radius: 14px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -715,12 +716,12 @@ header {
 /* FLOATING VERTICAL STACK */
 .floating-stack {
   position: fixed;
-  right: 12px;
+  right: 10px;
   bottom: 84px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   z-index: 950;
 }
 
@@ -739,14 +740,14 @@ header {
 }
 
 .float-circle {
-  width: 46px;
-  height: 46px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
   transition: transform 0.2s ease;
 }
 
@@ -756,15 +757,15 @@ header {
 .float-circle.wa-btn { background: var(--wa-green); }
 
 .float-text {
-  font-size: 9px;
+  font-size: 8.5px;
   font-weight: 700;
   color: #0E1E14;
   background: rgba(255, 255, 255, 0.96);
-  padding: 2px 6px;
+  padding: 1.5px 5px;
   border-radius: 100px;
   margin-top: 2px;
   text-align: center;
-  line-height: 1.15;
+  line-height: 1.1;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -928,7 +929,6 @@ header {
 .c-like-btn { background: none; border: none; color: var(--muted); font-weight: 700; font-size: 11px; cursor: pointer; }
 
 @media (max-width: 480px) {
-  .dual-cards { grid-template-columns: 1fr; }
   .store-banner { flex-direction: column; align-items: flex-start; }
   .store-banner-btn { align-self: flex-start; }
 }
@@ -955,12 +955,12 @@ header {
 
     <div class="header-actions">
       <button class="icon-btn" title="Notifications" onclick="openNotificationsModal()">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
         <span class="notif-dot" id="notif-dot"></span>
       </button>
       <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
       <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
       </button>
     </div>
   </div>
@@ -980,128 +980,76 @@ header {
     <span class="live-pill"><span class="live-dot"></span>Live</span>
   </div>
 
-  <section class="dual-cards">
-    <div class="academy-card" onclick="openModal('noun-modal')">
-      <div>
-        <div class="card-top-row">
-          <span class="card-eyebrow">NOUN ACADEMY</span>
-          <button class="dots-trigger" onclick="event.stopPropagation(); openModal('noun-modal')" aria-label="NOUN Menu">⋮</button>
-        </div>
-        <h2>Get NOUN Academy Support</h2>
-        <p>TMA assistance, buy summaries, free NOUN course materials, past questions, and department project topics.</p>
+  <!-- SLIM EQUAL-HEIGHT HORIZONTAL BARS -->
+  <section class="dual-bars">
+    <div class="slim-bar" onclick="openModal('noun-modal')">
+      <div class="slim-bar-left">
+        <div class="slim-bar-eyebrow">NOUN Academy</div>
+        <div class="slim-bar-title">Get NOUN Academy Support</div>
       </div>
-      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('noun-modal')">Tap for Academic Menu →</div>
+      <span class="slim-bar-cta">Menu →</span>
     </div>
 
-    <div class="academy-card" onclick="openModal('tech-modal')">
-      <div>
-        <div class="card-top-row">
-          <span class="card-eyebrow">TECH SERVICES</span>
-          <button class="dots-trigger" onclick="event.stopPropagation(); openModal('tech-modal')" aria-label="Tech Services Menu">⋮</button>
-        </div>
-        <h2>Mr C Tech &amp; Digital Services</h2>
-        <p>Professional website &amp; app development, UI/UX graphic design, CV writing, typing, formatting, and digital tools.</p>
+    <div class="slim-bar" onclick="openModal('tech-modal')">
+      <div class="slim-bar-left">
+        <div class="slim-bar-eyebrow">Tech Services</div>
+        <div class="slim-bar-title">Mr C Tech &amp; Digital Services</div>
       </div>
-      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('tech-modal')">Explore Tech Services →</div>
+      <span class="slim-bar-cta">Explore →</span>
     </div>
   </section>
 
+  <!-- OPAY-STYLE 5x2 LIST (5 UP, 5 DOWN, NO CARDS) -->
   <h3 class="sec-title">Quick Services</h3>
-  <section class="bento-grid">
-    <a href="tma.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-      </div>
-      <span class="bento-name">TMA</span>
-      <span class="bento-pill green-tint">Assistance</span>
+  <section class="opay-strip" aria-label="Quick Services">
+    <a href="tma.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <span class="opay-label">TMA</span>
     </a>
 
-    <a href="quiz.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
-      </div>
-      <span class="bento-name">CBT Quiz</span>
-      <span class="bento-pill">6 Free</span>
+    <a href="quiz.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></div>
+      <span class="opay-label">CBT Quiz</span>
     </a>
 
-    <a href="summary.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-      </div>
-      <span class="bento-name">Summaries</span>
-      <span class="bento-pill green-tint">₦1,000</span>
+    <a href="summary.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <span class="opay-label">Summaries</span>
     </a>
 
-    <a href="past-questions.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-      </div>
-      <span class="bento-name">Past Qs</span>
-      <span class="bento-pill">FREE</span>
+    <a href="past-questions.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <span class="opay-label">Past Qs</span>
     </a>
 
-    <a href="materials.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-      </div>
-      <span class="bento-name">NOUN Materials</span>
-      <span class="bento-pill">FREE</span>
+    <a href="materials.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <span class="opay-label">Materials</span>
     </a>
 
-    <a href="project.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-      </div>
-      <span class="bento-name">Projects</span>
-      <span class="bento-pill">100+ Topics</span>
+    <a href="project.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <span class="opay-label">Projects</span>
     </a>
 
-    <a href="resources.html" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-      </div>
-      <span class="bento-name">NOUN Portals</span>
-      <span class="bento-pill">Links</span>
+    <a href="resources.html" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <span class="opay-label">Portals</span>
     </a>
 
-    <a href="#" onclick="openModal('tech-modal'); return false;" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-      </div>
-      <span class="bento-name">Tech &amp; Web</span>
-      <span class="bento-pill green-tint">Hire Us</span>
+    <a href="#" onclick="openModal('tech-modal'); return false;" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <span class="opay-label">Tech &amp; Web</span>
     </a>
 
-    <a href="#" onclick="openModal('waec-modal'); return false;" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
-      </div>
-      <span class="bento-name">WAEC</span>
-      <span class="bento-pill green-tint">Result</span>
+    <a href="#" onclick="openModal('waec-modal'); return false;" class="opay-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <span class="opay-label">WAEC</span>
     </a>
 
-    <a href="jamb-neco.html#neco" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><polyline points="9 15 11 17 15 13"/></svg>
-      </div>
-      <span class="bento-name">NECO</span>
-      <span class="bento-pill green-tint">Portal</span>
-    </a>
-
-    <a href="jamb-neco.html#jamb" class="bento-box">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-      </div>
-      <span class="bento-name">JAMB</span>
-      <span class="bento-pill green-tint">Portal</span>
-    </a>
-
-    <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20help%20on%20Mr%20C%20Academy%20Hub" target="_blank" rel="noopener" class="bento-box special-slot">
-      <div class="bento-svg">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      </div>
-      <span class="bento-name">Help Desk</span>
-      <span class="bento-pill gold-tint">Support</span>
+    <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20help%20on%20Mr%20C%20Academy%20Hub" target="_blank" rel="noopener" class="opay-item help-item">
+      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <span class="opay-label">Help Desk</span>
     </a>
   </section>
 
@@ -1109,7 +1057,7 @@ header {
   <a href="store.html" class="store-banner" aria-label="Open Mr. C Store">
     <div class="store-banner-left">
       <div class="store-banner-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </div>
       <div>
         <div class="store-banner-title">Mr. C Store</div>
@@ -1141,23 +1089,23 @@ header {
 <div class="floating-stack">
   <button class="float-item" onclick="openComposerForUser()" aria-label="Add Post">
     <div class="float-circle post-btn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </div>
     <span class="float-text">Add post</span>
   </button>
 
   <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
-    <span class="float-text">Telegram<br>channel</span>
+    <span class="float-text">Telegram</span>
   </a>
 
   <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
     <div class="float-circle wa-btn">
-      <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+      <svg width="17" height="17" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
-    <span class="float-text">WhatsApp<br>channel</span>
+    <span class="float-text">WhatsApp</span>
   </a>
 </div>
 
@@ -1325,9 +1273,10 @@ header {
     </div>
     <div class="menu-stack">
       <a href="store.html" class="menu-link"><div>Mr. C Store<small>Accessories, bags &amp; essentials</small></div><span>→</span></a>
-      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, NOUN Materials, Projects, Portals</small></div><span>→</span></a>
+      <a href="jamb-neco.html#neco" class="menu-link"><div>NECO Portal<small>Result checking portal &amp; guide</small></div><span>→</span></a>
+      <a href="jamb-neco.html#jamb" class="menu-link"><div>JAMB Portal<small>CAPS, admission &amp; result links</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, Materials, Projects, Portals</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result Checker<small>Check result or prepare SMS / PIN</small></div><span>→</span></a>
-      <a href="jamb-neco.html" class="menu-link"><div>JAMB &amp; NECO Result Hub<small>Portals, SMS guide &amp; aggregate calculator</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Fee Checker<small>Direct fee checker links</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
     </div>
@@ -1809,15 +1758,17 @@ async function loadSupabaseFeed() {
 
 function fitBannerAds() {
   document.querySelectorAll(".ad-box").forEach(box => {
-    const available = box.clientWidth - 16;
+    const available = box.clientWidth - 12;
     if (available <= 0) return;
+    box.style.height = "";
     box.querySelectorAll("iframe, ins, > div").forEach(el => {
+      el.style.transform = "";
       const rect = el.getBoundingClientRect();
       if (rect.width > available && rect.width > 0) {
         const scale = available / rect.width;
         el.style.transformOrigin = "top center";
         el.style.transform = `scale(${scale})`;
-        box.style.height = `${Math.ceil(rect.height * scale) + 16}px`;
+        box.style.height = `${Math.ceil(rect.height * scale) + 12}px`;
       }
     });
   });
