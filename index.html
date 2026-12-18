@@ -6,28 +6,36 @@
      crossorigin="anonymous"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B4D2A">
+<meta name="theme-color" content="#0A2E1C">
 <title>Mr C Academy Hub - Your #1 NOUN & Tech Success Partner</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
+  --green-deep: #072617;
   --green: #0B4D2A;
   --green-mid: #12693B;
   --green-light: #EBF5EE;
+  --gold: #C8A24D;
+  --gold-light: #FBF6E8;
+  --gold-border: #E5D4A1;
   --dark: #0E1E14;
-  --bg-cream: #F7F8F4;
+  --bg-cream: #F8F6F0;
   --card-bg: #FFFFFF;
-  --surface-soft: #FAFBF9;
-  --border: #E3EAE5;
+  --surface-soft: #FAF9F5;
+  --border: #E4E2D8;
   --muted: #5C6F62;
   --tg-blue: #229ED9;
   --wa-green: #25D366;
 }
 
 body.dark-mode {
+  --green-deep: #06170E;
   --green: #22C55E;
   --green-mid: #16A34A;
   --green-light: rgba(34, 197, 94, 0.14);
+  --gold: #D4AF37;
+  --gold-light: rgba(212, 175, 55, 0.12);
+  --gold-border: rgba(212, 175, 55, 0.35);
   --dark: #F1F6F3;
   --bg-cream: #09110D;
   --card-bg: #101D16;
@@ -56,48 +64,28 @@ body {
   padding-bottom: 84px;
 }
 
-/* CONTAINED BANNER AD WRAPPERS */
-.ad-slot-wrap {
-  max-width: 760px;
-  width: 100%;
-  margin: 10px auto;
-  padding: 0 4%;
-}
-
-.ad-box {
-  width: 100%;
-  max-width: 100%;
-  min-height: 60px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  position: relative;
-}
-
-.ad-box iframe,
-.ad-box > div,
-.ad-box ins,
-.ad-box img {
-  max-width: 100% !important;
-  height: auto !important;
-}
-
-/* HEADER */
+/* CLASSIC DARK GREEN HEADER */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 5%;
-  background: var(--card-bg);
+  padding: 12px 4%;
+  background: linear-gradient(90deg, #072617 0%, #0B4D2A 100%);
+  border-bottom: 2px solid var(--gold);
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--border);
+  color: #FFFFFF;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
 
 .brand-wrap {
@@ -105,15 +93,16 @@ header {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--dark);
+  color: #FFFFFF;
+  min-width: 0;
 }
 
 .logo-circle {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: #0B4D2A;
-  border: 2px solid #0B4D2A;
+  background: #072617;
+  border: 2px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -134,9 +123,10 @@ header {
 .brand-info h1 {
   font-size: 16px;
   font-weight: 800;
-  color: var(--dark);
+  color: #FFFFFF;
   line-height: 1.15;
   letter-spacing: -0.3px;
+  white-space: nowrap;
 }
 
 .brand-sub {
@@ -144,17 +134,17 @@ header {
   align-items: center;
   gap: 5px;
   font-size: 11px;
-  color: var(--muted);
+  color: #D4E6DA;
   font-weight: 600;
   margin-top: 2px;
 }
 
 .mini-avatar {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
-  background: var(--green-light);
-  color: var(--green);
+  background: var(--gold);
+  color: #072617;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -166,29 +156,29 @@ header {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  background: #0B4D2A;
-  color: #FFFFFF;
+  background: var(--gold);
+  color: #072617;
   font-size: 9.5px;
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 999px;
   margin-left: 4px;
-  letter-spacing: 0.2px;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--dark);
+  border: 1px solid rgba(200, 162, 77, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -197,17 +187,17 @@ header {
 }
 
 .icon-btn:hover {
-  background: var(--green-light);
+  background: rgba(200, 162, 77, 0.22);
 }
 
 .notif-dot {
   position: absolute;
-  top: 7px;
-  right: 8px;
+  top: 6px;
+  right: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #DC2626;
+  background: #EF4444;
   display: none;
 }
 
@@ -216,113 +206,155 @@ header {
 }
 
 .signin-pill {
-  border: 1.5px solid var(--border);
-  background: var(--card-bg);
+  border: 1.5px solid var(--gold);
+  background: transparent;
   padding: 6px 14px;
   border-radius: 100px;
-  color: var(--dark);
+  color: #FFFFFF;
   font-weight: 700;
   font-size: 12px;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;
+  white-space: nowrap;
 }
 
 .signin-pill:hover {
-  border-color: var(--green);
-  color: var(--green);
+  background: var(--gold);
+  color: #072617;
 }
 
-/* MAIN CONTAINER */
+/* CONTAINED BANNER AD WRAPPERS */
+.ad-slot-wrap {
+  max-width: 1120px;
+  width: 100%;
+  margin: 12px auto 0;
+  padding: 0 4%;
+}
+
+.ad-box {
+  width: 100%;
+  min-height: 60px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.ad-box iframe,
+.ad-box > div,
+.ad-box ins,
+.ad-box img {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+/* RESPONSIVE MAIN CONTAINER */
 .container {
-  max-width: 760px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 10px 4% 20px;
+  padding: 14px 4% 24px;
 }
 
 @media (max-width: 600px) {
   .container {
-    padding-right: 76px;
+    padding-right: 72px;
   }
 }
 
 /* SOCIAL PROOF BAR */
 .proof-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
+  background: linear-gradient(90deg, #072617 0%, #0D4B2A 100%);
+  border: 1px solid var(--gold);
   border-radius: 14px;
-  padding: 12px 16px;
+  padding: 13px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 14px;
-  box-shadow: 0 2px 6px rgba(14, 30, 20, 0.02);
+  margin-bottom: 16px;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(7, 38, 23, 0.12);
 }
 
 .proof-card p {
   font-size: 13px;
   font-weight: 700;
-  color: var(--dark);
   line-height: 1.35;
 }
 
-.live-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #22C55E;
-  flex-shrink: 0;
-  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.18);
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #6EE7A0;
+  white-space: nowrap;
 }
 
-/* DUAL DARK GREEN CARDS */
+.live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.22);
+}
+
+/* DUAL DARK GREEN HERO CARDS */
 .dual-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 20px;
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
 .academy-card {
-  background: linear-gradient(155deg, #0D5931 0%, #093E22 100%);
+  background: linear-gradient(150deg, #0C4F2C 0%, #062515 100%);
   color: #FFFFFF;
+  border: 1.5px solid var(--gold);
   border-radius: 18px;
-  padding: 16px 14px;
+  padding: 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 185px;
   position: relative;
-  box-shadow: 0 6px 16px rgba(11, 77, 42, 0.16);
+  box-shadow: 0 8px 20px rgba(7, 38, 23, 0.16);
   cursor: pointer;
+  transition: transform 0.2s ease;
 }
 
-.academy-card.tech-variant {
-  background: linear-gradient(155deg, #094425 0%, #052916 100%);
+.academy-card:hover {
+  transform: translateY(-2px);
 }
 
 .card-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .card-eyebrow {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.7px;
   text-transform: uppercase;
-  color: #B7DFC5;
+  color: var(--gold);
 }
 
 .dots-trigger {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(200, 162, 77, 0.4);
+  background: rgba(255, 255, 255, 0.08);
   color: #FFFFFF;
   font-size: 16px;
   font-weight: 700;
@@ -330,61 +362,62 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s;
-}
-
-.dots-trigger:hover {
-  background: rgba(255, 255, 255, 0.24);
 }
 
 .academy-card h2 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   line-height: 1.25;
   margin-bottom: 6px;
 }
 
 .academy-card p {
-  font-size: 11px;
-  line-height: 1.4;
+  font-size: 11.5px;
+  line-height: 1.45;
   color: #D4ECDC;
   margin-bottom: 12px;
 }
 
 .card-tap-hint {
-  font-size: 10.5px;
-  font-weight: 600;
-  color: #B7DFC5;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  cursor: pointer;
 }
 
 /* SECTION HEADINGS */
 .sec-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--dark);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   letter-spacing: -0.2px;
 }
 
-/* UNIFORM 3-COLUMN BENTO GRID (ALL 11 CARDS EQUAL HEIGHT & WIDTH) */
+/* RESPONSIVE QUICK SERVICES GRID (3-col mobile, 4-col tablet/laptop) */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: 1fr;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
 }
 
 .bento-box {
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 13px 6px 11px;
-  min-height: 118px;
+  padding: 14px 8px 12px;
+  min-height: 116px;
   text-align: center;
   text-decoration: none;
   color: var(--dark);
@@ -393,18 +426,24 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
+  box-shadow: 0 2px 6px rgba(7, 38, 23, 0.03);
   transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
 }
 
 .bento-box:hover {
   transform: translateY(-2px);
-  border-color: var(--green);
-  box-shadow: 0 4px 12px rgba(11, 77, 42, 0.08);
+  border-color: var(--gold);
+  box-shadow: 0 6px 16px rgba(7, 38, 23, 0.08);
+}
+
+.bento-box.special-slot {
+  background: var(--gold-light);
+  border-color: var(--gold-border);
 }
 
 .bento-svg {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   color: var(--green);
   display: flex;
   align-items: center;
@@ -413,7 +452,7 @@ header {
 }
 
 .bento-name {
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--dark);
   line-height: 1.2;
@@ -430,34 +469,41 @@ header {
   border-radius: 100px;
   background: var(--surface-soft);
   color: var(--muted);
+  border: 1px solid var(--border);
   white-space: nowrap;
 }
 
 .bento-pill.green-tint {
   background: var(--green-light);
   color: var(--green);
+  border-color: transparent;
 }
 
-/* LONG HORIZONTAL CLICKABLE MR. C STORE BANNER (OPay Refer & Earn style) */
+.bento-pill.gold-tint {
+  background: #F5E8C2;
+  color: #6B4F0A;
+  border-color: transparent;
+}
+
+/* LONG HORIZONTAL MR. C STORE BANNER (OPay Refer & Earn style) */
 .store-banner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: 16px;
-  margin-bottom: 22px;
-  background: linear-gradient(90deg, var(--green-light) 0%, var(--card-bg) 100%);
-  border: 1px solid var(--border);
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  margin-bottom: 24px;
+  background: linear-gradient(100deg, #072617 0%, #0E5631 100%);
+  border: 1.5px solid var(--gold);
   text-decoration: none;
-  color: var(--dark);
-  box-shadow: 0 2px 8px rgba(11, 77, 42, 0.06);
-  transition: transform 0.18s ease, border-color 0.18s ease;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(7, 38, 23, 0.14);
+  transition: transform 0.18s ease;
 }
 
 .store-banner:hover {
-  transform: translateY(-1px);
-  border-color: var(--green);
+  transform: translateY(-2px);
 }
 
 .store-banner-left {
@@ -468,12 +514,12 @@ header {
 }
 
 .store-banner-icon {
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 12px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  color: var(--green);
+  background: rgba(200, 162, 77, 0.16);
+  border: 1px solid var(--gold);
+  color: var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -481,103 +527,40 @@ header {
 }
 
 .store-banner-title {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
-  color: var(--green);
+  color: var(--gold);
   line-height: 1.2;
 }
 
 .store-banner-desc {
-  font-size: 11.5px;
-  color: var(--muted);
-  line-height: 1.35;
+  font-size: 12px;
+  color: #E2EFE6;
+  line-height: 1.4;
   margin-top: 2px;
 }
 
 .store-banner-btn {
-  background: #0B4D2A;
-  color: #FFFFFF;
-  font-size: 11px;
+  background: var(--gold);
+  color: #072617;
+  font-size: 11.5px;
   font-weight: 800;
-  padding: 8px 14px;
+  padding: 9px 16px;
   border-radius: 999px;
   flex-shrink: 0;
-  letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
-/* FLOATING VERTICAL STACK: + ADD POST, TELEGRAM, WHATSAPP */
-.floating-stack {
-  position: fixed;
-  right: 14px;
-  bottom: 82px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  z-index: 950;
-}
-
-.float-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.float-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transition: transform 0.2s ease;
-}
-
-.float-item:hover .float-circle {
-  transform: scale(1.07);
-}
-
-.float-circle.post-btn {
-  background: #0B4D2A;
-}
-
-.float-circle.tg-btn {
-  background: var(--tg-blue);
-}
-
-.float-circle.wa-btn {
-  background: var(--wa-green);
-}
-
-.float-text {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #0E1E14;
-  background: rgba(255, 255, 255, 0.96);
-  padding: 2px 7px;
-  border-radius: 100px;
-  margin-top: 3px;
-  text-align: center;
-  line-height: 1.15;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-/* LATEST UPDATES & FEED */
+/* LATEST UPDATES & FEED (1-col mobile, 2-col laptop) */
 .feed-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .feed-header h3 {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
 }
 
@@ -590,7 +573,20 @@ header {
   border-radius: 100px;
 }
 
+#feed-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 900px) {
+  #feed-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .empty-feed {
+  grid-column: 1 / -1;
   background: var(--card-bg);
   border: 1px dashed var(--border);
   border-radius: 16px;
@@ -598,7 +594,6 @@ header {
   text-align: center;
   color: var(--muted);
   font-size: 12.5px;
-  margin-bottom: 12px;
 }
 
 .post-card {
@@ -606,12 +601,14 @@ header {
   border: 1px solid var(--border);
   border-radius: 16px;
   padding: 15px;
-  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .post-card.pinned-post {
-  border-color: var(--green);
-  background: var(--green-light);
+  border-color: var(--gold);
+  background: var(--gold-light);
 }
 
 .post-top {
@@ -711,30 +708,83 @@ header {
   cursor: pointer;
 }
 
-.p-act-btn:hover, .p-act-btn.liked {
-  color: #DC2626;
+.p-act-btn:hover, .p-act-btn.liked { color: #DC2626; }
+.p-act-btn.pin-btn.pinned-active { color: var(--green); }
+.p-act-btn.del-btn:hover { color: #B91C1C; }
+
+/* FLOATING VERTICAL STACK */
+.floating-stack {
+  position: fixed;
+  right: 12px;
+  bottom: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 950;
 }
 
-.p-act-btn.pin-btn.pinned-active {
-  color: var(--green);
+@media (min-width: 768px) {
+  .floating-stack { right: 24px; bottom: 88px; }
 }
 
-.p-act-btn.del-btn:hover {
-  color: #B91C1C;
+.float-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
 }
 
-/* BOTTOM NAVIGATION BAR */
+.float-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease;
+}
+
+.float-item:hover .float-circle { transform: scale(1.07); }
+.float-circle.post-btn { background: #072617; border: 1.5px solid var(--gold); }
+.float-circle.tg-btn { background: var(--tg-blue); }
+.float-circle.wa-btn { background: var(--wa-green); }
+
+.float-text {
+  font-size: 9px;
+  font-weight: 700;
+  color: #0E1E14;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 2px 6px;
+  border-radius: 100px;
+  margin-top: 2px;
+  text-align: center;
+  line-height: 1.15;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* CLASSIC DARK GREEN BOTTOM NAVIGATION BAR */
 .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: var(--card-bg);
-  border-top: 1px solid var(--border);
+  background: linear-gradient(90deg, #072617 0%, #0B4D2A 100%);
+  border-top: 2px solid var(--gold);
+  z-index: 1000;
+  padding: 8px 0 10px;
+}
+
+.bottom-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 8px 0 10px;
-  z-index: 1000;
 }
 
 .tab-link {
@@ -744,14 +794,14 @@ header {
   justify-content: center;
   gap: 3px;
   text-decoration: none;
-  color: var(--muted);
+  color: #C7DCD0;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .tab-link.active {
-  color: var(--green);
+  color: var(--gold);
 }
 
 /* MODALS */
@@ -759,7 +809,7 @@ header {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(14, 30, 20, 0.55);
+  background: rgba(7, 38, 23, 0.6);
   z-index: 2000;
   align-items: center;
   justify-content: center;
@@ -772,119 +822,12 @@ header {
   border: 1px solid var(--border);
   border-radius: 20px;
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   max-height: 88vh;
   overflow-y: auto;
   padding: 20px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
   animation: popIn 0.2s ease;
-}
-
-.feechecker-surface {
-  background: #0A140E;
-  color: #F4F8F5;
-  border: 1px solid #1E3327;
-  max-width: 450px;
-}
-
-.feechecker-surface .modal-head {
-  border-bottom-color: #1E3327;
-}
-
-.feechecker-surface .modal-head h3 {
-  color: #FFFFFF;
-  letter-spacing: -0.3px;
-}
-
-.feechecker-surface .close-x {
-  background: #16261D;
-  color: #DCE9E0;
-}
-
-.fc-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  color: #6EE7A0;
-  background: rgba(110, 231, 160, 0.1);
-  border: 1px solid rgba(110, 231, 160, 0.22);
-  padding: 4px 10px;
-  border-radius: 100px;
-  margin-bottom: 10px;
-}
-
-.fc-lead {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: #B4C7BC;
-  margin-bottom: 14px;
-}
-
-.fc-primary-launch {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  background: #158046;
-  color: #FFFFFF;
-  text-decoration: none;
-  padding: 14px 16px;
-  border-radius: 14px;
-  font-size: 13.5px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.fc-primary-launch small {
-  display: block;
-  font-size: 11px;
-  font-weight: 500;
-  color: #D8F5E3;
-  margin-top: 2px;
-}
-
-.fc-section-label {
-  font-size: 10.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.7px;
-  color: #849D8F;
-  margin: 4px 0 8px;
-}
-
-.fc-link-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  background: #111F17;
-  border: 1px solid #22392C;
-  border-radius: 12px;
-  padding: 12px 14px;
-  text-decoration: none;
-  color: #F4F8F5;
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 8px;
-}
-
-.fc-link-card small {
-  display: block;
-  font-size: 11px;
-  font-weight: 500;
-  color: #9BB2A5;
-  margin-top: 2px;
-}
-
-.fc-arrow {
-  font-size: 14px;
-  font-weight: 800;
-  color: #6EE7A0;
-  flex-shrink: 0;
 }
 
 @keyframes popIn {
@@ -892,285 +835,102 @@ header {
   to { transform: scale(1); opacity: 1; }
 }
 
+.feechecker-surface {
+  background: #0A140E;
+  color: #F4F8F5;
+  border: 1px solid #1E3327;
+}
+.feechecker-surface .modal-head { border-bottom-color: #1E3327; }
+.feechecker-surface .modal-head h3 { color: #FFFFFF; }
+.feechecker-surface .close-x { background: #16261D; color: #DCE9E0; }
+
+.fc-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 800; letter-spacing: 0.8px; text-transform: uppercase;
+  color: #6EE7A0; background: rgba(110, 231, 160, 0.1); border: 1px solid rgba(110, 231, 160, 0.22);
+  padding: 4px 10px; border-radius: 100px; margin-bottom: 10px;
+}
+.fc-lead { font-size: 12.5px; line-height: 1.45; color: #B4C7BC; margin-bottom: 14px; }
+.fc-primary-launch {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: #158046; color: #FFFFFF; text-decoration: none;
+  padding: 14px 16px; border-radius: 14px; font-size: 13.5px; font-weight: 800; margin-bottom: 12px;
+}
+.fc-primary-launch small { display: block; font-size: 11px; font-weight: 500; color: #D8F5E3; margin-top: 2px; }
+.fc-section-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #849D8F; margin: 4px 0 8px; }
+.fc-link-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #111F17; border: 1px solid #22392C; border-radius: 12px; padding: 12px 14px;
+  text-decoration: none; color: #F4F8F5; font-size: 13px; font-weight: 700; margin-bottom: 8px;
+}
+.fc-link-card small { display: block; font-size: 11px; font-weight: 500; color: #9BB2A5; margin-top: 2px; }
+.fc-arrow { font-size: 14px; font-weight: 800; color: #6EE7A0; flex-shrink: 0; }
+
 .modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 12px;
-  margin-bottom: 12px;
-  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
 }
+.modal-head h3 { font-size: 15px; font-weight: 800; color: var(--green); }
+.close-x { background: var(--surface-soft); border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; cursor: pointer; color: var(--dark); }
 
-.modal-head h3 {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--green);
-}
-
-.close-x {
-  background: var(--surface-soft);
-  border: none;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  font-size: 18px;
-  cursor: pointer;
-  color: var(--dark);
-}
-
-.menu-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
+.menu-stack { display: flex; flex-direction: column; gap: 8px; }
 .menu-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 11px 14px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  text-decoration: none;
-  color: var(--dark);
-  font-size: 13px;
-  font-weight: 700;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border: 1px solid var(--border); border-radius: 12px;
+  text-decoration: none; color: var(--dark); font-size: 13px; font-weight: 700;
 }
+.menu-link:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.menu-link small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
 
-.menu-link:hover {
-  background: var(--green-light);
-  border-color: var(--green);
-  color: var(--green);
-}
-
-.menu-link small {
-  display: block;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--muted);
-}
-
-.auth-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  background: var(--surface-soft);
-  padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-}
-
-.auth-tab-btn {
-  border: none;
-  background: transparent;
-  padding: 8px;
-  border-radius: 9px;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.auth-tab-btn.active {
-  background: var(--card-bg);
-  color: var(--green);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
+.auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-soft); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+.auth-tab-btn { border: none; background: transparent; padding: 8px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.auth-tab-btn.active { background: var(--card-bg); color: var(--green); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
 
 .signed-in-banner {
-  background: var(--green-light);
-  border: 1px solid var(--border);
-  color: var(--dark);
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  background: var(--green-light); border: 1px solid var(--border); color: var(--dark);
+  padding: 12px; border-radius: 12px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
 }
 
 .theme-switch-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  border-radius: 12px;
-  margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border: 1px solid var(--border); background: var(--surface-soft);
+  border-radius: 12px; margin-bottom: 12px;
 }
-
-.theme-switch-box strong {
-  display: block;
-  font-size: 13px;
-  color: var(--dark);
-}
-
-.theme-switch-box small {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-}
-
+.theme-switch-box strong { display: block; font-size: 13px; color: var(--dark); }
+.theme-switch-box small { display: block; font-size: 11px; color: var(--muted); }
 .theme-toggle-btn {
-  border: 1.5px solid var(--green);
-  background: var(--green-light);
-  color: var(--green);
-  padding: 7px 13px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
+  border: 1.5px solid var(--green); background: var(--green-light); color: var(--green);
+  padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
 }
 
-.notif-item {
-  padding: 11px 12px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
-  border-radius: 12px;
-  margin-bottom: 8px;
-  font-size: 12.5px;
-}
+.notif-item { padding: 11px 12px; border: 1px solid var(--border); background: var(--surface-soft); border-radius: 12px; margin-bottom: 8px; font-size: 12.5px; }
+.notif-item strong { display: block; font-size: 12.5px; color: var(--dark); margin-bottom: 3px; }
+.notif-item span { display: block; font-size: 11px; color: var(--muted); margin-top: 4px; }
+.notif-item a { display: inline-block; margin-top: 6px; font-size: 11.5px; font-weight: 800; color: var(--green); text-decoration: none; }
 
-.notif-item strong {
-  display: block;
-  font-size: 12.5px;
-  color: var(--dark);
-  margin-bottom: 3px;
-}
-
-.notif-item span {
-  display: block;
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.notif-item a {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 11.5px;
-  font-weight: 800;
-  color: var(--green);
-  text-decoration: none;
-}
-
-.field-label {
-  display: block;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--dark);
-  margin-bottom: 4px;
-}
-
+.field-label { display: block; font-size: 11.5px; font-weight: 700; color: var(--dark); margin-bottom: 4px; }
 .field-input, .field-select, .field-textarea {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 13px;
-  margin-bottom: 10px;
-  outline: none;
-  background: var(--surface-soft);
-  color: var(--dark);
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px;
+  font-size: 13px; margin-bottom: 10px; outline: none; background: var(--surface-soft); color: var(--dark);
 }
+.field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--green); }
+.two-col-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
-.field-input:focus, .field-select:focus, .field-textarea:focus {
-  border-color: var(--green);
-}
+.primary-btn { width: 100%; background: #0B4D2A; color: #FFFFFF; border: none; padding: 12px; border-radius: 12px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.primary-btn:hover { background: #072617; }
+.secondary-btn { width: 100%; background: var(--green-light); color: var(--green); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 800; cursor: pointer; margin-top: 8px; }
 
-.two-col-inputs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
+.result-box { background: var(--surface-soft); border: 1px solid var(--border); color: var(--dark); padding: 12px; border-radius: 12px; font-size: 12px; line-height: 1.45; margin-bottom: 10px; }
+.error-msg { background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C; padding: 9px 12px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 10px; display: none; }
+.comment-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+.comment-foot { display: flex; align-items: center; gap: 12px; margin-top: 4px; font-size: 11px; color: var(--muted); }
+.c-like-btn { background: none; border: none; color: var(--muted); font-weight: 700; font-size: 11px; cursor: pointer; }
 
-.primary-btn {
-  width: 100%;
-  background: #0B4D2A;
-  color: #FFFFFF;
-  border: none;
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.primary-btn:hover {
-  background: #083B20;
-}
-
-.secondary-btn {
-  width: 100%;
-  background: var(--green-light);
-  color: var(--green);
-  border: 1px solid var(--border);
-  padding: 10px 12px;
-  border-radius: 12px;
-  font-size: 12.5px;
-  font-weight: 800;
-  cursor: pointer;
-  margin-top: 8px;
-}
-
-.result-box {
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  color: var(--dark);
-  padding: 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  line-height: 1.45;
-  margin-bottom: 10px;
-}
-
-.error-msg {
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
-  color: #B91C1C;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 10px;
-  display: none;
-}
-
-.comment-item {
-  padding: 8px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 12.5px;
-}
-
-.comment-foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.c-like-btn {
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-weight: 700;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-@media (min-width: 768px) {
-  .floating-stack {
-    right: 28px;
-  }
+@media (max-width: 480px) {
+  .dual-cards { grid-template-columns: 1fr; }
+  .store-banner { flex-direction: column; align-items: flex-start; }
+  .store-banner-btn { align-self: flex-start; }
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -1178,29 +938,31 @@ header {
 <body>
 
 <header>
-  <a href="index.html" class="brand-wrap">
-    <div class="logo-circle">
-      <img src="logo.png" alt="Mr C Academy Hub Logo" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
-    </div>
-    <div class="brand-info">
-      <h1>Mr C Academy Hub</h1>
-      <div class="brand-sub">
-        <span class="mini-avatar" id="user-initial">G</span>
-        <span id="greeting-text">Guest</span>
-        <span id="owner-header-badge"></span>
+  <div class="header-inner">
+    <a href="index.html" class="brand-wrap">
+      <div class="logo-circle">
+        <img src="logo.png" alt="Mr C Academy Hub Logo" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
       </div>
-    </div>
-  </a>
+      <div class="brand-info">
+        <h1>Mr C Academy Hub</h1>
+        <div class="brand-sub">
+          <span class="mini-avatar" id="user-initial">G</span>
+          <span id="greeting-text">Guest</span>
+          <span id="owner-header-badge"></span>
+        </div>
+      </div>
+    </a>
 
-  <div class="header-actions">
-    <button class="icon-btn" title="Notifications" onclick="openNotificationsModal()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-      <span class="notif-dot" id="notif-dot"></span>
-    </button>
-    <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
-    <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
-    </button>
+    <div class="header-actions">
+      <button class="icon-btn" title="Notifications" onclick="openNotificationsModal()">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-dot" id="notif-dot"></span>
+      </button>
+      <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
+      <button class="icon-btn" title="More Options" onclick="openModal('more-modal')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -1215,7 +977,7 @@ header {
 
   <div class="proof-card">
     <p>Join 10,000+ Students &amp; Professionals Advancing at Mr C Academy Hub</p>
-    <span class="live-dot" title="Active Now"></span>
+    <span class="live-pill"><span class="live-dot"></span>Live</span>
   </div>
 
   <section class="dual-cards">
@@ -1228,10 +990,10 @@ header {
         <h2>Get NOUN Academy Support</h2>
         <p>TMA assistance, buy summaries, free NOUN course materials, past questions, and department project topics.</p>
       </div>
-      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('noun-modal')">Tap card or ⋮ for menu options</div>
+      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('noun-modal')">Tap for Academic Menu →</div>
     </div>
 
-    <div class="academy-card tech-variant" onclick="openModal('tech-modal')">
+    <div class="academy-card" onclick="openModal('tech-modal')">
       <div>
         <div class="card-top-row">
           <span class="card-eyebrow">TECH SERVICES</span>
@@ -1240,7 +1002,7 @@ header {
         <h2>Mr C Tech &amp; Digital Services</h2>
         <p>Professional website &amp; app development, UI/UX graphic design, CV writing, typing, formatting, and digital tools.</p>
       </div>
-      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('tech-modal')">Tap card or ⋮ for menu options</div>
+      <div class="card-tap-hint" onclick="event.stopPropagation(); openModal('tech-modal')">Explore Tech Services →</div>
     </div>
   </section>
 
@@ -1310,7 +1072,6 @@ header {
       <span class="bento-pill green-tint">Hire Us</span>
     </a>
 
-    <!-- WAEC, NECO & JAMB Cards -->
     <a href="#" onclick="openModal('waec-modal'); return false;" class="bento-box">
       <div class="bento-svg">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
@@ -1334,20 +1095,28 @@ header {
       <span class="bento-name">JAMB</span>
       <span class="bento-pill green-tint">Portal</span>
     </a>
+
+    <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20help%20on%20Mr%20C%20Academy%20Hub" target="_blank" rel="noopener" class="bento-box special-slot">
+      <div class="bento-svg">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <span class="bento-name">Help Desk</span>
+      <span class="bento-pill gold-tint">Support</span>
+    </a>
   </section>
 
-  <!-- Long Horizontal Clickable Mr. C Store Banner (OPay Refer & Earn style) -->
+  <!-- LONG HORIZONTAL CLICKABLE MR. C STORE BANNER -->
   <a href="store.html" class="store-banner" aria-label="Open Mr. C Store">
     <div class="store-banner-left">
       <div class="store-banner-icon" aria-hidden="true">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
       </div>
       <div>
         <div class="store-banner-title">Mr. C Store</div>
         <p class="store-banner-desc">Purchase accessories, bags, study packs &amp; essentials — delivered within 24 hours. Tap to shop.</p>
       </div>
     </div>
-    <span class="store-banner-btn">SHOP</span>
+    <span class="store-banner-btn">SHOP NOW →</span>
   </a>
 
   <section>
@@ -1363,7 +1132,7 @@ header {
     </div>
   </section>
 
-  <div class="ad-box" id="bottom-ad-box" style="margin-top:16px;">
+  <div class="ad-box" id="bottom-ad-box" style="margin-top:18px;">
     <script src="https://pl31855543.profitableratecpmnetwork.com/81/d9/83/81d98344f2f95ced9cf7369e6e207293.js"></script>
   </div>
 
@@ -1372,45 +1141,48 @@ header {
 <div class="floating-stack">
   <button class="float-item" onclick="openComposerForUser()" aria-label="Add Post">
     <div class="float-circle post-btn">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </div>
     <span class="float-text">Add post</span>
   </button>
 
   <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
     <span class="float-text">Telegram<br>channel</span>
   </a>
 
   <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
     <div class="float-circle wa-btn">
-      <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+      <svg width="20" height="20" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
     <span class="float-text">WhatsApp<br>channel</span>
   </a>
 </div>
 
 <nav class="bottom-nav">
-  <a href="index.html" class="tab-link active">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-    <span>Home</span>
-  </a>
-  <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-    <span>Fee Checker</span>
-  </a>
-  <a href="store.html" class="tab-link">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-    <span>Mr. C Store</span>
-  </a>
-  <a href="#" onclick="openAccountModal(); return false;" class="tab-link">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-    <span>Account</span>
-  </a>
+  <div class="bottom-nav-inner">
+    <a href="index.html" class="tab-link active">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+      <span>Fee Checker</span>
+    </a>
+    <a href="store.html" class="tab-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <span>Mr. C Store</span>
+    </a>
+    <a href="#" onclick="openAccountModal(); return false;" class="tab-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span>Account</span>
+    </a>
+  </div>
 </nav>
 
+<!-- MODALS -->
 <div class="modal-overlay" id="noun-modal">
   <div class="modal-box">
     <div class="modal-head">
@@ -1588,7 +1360,7 @@ header {
           <div id="profile-display-name" style="font-size:14px;"></div>
           <div id="profile-display-meta" style="font-size:11px;font-weight:500;color:var(--muted);margin-top:2px;"></div>
         </div>
-        <button type="button" class="signin-pill" onclick="signOutAccount()">Log Out</button>
+        <button type="button" class="signin-pill" style="color:var(--dark);border-color:var(--border);" onclick="signOutAccount()">Log Out</button>
       </div>
 
       <div class="theme-switch-box">
@@ -1654,63 +1426,45 @@ let siteNotifications = [];
 let bloggerNotifications = [];
 
 function getSavedTheme() {
-  try {
-    return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light";
-  } catch (_e) {
-    return "light";
-  }
+  try { return localStorage.getItem(THEME_STORAGE_KEY) === "dark" ? "dark" : "light"; }
+  catch (_e) { return "light"; }
 }
 
 function applyThemeMode(mode) {
   const isDark = mode === "dark";
   document.body.classList.toggle("dark-mode", isDark);
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light");
-  } catch (_e) {}
-
+  try { localStorage.setItem(THEME_STORAGE_KEY, isDark ? "dark" : "light"); } catch (_e) {}
   const btn = document.getElementById("theme-toggle-btn");
   const desc = document.getElementById("theme-status-desc");
   if (btn) btn.textContent = isDark ? "Light Mode" : "Dark Mode";
-  if (desc) {
-    desc.textContent = isDark
-      ? "Dark mode is active. Tap to switch to Light Mode."
-      : "Light mode is active. Tap to switch to Dark Mode.";
-  }
+  if (desc) desc.textContent = isDark ? "Dark mode is active. Tap to switch to Light Mode." : "Light mode is active. Tap to switch to Dark Mode.";
 }
 
 function toggleThemeMode() {
-  const next = document.body.classList.contains("dark-mode") ? "light" : "dark";
-  applyThemeMode(next);
+  applyThemeMode(document.body.classList.contains("dark-mode") ? "light" : "dark");
 }
 
 function getSeenNotificationIds() {
   try {
     const arr = JSON.parse(localStorage.getItem(SEEN_NOTIF_KEY) || "[]");
     return new Set(Array.isArray(arr) ? arr : []);
-  } catch (_e) {
-    return new Set();
-  }
+  } catch (_e) { return new Set(); }
 }
 
 function markNotificationsSeen(items) {
   const seen = getSeenNotificationIds();
   items.forEach(item => seen.add(item.id));
-  try {
-    localStorage.setItem(SEEN_NOTIF_KEY, JSON.stringify(Array.from(seen).slice(-100)));
-  } catch (_e) {}
+  try { localStorage.setItem(SEEN_NOTIF_KEY, JSON.stringify(Array.from(seen).slice(-100))); } catch (_e) {}
   refreshNotificationBadge();
 }
 
-function getAllNotifications() {
-  return [...siteNotifications, ...bloggerNotifications];
-}
+function getAllNotifications() { return [...siteNotifications, ...bloggerNotifications]; }
 
 function refreshNotificationBadge() {
   const all = getAllNotifications();
   const seen = getSeenNotificationIds();
-  const hasUnread = all.some(item => !seen.has(item.id));
   const dot = document.getElementById("notif-dot");
-  if (dot) dot.classList.toggle("has-unread", hasUnread);
+  if (dot) dot.classList.toggle("has-unread", all.some(item => !seen.has(item.id)));
 }
 
 function renderNotificationsModal() {
@@ -1721,7 +1475,6 @@ function renderNotificationsModal() {
     container.innerHTML = '<p style="font-size:12.5px;color:var(--muted);">No new blog or site posts yet.</p>';
     return;
   }
-
   container.innerHTML = all.slice(0, 12).map(item => `
     <div class="notif-item">
       <strong>${escapeHtml(item.heading)}</strong>
@@ -1738,9 +1491,7 @@ function openNotificationsModal() {
   markNotificationsSeen(getAllNotifications());
 }
 
-function isAdminUser(user = currentAuthUser) {
-  return Boolean(user && user.id === ADMIN_UID);
-}
+function isAdminUser(user = currentAuthUser) { return Boolean(user && user.id === ADMIN_UID); }
 
 function getCurrentUser() {
   if (!currentAuthUser) return null;
@@ -1769,12 +1520,11 @@ function syncAccountUI() {
     const admin = isAdminUser();
     initialEl.textContent = user.name.trim().slice(0, 1).toUpperCase();
     greetEl.textContent = user.name;
-    ownerBadgeEl.innerHTML = admin ? `<span class="owner-badge">✓ Owner Verified</span>` : "";
+    ownerBadgeEl.innerHTML = admin ? `<span class="owner-badge">✓ Owner</span>` : "";
     hdrBtn.textContent = "Account";
     profileBox.style.display = "block";
     authForms.style.display = "none";
-    document.getElementById("profile-display-name").innerHTML =
-      escapeHtml(user.name) + (admin ? ` <span class="owner-badge">✓ Owner Verified</span>` : "");
+    document.getElementById("profile-display-name").innerHTML = escapeHtml(user.name) + (admin ? ` <span class="owner-badge">✓ Owner Verified</span>` : "");
     document.getElementById("profile-display-meta").textContent = user.dept || user.email || "Signed In";
   } else {
     initialEl.textContent = "G";
@@ -1784,9 +1534,7 @@ function syncAccountUI() {
     profileBox.style.display = "none";
     authForms.style.display = "block";
   }
-
   applyThemeMode(getSavedTheme());
-
   if (adminPinRow) adminPinRow.style.display = isAdminUser() ? "flex" : "none";
   if (!isAdminUser()) {
     const pinCheck = document.getElementById("post-pinned");
@@ -1815,35 +1563,13 @@ async function submitCreateAccount() {
   const dept = document.getElementById("reg-dept").value.trim();
   const pass = document.getElementById("reg-pass").value;
   const errEl = document.getElementById("auth-error");
-
-  if (!name || !email || !pass) {
-    errEl.textContent = "Please enter your name, email, and password.";
-    errEl.style.display = "block";
-    return;
-  }
-
-  const { data, error } = await sb.auth.signUp({
-    email,
-    password: pass,
-    options: { data: { full_name: name, dept } }
-  });
-
-  if (error) {
-    errEl.textContent = error.message;
-    errEl.style.display = "block";
-    return;
-  }
-
+  if (!name || !email || !pass) { errEl.textContent = "Please enter your name, email, and password."; errEl.style.display = "block"; return; }
+  const { data, error } = await sb.auth.signUp({ email, password: pass, options: { data: { full_name: name, dept } } });
+  if (error) { errEl.textContent = error.message; errEl.style.display = "block"; return; }
   if (data?.session?.user) {
     currentAuthUser = data.session.user;
-    syncAccountUI();
-    closeModal("account-modal");
-    await loadSupabaseFeed();
-    if (pendingActionAfterAuth) {
-      const fn = pendingActionAfterAuth;
-      pendingActionAfterAuth = null;
-      fn();
-    }
+    syncAccountUI(); closeModal("account-modal"); await loadSupabaseFeed();
+    if (pendingActionAfterAuth) { const fn = pendingActionAfterAuth; pendingActionAfterAuth = null; fn(); }
   } else {
     errEl.style.display = "none";
     alert("Account created! Please check your email if confirmation is required, then sign in.");
@@ -1855,58 +1581,32 @@ async function submitSignIn() {
   const email = document.getElementById("login-email").value.trim();
   const pass = document.getElementById("login-pass").value;
   const errEl = document.getElementById("auth-error");
-
-  if (!email || !pass) {
-    errEl.textContent = "Please enter your email address and password.";
-    errEl.style.display = "block";
-    return;
-  }
-
+  if (!email || !pass) { errEl.textContent = "Please enter your email address and password."; errEl.style.display = "block"; return; }
   const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-  if (error) {
-    errEl.textContent = error.message;
-    errEl.style.display = "block";
-    return;
-  }
-
+  if (error) { errEl.textContent = error.message; errEl.style.display = "block"; return; }
   currentAuthUser = data?.session?.user || null;
-  errEl.style.display = "none";
-  syncAccountUI();
-  closeModal("account-modal");
-  await loadSupabaseFeed();
-  if (pendingActionAfterAuth) {
-    const fn = pendingActionAfterAuth;
-    pendingActionAfterAuth = null;
-    fn();
-  }
+  errEl.style.display = "none"; syncAccountUI(); closeModal("account-modal"); await loadSupabaseFeed();
+  if (pendingActionAfterAuth) { const fn = pendingActionAfterAuth; pendingActionAfterAuth = null; fn(); }
 }
 
 async function signOutAccount() {
   await sb.auth.signOut();
-  currentAuthUser = null;
-  likedPostIds = new Set();
-  syncAccountUI();
-  await loadSupabaseFeed();
+  currentAuthUser = null; likedPostIds = new Set();
+  syncAccountUI(); await loadSupabaseFeed();
 }
 
 function openModal(id) {
   document.getElementById(id).style.display = "flex";
   if (id === "waec-modal") updateWaecHelper();
 }
-
-function closeModal(id) {
-  document.getElementById(id).style.display = "none";
-}
+function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
 function openComposerForUser() {
-  if (!getCurrentUser()) {
-    openAccountModal(() => openComposerForUser());
-    return;
-  }
+  if (!getCurrentUser()) { openAccountModal(() => openComposerForUser()); return; }
   const user = getCurrentUser();
   document.getElementById("composer-account-info").innerHTML = `
-    <span>Posting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}</span>
-    <button type="button" class="signin-pill" onclick="closeModal('composer-modal'); openAccountModal();">Account</button>
+    <span>Posting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner</span>` : ""}</span>
+    <button type="button" class="signin-pill" style="color:var(--dark);border-color:var(--border);" onclick="closeModal('composer-modal'); openAccountModal();">Account</button>
   `;
   openModal("composer-modal");
 }
@@ -1919,39 +1619,32 @@ function removeEmptyState() {
 function createPostElement({ id, author, category, timeText, body, url, likes = 0, commentCount = 0, pinned = false, isSupabase = false, likedByMe = false, isOwnerAuthor = false }) {
   removeEmptyState();
   if (!commentsStore[id]) commentsStore[id] = [];
-
   const isBlogBadge = category === "Blog";
   const badgeHtml = isBlogBadge || isOwnerAuthor
     ? `<img src="logo.png" alt="Mr C Academy Hub" onerror="this.remove(); this.parentElement.textContent='MC';">`
     : escapeHtml((author || "M").trim().slice(0, 2).toUpperCase());
-
   const safeBody = url
     ? `<a href="${escapeAttr(url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${escapeHtml(body)}</a>`
     : escapeHtml(body);
-
   const canManage = isSupabase && isAdminUser();
-  const ownerTag = isOwnerAuthor ? `<span class="owner-badge">✓ Owner Verified</span>` : "";
+  const ownerTag = isOwnerAuthor ? `<span class="owner-badge">✓ Owner</span>` : "";
   const categoryTag = category && !isOwnerAuthor ? `<span class="verified-tag">${escapeHtml(category)}</span>` : "";
   const pinActionHtml = canManage ? `
-    <button class="p-act-btn pin-btn ${pinned ? "pinned-active" : ""}" onclick="togglePinPost('${escapeAttr(id)}', ${!pinned})">
-      📌 ${pinned ? "Unpin" : "Pin"}
-    </button>
-    <button class="p-act-btn del-btn" onclick="deleteSupabasePost('${escapeAttr(id)}')">
-      🗑 Delete
-    </button>
+    <button class="p-act-btn pin-btn ${pinned ? "pinned-active" : ""}" onclick="togglePinPost('${escapeAttr(id)}', ${!pinned})">📌 ${pinned ? "Unpin" : "Pin"}</button>
+    <button class="p-act-btn del-btn" onclick="deleteSupabasePost('${escapeAttr(id)}')">🗑 Delete</button>
   ` : "";
 
   const article = document.createElement("article");
   article.className = `post-card${pinned ? " pinned-post" : ""}`;
   article.setAttribute("data-post-id", id);
   article.innerHTML = `
-    <div class="post-top">
-      <div class="author-badge ${isBlogBadge || isOwnerAuthor ? "" : "student"}">${badgeHtml}</div>
-      <div class="author-meta">
-        ${escapeHtml(author)}${ownerTag}${categoryTag}${pinned ? `<span class="pinned-pill">PINNED</span>` : ""} <span>• ${escapeHtml(timeText)}</span>
+    <div>
+      <div class="post-top">
+        <div class="author-badge ${isBlogBadge || isOwnerAuthor ? "" : "student"}">${badgeHtml}</div>
+        <div class="author-meta">${escapeHtml(author)}${ownerTag}${categoryTag}${pinned ? `<span class="pinned-pill">PINNED</span>` : ""} <span>• ${escapeHtml(timeText)}</span></div>
       </div>
+      <p class="post-body">${safeBody}</p>
     </div>
-    <p class="post-body">${safeBody}</p>
     <div class="post-actions">
       <button class="p-act-btn ${likedByMe ? "liked" : ""}" onclick="toggleLike(this, '${escapeAttr(id)}', ${isSupabase})">♥ <span class="l-num">${likes}</span> Likes</button>
       <button class="p-act-btn" onclick="openCommentModal('${escapeAttr(id)}', 'Comments', ${isSupabase})">💬 <span class="c-num">${commentCount}</span> Comments</button>
@@ -1964,37 +1657,15 @@ function createPostElement({ id, author, category, timeText, body, url, likes = 
 
 async function publishPost() {
   const user = getCurrentUser();
-  if (!user) {
-    closeModal("composer-modal");
-    openAccountModal(() => openComposerForUser());
-    return;
-  }
-
+  if (!user) { closeModal("composer-modal"); openAccountModal(() => openComposerForUser()); return; }
   const content = document.getElementById("post-content").value.trim();
   const pinned = isAdminUser() ? Boolean(document.getElementById("post-pinned")?.checked) : false;
-
-  if (!content) {
-    alert("Write your post before publishing.");
-    return;
-  }
-
-  const { error } = await sb.from("posts").insert({
-    title: content.slice(0, 60),
-    content,
-    pinned,
-    user_id: user.id,
-    author_email: user.name
-  });
-
-  if (error) {
-    alert("Could not publish post: " + error.message);
-    return;
-  }
-
+  if (!content) { alert("Write your post before publishing."); return; }
+  const { error } = await sb.from("posts").insert({ title: content.slice(0, 60), content, pinned, user_id: user.id, author_email: user.name });
+  if (error) { alert("Could not publish post: " + error.message); return; }
   document.getElementById("post-content").value = "";
   if (document.getElementById("post-pinned")) document.getElementById("post-pinned").checked = false;
-  closeModal("composer-modal");
-  await loadSupabaseFeed();
+  closeModal("composer-modal"); await loadSupabaseFeed();
 }
 
 async function togglePinPost(postId, nextPinned) {
@@ -2012,63 +1683,33 @@ async function deleteSupabasePost(postId) {
 }
 
 async function toggleLike(btn, postId, isSupabase) {
-  if (!getCurrentUser()) {
-    openAccountModal(() => loadSupabaseFeed());
-    return;
-  }
-
+  if (!getCurrentUser()) { openAccountModal(() => loadSupabaseFeed()); return; }
   const numEl = btn.querySelector(".l-num");
   let val = parseInt(numEl.textContent, 10) || 0;
-
   if (!isSupabase) {
-    if (btn.classList.contains("liked")) {
-      btn.classList.remove("liked");
-      numEl.textContent = Math.max(0, val - 1);
-    } else {
-      btn.classList.add("liked");
-      numEl.textContent = val + 1;
-    }
+    if (btn.classList.contains("liked")) { btn.classList.remove("liked"); numEl.textContent = Math.max(0, val - 1); }
+    else { btn.classList.add("liked"); numEl.textContent = val + 1; }
     return;
   }
-
   const user = getCurrentUser();
-  const alreadyLiked = likedPostIds.has(postId) || btn.classList.contains("liked");
-  if (alreadyLiked) {
+  if (likedPostIds.has(postId) || btn.classList.contains("liked")) {
     const { error } = await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", user.id);
-    if (!error) {
-      likedPostIds.delete(postId);
-      btn.classList.remove("liked");
-      numEl.textContent = Math.max(0, val - 1);
-    }
+    if (!error) { likedPostIds.delete(postId); btn.classList.remove("liked"); numEl.textContent = Math.max(0, val - 1); }
   } else {
     const { error } = await sb.from("post_likes").insert({ post_id: postId, user_id: user.id });
-    if (!error) {
-      likedPostIds.add(postId);
-      btn.classList.add("liked");
-      numEl.textContent = val + 1;
-    }
+    if (!error) { likedPostIds.add(postId); btn.classList.add("liked"); numEl.textContent = val + 1; }
   }
 }
 
 async function openCommentModal(postId, title, isSupabase = false) {
-  if (!getCurrentUser()) {
-    openAccountModal(() => openCommentModal(postId, title, isSupabase));
-    return;
-  }
+  if (!getCurrentUser()) { openAccountModal(() => openCommentModal(postId, title, isSupabase)); return; }
   activePostId = postId;
   document.getElementById("comment-modal-title").textContent = title;
   if (isSupabase) {
     const { data } = await sb.from("post_comments").select("*").eq("post_id", postId).order("created_at", { ascending: true });
-    commentsStore[postId] = (data || []).map(c => ({
-      author: c.user_id === ADMIN_UID ? ADMIN_NAME : (c.author_email || "Member"),
-      isOwner: c.user_id === ADMIN_UID,
-      text: c.comment_text,
-      likes: 0
-    }));
+    commentsStore[postId] = (data || []).map(c => ({ author: c.user_id === ADMIN_UID ? ADMIN_NAME : (c.author_email || "Member"), isOwner: c.user_id === ADMIN_UID, text: c.comment_text, likes: 0 }));
   }
-  renderComments();
-  syncCommentAccountBar();
-  openModal("comment-modal");
+  renderComments(); syncCommentAccountBar(); openModal("comment-modal");
 }
 
 function syncCommentAccountBar() {
@@ -2076,8 +1717,8 @@ function syncCommentAccountBar() {
   const bar = document.getElementById("comment-account-bar");
   if (user) {
     bar.innerHTML = `
-      <span>Commenting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}</span>
-      <button type="button" class="signin-pill" onclick="closeModal('comment-modal'); openAccountModal();">Account</button>
+      <span>Commenting as <strong>${escapeHtml(user.name)}</strong>${isAdminUser() ? ` <span class="owner-badge">✓ Owner</span>` : ""}</span>
+      <button type="button" class="signin-pill" style="color:var(--dark);border-color:var(--border);" onclick="closeModal('comment-modal'); openAccountModal();">Account</button>
     `;
   }
 }
@@ -2085,88 +1726,46 @@ function syncCommentAccountBar() {
 function renderComments() {
   const list = commentsStore[activePostId] || [];
   const thread = document.getElementById("comment-thread");
-  if (!list.length) {
-    thread.innerHTML = '<p style="font-size:12px;color:var(--muted);">No comments yet.</p>';
-    return;
-  }
+  if (!list.length) { thread.innerHTML = '<p style="font-size:12px;color:var(--muted);">No comments yet.</p>'; return; }
   thread.innerHTML = list.map((c, idx) => `
     <div class="comment-item">
-      <strong>${escapeHtml(c.author)}</strong>${c.isOwner ? ` <span class="owner-badge">✓ Owner Verified</span>` : ""}: ${escapeHtml(c.text)}
-      <div class="comment-foot">
-        <button class="c-like-btn" onclick="likeComment(${idx})">♥ ${c.likes} Like</button>
-      </div>
+      <strong>${escapeHtml(c.author)}</strong>${c.isOwner ? ` <span class="owner-badge">✓ Owner</span>` : ""}: ${escapeHtml(c.text)}
+      <div class="comment-foot"><button class="c-like-btn" onclick="likeComment(${idx})">♥ ${c.likes} Like</button></div>
     </div>
   `).join("");
 }
 
-function likeComment(idx) {
-  commentsStore[activePostId][idx].likes += 1;
-  renderComments();
-}
+function likeComment(idx) { commentsStore[activePostId][idx].likes += 1; renderComments(); }
 
 async function submitReply() {
   const user = getCurrentUser();
-  if (!user) {
-    closeModal("comment-modal");
-    openAccountModal(() => openCommentModal(activePostId, "Comments", !String(activePostId).startsWith("blogger-")));
-    return;
-  }
-
+  if (!user) { closeModal("comment-modal"); openAccountModal(() => openCommentModal(activePostId, "Comments", !String(activePostId).startsWith("blogger-"))); return; }
   const text = document.getElementById("reply-text").value.trim();
   if (!text) return;
-
-  const isSupabasePost = !String(activePostId).startsWith("blogger-");
-  if (isSupabasePost) {
-    const { error } = await sb.from("post_comments").insert({
-      post_id: activePostId,
-      user_id: user.id,
-      author_email: user.name,
-      comment_text: text
-    });
-    if (error) {
-      alert("Could not post comment: " + error.message);
-      return;
-    }
+  if (!String(activePostId).startsWith("blogger-")) {
+    const { error } = await sb.from("post_comments").insert({ post_id: activePostId, user_id: user.id, author_email: user.name, comment_text: text });
+    if (error) { alert("Could not post comment: " + error.message); return; }
   }
-
   if (!commentsStore[activePostId]) commentsStore[activePostId] = [];
   commentsStore[activePostId].push({ author: user.name, isOwner: isAdminUser(), text, likes: 0 });
-
   const countEl = document.querySelector(`[data-post-id="${activePostId}"] .c-num`);
   if (countEl) countEl.textContent = commentsStore[activePostId].length;
-
-  document.getElementById("reply-text").value = "";
-  renderComments();
+  document.getElementById("reply-text").value = ""; renderComments();
 }
 
 function shareItem(title, link) {
   const shareUrl = link || window.location.href;
-  if (navigator.share) {
-    navigator.share({ title, url: shareUrl }).catch(() => {});
-  } else {
-    navigator.clipboard?.writeText(shareUrl);
-    alert("Link copied!");
-  }
+  if (navigator.share) navigator.share({ title, url: shareUrl }).catch(() => {});
+  else { navigator.clipboard?.writeText(shareUrl); alert("Link copied!"); }
 }
 
 async function loadSupabaseFeed() {
   const container = document.getElementById("feed-container");
   try {
-    const { data: posts, error } = await sb
-      .from("posts")
-      .select("*")
-      .order("pinned", { ascending: false })
-      .order("created_at", { ascending: false });
-
-    if (error || !posts || !posts.length) {
-      siteNotifications = [];
-      refreshNotificationBadge();
-      return;
-    }
-
+    const { data: posts, error } = await sb.from("posts").select("*").order("pinned", { ascending: false }).order("created_at", { ascending: false });
+    if (error || !posts || !posts.length) { siteNotifications = []; refreshNotificationBadge(); return; }
     siteNotifications = posts.slice(0, 6).map(post => {
-      const isOwner = post.user_id === ADMIN_UID;
-      const authorLabel = isOwner ? ADMIN_NAME : (post.author_email || "Member");
+      const authorLabel = post.user_id === ADMIN_UID ? ADMIN_NAME : (post.author_email || "Member");
       return {
         id: "sb-" + post.id,
         heading: "New Site Update from " + authorLabel,
@@ -2177,35 +1776,23 @@ async function loadSupabaseFeed() {
       };
     });
     refreshNotificationBadge();
-
     const postIds = posts.map(p => p.id);
     const { data: likes } = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
     const { data: comments } = await sb.from("post_comments").select("post_id").in("post_id", postIds);
-
-    likedPostIds = new Set(
-      (likes || []).filter(l => currentAuthUser && l.user_id === currentAuthUser.id).map(l => l.post_id)
-    );
-
+    likedPostIds = new Set((likes || []).filter(l => currentAuthUser && l.user_id === currentAuthUser.id).map(l => l.post_id));
     container.querySelectorAll('[data-sb-post="true"]').forEach(el => el.remove());
-
     const fragment = document.createDocumentFragment();
     posts.forEach(post => {
-      const postLikes = (likes || []).filter(l => l.post_id === post.id).length;
-      const postComments = (comments || []).filter(c => c.post_id === post.id).length;
       const isOwnerAuthor = post.user_id === ADMIN_UID;
-      const authorName = isOwnerAuthor ? ADMIN_NAME : (post.author_email || "Member");
-      const categoryLabel = isOwnerAuthor ? "Owner" : "Member";
-      const timeLabel = post.created_at ? new Date(post.created_at).toLocaleDateString() : "Recent";
-
       const card = createPostElement({
         id: post.id,
-        author: authorName,
-        category: categoryLabel,
-        timeText: timeLabel,
+        author: isOwnerAuthor ? ADMIN_NAME : (post.author_email || "Member"),
+        category: isOwnerAuthor ? "Owner" : "Member",
+        timeText: post.created_at ? new Date(post.created_at).toLocaleDateString() : "Recent",
         body: post.content,
         url: "",
-        likes: postLikes,
-        commentCount: postComments,
+        likes: (likes || []).filter(l => l.post_id === post.id).length,
+        commentCount: (comments || []).filter(c => c.post_id === post.id).length,
         pinned: Boolean(post.pinned),
         isSupabase: true,
         likedByMe: likedPostIds.has(post.id),
@@ -2214,13 +1801,10 @@ async function loadSupabaseFeed() {
       card.setAttribute("data-sb-post", "true");
       fragment.appendChild(card);
     });
-
-    const firstBlogger = container.querySelector('[id^="post-blogger-"], [data-blogger-post="true"]');
+    const firstBlogger = container.querySelector('[data-blogger-post="true"]');
     if (firstBlogger) container.insertBefore(fragment, firstBlogger);
     else container.appendChild(fragment);
-  } catch (_err) {
-    // Keep page intact even if network/Supabase is momentarily unreachable
-  }
+  } catch (_err) {}
 }
 
 function fitBannerAds() {
@@ -2252,7 +1836,6 @@ function updateWaecHelper() {
   const type = document.getElementById("waec-type").value;
   const pin = document.getElementById("waec-pin").value.trim();
   const serial = document.getElementById("waec-serial").value.trim();
-
   document.getElementById("waec-summary").innerHTML = `
     <div><strong>Candidate:</strong> ${escapeHtml(examNo || "Not entered")} (${escapeHtml(year || "-")} • ${escapeHtml(type)})</div>
     <div><strong>PIN / Serial:</strong> ${escapeHtml(pin || "Not entered")} ${serial ? "/ " + escapeHtml(serial) : ""}</div>
@@ -2265,36 +1848,17 @@ function launchWaecCheck() {
   const year = parseInt(document.getElementById("waec-year").value, 10);
   const pin = document.getElementById("waec-pin").value.trim();
   const errEl = document.getElementById("waec-error");
-
-  if (!/^\d{7,12}$/.test(examNo)) {
-    errEl.textContent = "Enter a valid WAEC Examination Number (e.g., 10 digits for recent WASSCE).";
-    errEl.style.display = "block";
-    return;
-  }
-  if (!year || year < 1980 || year > 2026) {
-    errEl.textContent = "Enter a valid 4-digit examination year.";
-    errEl.style.display = "block";
-    return;
-  }
-  if (!pin || pin.length < 8) {
-    errEl.textContent = "Enter your scratch card / e-PIN to check your result.";
-    errEl.style.display = "block";
-    return;
-  }
-
+  if (!/^\d{7,12}$/.test(examNo)) { errEl.textContent = "Enter a valid WAEC Examination Number (e.g., 10 digits for recent WASSCE)."; errEl.style.display = "block"; return; }
+  if (!year || year < 1980 || year > 2026) { errEl.textContent = "Enter a valid 4-digit examination year."; errEl.style.display = "block"; return; }
+  if (!pin || pin.length < 8) { errEl.textContent = "Enter your scratch card / e-PIN to check your result."; errEl.style.display = "block"; return; }
   errEl.style.display = "none";
-  const detailsToCopy = `Exam No: ${examNo} | Year: ${year} | PIN: ${pin}`;
-  navigator.clipboard?.writeText(detailsToCopy).catch(() => {});
+  navigator.clipboard?.writeText(`Exam No: ${examNo} | Year: ${year} | PIN: ${pin}`).catch(() => {});
   window.open("https://www.waecdirect.org/", "_blank", "noopener");
 }
 
 function copyWaecSms() {
   const sms = getWaecSmsString();
-  navigator.clipboard?.writeText(sms).then(() => {
-    alert("Copied SMS format: " + sms + "\nSend it to 32327.");
-  }).catch(() => {
-    alert("Send this SMS to 32327: " + sms);
-  });
+  navigator.clipboard?.writeText(sms).then(() => alert("Copied SMS format: " + sms + "\nSend it to 32327.")).catch(() => alert("Send this SMS to 32327: " + sms));
 }
 
 window.loadBloggerPosts = function(data) {
@@ -2302,7 +1866,6 @@ window.loadBloggerPosts = function(data) {
   if (!entries.length) return;
   const container = document.getElementById("feed-container");
   bloggerNotifications = [];
-
   entries.forEach((entry, i) => {
     const title = (entry.title && entry.title.$t) || "Untitled Post";
     const rawHtml = (entry.content && entry.content.$t) || (entry.summary && entry.summary.$t) || "";
@@ -2311,32 +1874,18 @@ window.loadBloggerPosts = function(data) {
     const linkObj = (entry.link || []).find(l => l.rel === "alternate");
     const postUrl = linkObj ? linkObj.href : "";
     const dateStr = entry.published && entry.published.$t ? new Date(entry.published.$t).toLocaleDateString() : "Blog";
-
     if (i < 6) {
       bloggerNotifications.push({
         id: "blog-" + (entry.id && entry.id.$t ? entry.id.$t : i),
         heading: "New Blog Post: " + title,
         summary: excerpt || "A new post was published on the blog.",
-        source: "Blog",
-        dateText: dateStr,
-        url: postUrl
+        source: "Blog", dateText: dateStr, url: postUrl
       });
     }
-
-    const card = createPostElement({
-      id: "blogger-" + i,
-      author: "Mr C Academy Hub",
-      category: "Blog",
-      timeText: dateStr,
-      body: `${title}\n${excerpt}`,
-      url: postUrl,
-      likes: 0,
-      commentCount: 0
-    });
+    const card = createPostElement({ id: "blogger-" + i, author: "Mr C Academy Hub", category: "Blog", timeText: dateStr, body: `${title}\n${excerpt}`, url: postUrl });
     card.setAttribute("data-blogger-post", "true");
     container.appendChild(card);
   });
-
   refreshNotificationBadge();
 };
 
@@ -2346,34 +1895,19 @@ if (BLOGGER_HOST) {
   document.body.appendChild(script);
 }
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
-}
+function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
+function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
 
-function escapeAttr(str) {
-  return escapeHtml(str).replace(/`/g, "&#96;");
-}
-
-window.addEventListener("click", (e) => {
-  if (e.target.classList.contains("modal-overlay")) {
-    e.target.style.display = "none";
-  }
-});
-
+window.addEventListener("click", (e) => { if (e.target.classList.contains("modal-overlay")) e.target.style.display = "none"; });
 window.addEventListener("resize", fitBannerAds);
-window.addEventListener("load", () => {
-  fitBannerAds();
-  setTimeout(fitBannerAds, 1200);
-});
+window.addEventListener("load", () => { fitBannerAds(); setTimeout(fitBannerAds, 1200); });
 
 (async function initHub() {
   applyThemeMode(getSavedTheme());
   try {
     const { data } = await sb.auth.getSession();
     currentAuthUser = data?.session?.user || null;
-  } catch (_err) {
-    currentAuthUser = null;
-  }
+  } catch (_err) { currentAuthUser = null; }
   syncAccountUI();
   await loadSupabaseFeed();
   fitBannerAds();
@@ -2388,6 +1922,5 @@ sb.auth.onAuthStateChange(async (_event, session) => {
 
 </body>
 <script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-
 <script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
 </html>
