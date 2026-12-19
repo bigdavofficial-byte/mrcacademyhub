@@ -4,9 +4,9 @@
 <link rel="icon" href="logo.png">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0B4D2A">
+<meta name="theme-color" content="#072617">
 <title>Course Materials - Mr C Academy Hub</title>
-  <meta
+<meta
   name="description"
   content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
 />
@@ -14,13 +14,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --green: #0B4D2A;
-  --green-mid: #12693B;
+  --green: #072617;
+  --green-mid: #0B4D2A;
+  --green-soft: #12693B;
   --green-light: #EBF5EE;
+  --gold: #C8A24D;
   --dark: #0E1E14;
   --bg: #F7F8F4;
   --card: #FFFFFF;
-  --border: #E3EAE5;
+  --border: #E2DDD0;
   --muted: #5C6F62;
   --wa: #25D366;
   --tg: #229ED9;
@@ -40,16 +42,18 @@ html, body {
   color: var(--dark);
 }
 
+/* Sticky Header (Home UI) */
 header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 12px 5%;
-  background: var(--card);
+  background: var(--green);
+  color: #FFFFFF;
   position: sticky;
   top: 0;
   z-index: 100;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--gold);
   gap: 10px;
 }
 
@@ -58,21 +62,21 @@ header {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--dark);
+  color: #FFFFFF;
 }
 
 .logo-circle {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--green);
-  border: 2px solid var(--green);
+  background: #0b331f;
+  border: 1.5px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
-  color: #FFFFFF;
+  color: var(--gold);
   font-size: 13px;
   font-weight: 800;
 }
@@ -92,7 +96,7 @@ header {
 
 .brand-info span {
   font-size: 11px;
-  color: var(--muted);
+  color: #d8e6dd;
   font-weight: 600;
 }
 
@@ -107,9 +111,9 @@ header {
   align-items: center;
   gap: 6px;
   text-decoration: none;
-  background: var(--green-light);
-  color: var(--green);
-  border: 1px solid #C8E2D0;
+  background: rgba(200, 162, 77, 0.16);
+  color: var(--gold);
+  border: 1px solid var(--gold);
   padding: 8px 13px;
   border-radius: 100px;
   font-size: 12px;
@@ -118,14 +122,13 @@ header {
 }
 
 .home-btn:hover {
-  background: var(--green);
-  color: #FFFFFF;
-  border-color: var(--green);
+  background: var(--gold);
+  color: var(--green);
 }
 
 .wa-pill {
-  background: var(--green);
-  color: #FFFFFF !important;
+  background: var(--gold);
+  color: var(--green) !important;
   padding: 8px 14px;
   border-radius: 100px;
   font-size: 12px;
@@ -139,10 +142,71 @@ header {
   padding: 18px 4% 72px;
 }
 
+/* Hero Banner (Home UI) */
+.hero-banner {
+  background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 20px 18px;
+  color: #FFFFFF;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 22px rgba(7, 38, 23, 0.12);
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge-top {
+  display: inline-block;
+  background: rgba(200, 162, 77, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.free-chip {
+  font-size: 12px;
+  font-weight: 800;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.hero-banner h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin-bottom: 6px;
+}
+
+.hero-banner h2 span {
+  color: var(--gold);
+}
+
+.hero-banner p {
+  font-size: 13px;
+  color: #e4efe8;
+  line-height: 1.5;
+}
+
 .ad-slot {
-  margin: 12px 0 18px;
+  margin: 14px 0;
+  padding: 10px 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   text-align: center;
-  opacity: 0.94;
+  opacity: 0.96;
 }
 
 .ad-caption {
@@ -159,36 +223,15 @@ header {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
-  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
+  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.05);
 }
 
-.badge-top {
-  display: inline-block;
-  background: var(--green-light);
-  color: var(--green);
-  font-size: 10.5px;
+.checker-label {
+  display: block;
+  font-size: 12px;
   font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 100px;
-  margin-bottom: 10px;
-}
-
-.search-card h2 {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  margin-bottom: 6px;
-}
-
-.search-card h2 span {
   color: var(--green);
-}
-
-.search-sub {
-  font-size: 13px;
-  color: var(--muted);
-  line-height: 1.5;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .search-row {
@@ -216,7 +259,7 @@ header {
 .check-btn {
   background: var(--green);
   color: #FFFFFF;
-  border: none;
+  border: 1px solid var(--gold);
   padding: 0 22px;
   border-radius: 14px;
   font-size: 13px;
@@ -226,7 +269,7 @@ header {
 }
 
 .check-btn:hover {
-  background: var(--green-mid);
+  background: var(--green-soft);
 }
 
 .status-box {
@@ -256,7 +299,7 @@ header {
 
 .code-pill {
   background: var(--green);
-  color: #FFFFFF;
+  color: var(--gold);
   font-size: 11px;
   font-weight: 800;
   padding: 4px 10px;
@@ -306,10 +349,11 @@ header {
 .btn-green {
   background: var(--green);
   color: #FFFFFF;
+  border: 1px solid var(--gold);
 }
 
 .btn-green:hover {
-  background: #083B20;
+  background: var(--green-mid);
 }
 
 .btn-out {
@@ -357,13 +401,14 @@ header {
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 20px;
-  margin-top: 18px;
+  margin-top: 16px;
   box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
 }
 
 .portals-section h3 {
   font-size: 16px;
   font-weight: 800;
+  color: var(--green);
   margin-bottom: 4px;
 }
 
@@ -505,7 +550,7 @@ header {
 .modal {
   position: fixed;
   inset: 0;
-  background: rgba(14, 30, 20, 0.72);
+  background: rgba(7, 38, 23, 0.72);
   display: none;
   align-items: center;
   justify-content: center;
@@ -519,6 +564,7 @@ header {
 
 .mbox {
   background: #FFFFFF;
+  border: 1.5px solid var(--gold);
   width: 100%;
   max-width: 900px;
   height: 85vh;
@@ -534,8 +580,9 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: #FAFBF9;
-  border-bottom: 1px solid var(--border);
+  background: var(--green);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--gold);
 }
 
 .mhead-actions {
@@ -545,8 +592,8 @@ header {
 }
 
 .m-dl {
-  background: var(--green);
-  color: #FFFFFF;
+  background: var(--gold);
+  color: var(--green);
   padding: 7px 14px;
   border-radius: 100px;
   text-decoration: none;
@@ -559,6 +606,7 @@ header {
   border-radius: 100px;
   border: 1px solid var(--border);
   background: #FFFFFF;
+  color: var(--dark);
   cursor: pointer;
   font-weight: 800;
   font-size: 12px;
@@ -584,6 +632,12 @@ iframe {
   }
   .portal-grid {
     grid-template-columns: 1fr;
+  }
+  .search-row {
+    flex-direction: column;
+  }
+  .check-btn {
+    padding: 13px 18px;
   }
 }
 
@@ -615,6 +669,17 @@ iframe {
 
 <main class="container">
 
+  <section class="hero-banner">
+    <div class="hero-top-row">
+      <span class="badge-top">MR C ACADEMY HUB</span>
+      <span class="free-chip">Free Direct PDFs</span>
+    </div>
+    <h2>Check &amp; Download <span>Course Materials</span></h2>
+    <p>
+      Enter your course code (such as <strong>GST101</strong>, <strong>GST102</strong>, or <strong>GST103</strong>) and click <strong>Check</strong> to view or download directly.
+    </p>
+  </section>
+
   <div class="ad-slot">
     <div class="ad-caption">Ad</div>
     <div style="min-height:90px;display:grid;place-items:center">
@@ -626,12 +691,7 @@ iframe {
   </div>
 
   <section class="search-card">
-    <span class="badge-top">MR C ACADEMY • FREE COURSE MATERIALS</span>
-    <h2>Check &amp; Download <span>Course Materials</span></h2>
-    <p class="search-sub">
-      Enter your course code (such as <strong>GST101</strong>, <strong>GST102</strong>, or <strong>GST103</strong>) and click <strong>Check</strong> to view or download directly.
-    </p>
-
+    <label for="courseCodeInput" class="checker-label">Course Code Lookup</label>
     <form class="search-row" onsubmit="handleCheck(event)">
       <input
         type="text"
