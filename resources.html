@@ -4,36 +4,38 @@
   <link rel="icon" href="logo.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090D0B">
+  <meta name="theme-color" content="#072617">
   <title>Resources — Mr C' Academy</title>
   <meta
-  name="description"
-  content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
-/>
+    name="description"
+    content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
+  />
 
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAFAFA;
+      --green: #072617;
+      --green-mid: #0B4D2A;
+      --green-soft: #12693B;
+      --green-tint: #EBF5EE;
+      --gold: #C8A24D;
+      --bg: #F7F8F4;
       --surface: #FFFFFF;
-      --surface-alt: #F4F5F6;
-      --ink: #0B0F0D;
-      --muted: #5A6560;
-      --border: #E4E7E5;
-      --border-strong: #CBD2CE;
-      --brand: #0B4D2A;
-      --brand-hover: #083B20;
-      --brand-tint: #ECF5F0;
+      --surface-alt: #FAFBF9;
+      --ink: #0E1E14;
+      --muted: #5C6F62;
+      --border: #E2DDD0;
+      --border-strong: #C9C2B0;
       --tg: #229ED9;
-      --wa: #16A34A;
-      --radius: 14px;
+      --wa: #25D366;
+      --radius: 16px;
     }
 
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
     html, body {
@@ -45,21 +47,20 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* TOP NAVIGATION BAR */
+    /* TOP NAVIGATION BAR (FOREST + GOLD) */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: var(--green);
+      color: #FFFFFF;
+      border-bottom: 2px solid var(--gold);
     }
 
     .navbar-inner {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -71,22 +72,22 @@
       align-items: center;
       gap: 11px;
       text-decoration: none;
-      color: var(--ink);
+      color: #FFFFFF;
     }
 
     .brand img {
-      width: 36px;
-      height: 36px;
-      border-radius: 9px;
-      object-fit: contain;
-      border: 1px solid var(--border);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--gold);
       background: #FFFFFF;
     }
 
     .brand-name {
       font-size: 16px;
       font-weight: 800;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     .back-home {
@@ -94,22 +95,23 @@
       align-items: center;
       gap: 7px;
       text-decoration: none;
-      background: var(--ink);
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 9px 16px;
+      background: rgba(200, 162, 77, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 15px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: background 0.15s ease, transform 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
     .back-home:hover {
-      background: var(--brand);
-      transform: translateY(-1px);
+      background: var(--gold);
+      color: var(--green);
     }
 
-    /* PINNED SIDE CHANNELS (BESIDE THE PAGE) */
+    /* PINNED SIDE CHANNELS */
     .side-channel-dock {
       position: fixed;
       right: 0;
@@ -174,7 +176,7 @@
       max-width: 1180px;
       margin: 0 auto;
       padding-left: 20px;
-      padding-right: 54px; /* keeps clear space beside pinned side channels */
+      padding-right: 54px;
     }
 
     @media (min-width: 1320px) {
@@ -196,7 +198,7 @@
 
     .ad-caption {
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -222,10 +224,19 @@
       height: auto !important;
     }
 
-    /* MINIMALIST HERO + SEARCH */
+    /* HERO BANNER + SEARCH */
     .hero {
-      padding-top: 28px;
-      padding-bottom: 22px;
+      padding-top: 20px;
+      padding-bottom: 18px;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 20px;
+      padding: 24px 22px;
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(7, 38, 23, 0.12);
     }
 
     .hero-top {
@@ -234,40 +245,44 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 18px;
     }
 
     .hero-eyebrow {
       display: inline-block;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--brand);
-      background: var(--brand-tint);
+      color: var(--gold);
+      background: rgba(200, 162, 77, 0.18);
+      border: 1px solid var(--gold);
       padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 8px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .hero h1 {
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.12;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
     }
 
     .hero p {
       margin-top: 6px;
       font-size: 14px;
-      color: var(--muted);
+      color: #E4EFE8;
       max-width: 560px;
       line-height: 1.5;
     }
 
     .search-bar {
       position: relative;
-      max-width: 540px;
+      max-width: 440px;
       width: 100%;
     }
 
@@ -275,17 +290,16 @@
       width: 100%;
       padding: 13px 16px 13px 40px;
       background: var(--surface);
-      border: 1px solid var(--border-strong);
+      border: 1.5px solid var(--gold);
       border-radius: 12px;
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--ink);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: box-shadow 0.15s ease;
     }
 
     .search-bar input:focus {
-      border-color: var(--ink);
-      box-shadow: 0 0 0 3px rgba(11, 15, 13, 0.06);
+      box-shadow: 0 0 0 3px rgba(200, 162, 77, 0.35);
     }
 
     .search-bar svg {
@@ -295,7 +309,7 @@
       transform: translateY(-50%);
       width: 16px;
       height: 16px;
-      color: var(--muted);
+      color: var(--green-mid);
     }
 
     /* MAIN 2-COLUMN GRID */
@@ -312,16 +326,17 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .hero h1 {
-        font-size: 26px;
+        font-size: 25px;
       }
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 20px;
       padding: 20px;
       margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
     }
 
     .card:last-child {
@@ -340,17 +355,18 @@
 
     .card-header h2 {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--green);
       letter-spacing: -0.02em;
     }
 
     .card-header span {
       font-size: 12px;
       color: var(--muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* CLEAN PORTAL LIST */
+    /* PORTAL LIST */
     .portal-item {
       display: flex;
       align-items: center;
@@ -358,8 +374,8 @@
       gap: 14px;
       padding: 13px 14px;
       border: 1px solid var(--border);
-      border-radius: 11px;
-      background: var(--surface);
+      border-radius: 14px;
+      background: var(--surface-alt);
       margin-bottom: 10px;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
@@ -369,8 +385,8 @@
     }
 
     .portal-item:hover {
-      border-color: var(--ink);
-      background: var(--surface-alt);
+      border-color: var(--green-mid);
+      background: var(--green-tint);
     }
 
     .portal-info h3 {
@@ -389,39 +405,42 @@
     .portal-cta {
       text-decoration: none;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 8px 14px;
-      border-radius: 8px;
-      background: var(--ink);
+      border-radius: 10px;
+      background: var(--green);
       color: #FFFFFF;
+      border: 1px solid var(--gold);
       white-space: nowrap;
       flex-shrink: 0;
       transition: background 0.15s ease;
     }
 
     .portal-cta:hover {
-      background: var(--brand);
+      background: var(--green-soft);
     }
 
     .portal-cta.secondary {
-      background: var(--surface-alt);
-      color: var(--ink);
+      background: var(--surface);
+      color: var(--green);
       border: 1px solid var(--border-strong);
     }
 
     .portal-cta.secondary:hover {
-      border-color: var(--ink);
-      background: #FFFFFF;
+      border-color: var(--green);
+      background: var(--green-tint);
     }
 
     .portal-cta.wa-btn {
       background: var(--wa);
       color: #FFFFFF;
+      border-color: var(--wa);
     }
 
     /* TMA NOTICE */
     .notice-bar {
-      background: var(--ink);
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+      border: 1.5px solid var(--gold);
       color: #FFFFFF;
       border-radius: var(--radius);
       padding: 18px 20px;
@@ -430,13 +449,14 @@
 
     .notice-bar h3 {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--gold);
       margin-bottom: 4px;
     }
 
     .notice-bar p {
       font-size: 13px;
-      color: #CBD5E1;
+      color: #E4EFE8;
       line-height: 1.5;
     }
 
@@ -456,7 +476,7 @@
     .email-box {
       padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: var(--surface-alt);
     }
 
@@ -466,7 +486,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: var(--muted);
+      color: var(--green-mid);
       margin-bottom: 3px;
     }
 
@@ -494,7 +514,7 @@
       grid-template-columns: minmax(0, 1.5fr) 64px 72px 32px;
       gap: 8px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--muted);
       margin-bottom: 6px;
     }
@@ -512,7 +532,7 @@
       width: 100%;
       padding: 9px 10px;
       border: 1px solid var(--border-strong);
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13px;
       color: var(--ink);
       background: #FFFFFF;
@@ -521,13 +541,13 @@
 
     .calc-row input:focus,
     .calc-row select:focus {
-      border-color: var(--ink);
+      border-color: var(--green-mid);
     }
 
     .del-row {
       width: 32px;
       height: 36px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: #B91C1C;
@@ -539,24 +559,26 @@
       width: 100%;
       margin-top: 4px;
       padding: 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       border: 1px dashed var(--border-strong);
       background: var(--surface-alt);
-      color: var(--ink);
+      color: var(--green);
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .add-row-btn:hover {
-      border-color: var(--ink);
+      border-color: var(--green);
+      background: var(--green-tint);
     }
 
     .cgpa-summary {
       margin-top: 14px;
-      background: var(--ink);
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+      border: 1.5px solid var(--gold);
       color: #FFFFFF;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       display: flex;
       align-items: center;
@@ -568,7 +590,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: #94A3B8;
+      color: var(--gold);
     }
 
     .cgpa-value {
@@ -581,7 +603,7 @@
 
     .cgpa-meta {
       font-size: 12px;
-      color: #CBD5E1;
+      color: #E4EFE8;
       margin-top: 4px;
     }
 
@@ -594,9 +616,9 @@
 
     .calc-btns button {
       padding: 10px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -607,13 +629,13 @@
     }
 
     .btn-run {
-      background: var(--brand);
-      border: none;
+      background: var(--green);
+      border: 1px solid var(--gold);
       color: #FFFFFF;
     }
 
     .btn-run:hover {
-      background: var(--brand-hover);
+      background: var(--green-soft);
     }
 
     .grade-key {
@@ -624,9 +646,9 @@
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--muted);
+      border-top: 2px solid var(--gold);
+      background: var(--green);
+      color: #E4EFE8;
       padding: 24px 20px;
       text-align: center;
       font-size: 12.5px;
@@ -649,7 +671,7 @@
     </a>
   </aside>
 
-  <!-- CLEAN TOP HEADER -->
+  <!-- TOP HEADER -->
   <header class="navbar">
     <div class="navbar-inner">
       <a href="index.html" class="brand">
@@ -671,17 +693,19 @@
     </div>
   </div>
 
-  <!-- HERO & INSTANT FILTER -->
+  <!-- HERO BANNER & INSTANT FILTER -->
   <section class="container hero">
-    <div class="hero-top">
-      <div>
-        <span class="hero-eyebrow">Verified Student Directory</span>
-        <h1>NOUN Portals &amp; Resources</h1>
-        <p>Direct links to official NOUN portals, support email desks, and a 5.0 CGPA calculator.</p>
-      </div>
-      <div class="search-bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="resourceSearch" placeholder="Filter portals or complaint emails (e.g. eLearn, GST, Exam)..." oninput="filterDirectory()">
+    <div class="hero-banner">
+      <div class="hero-top">
+        <div>
+          <span class="hero-eyebrow">Verified Student Directory</span>
+          <h1>NOUN Portals &amp; <span>Resources</span></h1>
+          <p>Direct links to official NOUN portals, support email desks, and a 5.0 CGPA calculator.</p>
+        </div>
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="resourceSearch" placeholder="Filter portals or complaint emails (e.g. eLearn, GST, Exam)..." oninput="filterDirectory()">
+        </div>
       </div>
     </div>
   </section>
