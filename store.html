@@ -1,948 +1,854 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<link rel="icon" href="logo.png">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6078015849918397"
-     crossorigin="anonymous"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0A2E1C">
-<title>Mr. C Store - Amazon & Local Affiliate Hub</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root {
-  --green-deep: #072617;
-  --green: #0B4D2A;
-  --green-mid: #12693B;
-  --green-light: #EBF5EE;
-  --gold: #C8A24D;
-  --gold-light: #FBF6E8;
-  --gold-border: #E5D4A1;
-  --dark: #0E1E14;
-  --bg-cream: #F8F6F0;
-  --card-bg: #FFFFFF;
-  --surface-soft: #FAF9F5;
-  --border: #E4E2D8;
-  --muted: #5C6F62;
-  --tg-blue: #229ED9;
-  --wa-green: #25D366;
-}
-
-body.dark-mode {
-  --green-deep: #06170E;
-  --green: #22C55E;
-  --green-mid: #16A34A;
-  --green-light: rgba(34, 197, 94, 0.14);
-  --gold: #D4AF37;
-  --gold-light: rgba(212, 175, 55, 0.12);
-  --gold-border: rgba(212, 175, 55, 0.35);
-  --dark: #F1F6F3;
-  --bg-cream: #09110D;
-  --card-bg: #101D16;
-  --surface-soft: #15251C;
-  --border: #22382B;
-  --muted: #9CB2A5;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden;
-  background: var(--bg-cream);
-  color: var(--dark);
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-body {
-  padding-bottom: 84px;
-}
-
-/* CLASSIC DARK GREEN HEADER */
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 10px 12px;
-  background: linear-gradient(90deg, #072617 0%, #0B4D2A 100%);
-  border-bottom: 2px solid var(--gold);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  color: #FFFFFF;
-}
-
-@media (min-width: 768px) {
-  header { padding: 12px 24px; }
-}
-
-.header-inner {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-}
-
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-  color: #FFFFFF;
-  min-width: 0;
-}
-
-.logo-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #072617;
-  border: 1.5px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  color: #FFFFFF;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.logo-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: #FFFFFF;
-}
-
-.brand-info h1 {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #FFFFFF;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.brand-sub {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 10.5px;
-  color: #D4E6DA;
-  font-weight: 600;
-  margin-top: 2px;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.signin-pill {
-  border: 1.5px solid var(--gold);
-  background: transparent;
-  padding: 5px 11px;
-  border-radius: 100px;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 11px;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.signin-pill:hover, .storefy-admin-btn {
-  background: var(--gold);
-  color: #072617;
-}
-
-.storefy-admin-btn {
-  display: none;
-  background: var(--gold);
-  color: #072617;
-  border: none;
-  padding: 5px 11px;
-  border-radius: 100px;
-  font-weight: 800;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-/* MAIN CONTAINER */
-.container {
-  max-width: 1120px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 12px;
-}
-
-@media (min-width: 768px) {
-  .container { padding: 16px 24px; }
-}
-
-/* STORE TITLE BANNER */
-.store-intro {
-  background: linear-gradient(135deg, #072617 0%, #0B4D2A 100%);
-  border: 1px solid var(--gold);
-  border-radius: 14px;
-  padding: 16px;
-  color: #FFFFFF;
-  margin-bottom: 16px;
-}
-
-.store-intro h2 {
-  font-size: 18px;
-  font-weight: 800;
-  color: var(--gold);
-}
-
-.store-intro p {
-  font-size: 12px;
-  color: #D4E6DA;
-  margin-top: 4px;
-}
-
-/* REGION SWITCHER & SEARCH BAR */
-.search-filter-section {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.search-bar-wrap {
-  position: relative;
-  width: 100%;
-}
-
-.search-input {
-  width: 100%;
-  padding: 11px 14px 11px 38px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-size: 13.5px;
-  background: var(--card-bg);
-  color: var(--dark);
-  outline: none;
-}
-
-.search-icon {
-  position: absolute;
-  left: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--muted);
-}
-
-/* REGION SELECTOR (Nigeria vs Abroad) */
-.region-nav {
-  display: flex;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 3px;
-  gap: 4px;
-}
-
-.region-tab {
-  flex: 1;
-  text-align: center;
-  border: none;
-  background: transparent;
-  padding: 8px 4px;
-  border-radius: 8px;
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.region-tab.active {
-  background: #0B4D2A;
-  color: #FFFFFF;
-}
-
-/* CATEGORY PILLS */
-.category-scroll {
-  display: flex;
-  overflow-x: auto;
-  gap: 6px;
-  padding-bottom: 6px;
-  margin-bottom: 16px;
-  scrollbar-width: none;
-}
-
-.category-scroll::-webkit-scrollbar { display: none; }
-
-.cat-pill {
-  white-space: nowrap;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
-  color: var(--dark);
-  padding: 6px 13px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cat-pill.active {
-  border-color: var(--green);
-  background: var(--green-light);
-  color: var(--green);
-}
-
-/* AMAZON-STYLE PRODUCT GRID */
-.products-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-@media (min-width: 768px) {
-  .products-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; }
-}
-
-@media (min-width: 1024px) {
-  .products-grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-.product-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  position: relative;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(7, 38, 23, 0.08);
-}
-
-.badge-tag {
-  position: absolute;
-  top: 6px;
-  left: 6px;
-  background: var(--gold);
-  color: #072617;
-  font-size: 9px;
-  font-weight: 800;
-  padding: 2px 6px;
-  border-radius: 4px;
-  z-index: 2;
-}
-
-.product-img-box {
-  width: 100%;
-  aspect-ratio: 1;
-  background: #F4F6F5;
-  border-radius: 8px;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-}
-
-.product-img-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-.product-meta {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.prod-cat {
-  font-size: 9px;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--muted);
-  letter-spacing: 0.5px;
-}
-
-.prod-title {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--dark);
-  line-height: 1.3;
-  margin: 2px 0 6px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  height: 31px;
-}
-
-.prod-price-line {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 8px;
-}
-
-.price-row {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.price-row .flag { font-size: 11px; }
-.price-row .val { color: var(--green); }
-
-/* BUY BUTTONS */
-.buy-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.buy-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  padding: 7px 4px;
-  border-radius: 6px;
-  font-size: 10.5px;
-  font-weight: 800;
-  text-decoration: none;
-  text-align: center;
-}
-
-.buy-btn.btn-ng {
-  background: #0B4D2A;
-  color: #FFFFFF;
-}
-
-.buy-btn.btn-global {
-  background: #FF9900;
-  color: #000000;
-}
-
-/* FLOATING ADMIN TRIGGER */
-.owner-admin-panel {
-  position: fixed;
-  bottom: 110px;
-  right: 14px;
-  background: var(--gold);
-  color: #072617;
-  font-weight: 800;
-  padding: 10px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
-  z-index: 900;
-  display: none;
-}
-
-/* MODALS & STOREFY FORMS */
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 38, 23, 0.6);
-  z-index: 2000;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-}
-
-.modal-box {
-  background: var(--card-bg);
-  color: var(--dark);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  width: 100%;
-  max-width: 480px;
-  max-height: 85vh;
-  overflow-y: auto;
-  padding: 18px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
-}
-
-.modal-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--border);
-  padding-bottom: 10px;
-  margin-bottom: 12px;
-}
-
-.modal-head h3 { font-size: 15px; font-weight: 800; }
-.close-x { background: var(--surface-soft); border: none; width: 28px; height: 28px; border-radius: 50%; font-size: 18px; cursor: pointer; }
-
-.field-label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 4px; }
-.field-input, .field-select {
-  width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
-  font-size: 12.5px; margin-bottom: 10px; outline: none; background: var(--surface-soft); color: var(--dark);
-}
-
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-.primary-btn { width: 100%; background: #0B4D2A; color: #FFFFFF; border: none; padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer; }
-
-/* BOTTOM NAVIGATION BAR */
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: linear-gradient(90deg, #072617 0%, #0B4D2A 100%);
-  border-top: 2px solid var(--gold);
-  z-index: 1000;
-  padding: 8px 0 10px;
-}
-
-.bottom-nav-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.tab-link {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  text-decoration: none;
-  color: #C7DCD0;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.tab-link.active { color: var(--gold); }
-
-/* ADMIN CARD CONTROLS */
-.admin-card-controls {
-  display: none;
-  background: #FEE2E2;
-  border-top: 1px solid #FECACA;
-  padding: 6px;
-  border-radius: 0 0 8px 8px;
-  margin-top: 6px;
-  gap: 4px;
-}
-
-.admin-del-btn {
-  background: #DC2626; color: #FFFFFF; border: none; font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 4px; cursor: pointer;
-}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. C Online Store</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --green: #072617;
+      --green-mid: #0d3b25;
+      --gold: #C8A24D;
+      --cream: #F8F6F0;
+      --card: #FFFFFF;
+      --text: #102318;
+      --muted: #5C6F62;
+      --border: #E2DDD0;
+      --amazon: #D97706;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+
+    /* Sticky Header */
+    .store-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--green);
+      color: #fff;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: #0b331f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 14px;
+    }
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .owner-pill {
+      display: none;
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(200, 162, 77, 0.2);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 2px 7px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .btn-header {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-admin { background: var(--gold); color: var(--green); display: none; }
+    .btn-auth {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    /* Main Container */
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+
+    /* Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      padding: 20px 18px;
+      text-align: center;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .hero-banner h1 {
+      color: var(--gold);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .hero-banner p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #eef5f0;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Search */
+    .search-box {
+      width: 100%;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-box:focus { border-color: var(--green); }
+
+    /* Side-by-Side Region Tabs */
+    .region-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #ECE8DC;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .region-tab {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .region-tab .tab-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .region-tab .tab-sub {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .region-tab.active {
+      background: var(--green);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(7,38,23,0.2);
+    }
+    .region-tab.active .tab-sub { color: #d8e6dd; }
+
+    /* Delivery Notice Bar */
+    .delivery-note {
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 12px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Category Pills */
+    .categories {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .categories::-webkit-scrollbar { display: none; }
+    .cat-pill {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    /* Product Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .products-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .badge-tag {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--gold);
+      color: var(--green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      z-index: 2;
+    }
+    .product-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      background: #F4F1E8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 9px;
+      border: 1px solid #ECE7DA;
+    }
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .no-img-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px;
+    }
+    .prod-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .prod-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 4px 0 6px;
+      color: var(--text);
+    }
+    .prod-location {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .prod-price {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .buy-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 9px 8px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .btn-ng { background: var(--green); }
+    .btn-global { background: var(--amazon); }
+
+    .admin-card-controls {
+      margin-top: 7px;
+      display: none;
+      gap: 6px;
+    }
+    .admin-del-btn {
+      width: 100%;
+      border: 1px solid #DC2626;
+      background: #FEF2F2;
+      color: #B91C1C;
+      border-radius: 7px;
+      padding: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      border: 1.5px dashed #CFC8B6;
+      background: #FCFBF7;
+      border-radius: 14px;
+      padding: 36px 16px;
+      text-align: center;
+    }
+    .empty-state h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .empty-state p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--green);
+      border-top: 1px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 4px;
+      z-index: 40;
+    }
+    .nav-item {
+      color: #cfe0d5;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px 2px;
+    }
+    .nav-item.active { color: var(--gold); font-weight: 800; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      width: 100%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1.5px solid var(--gold);
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .modal-header h2 { font-size: 16px; color: var(--green); }
+    .close-btn {
+      border: none;
+      background: #eee;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .field { margin-bottom: 10px; }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <a href="index.html" class="brand-wrap">
+  <!-- Header -->
+  <header class="store-header">
+    <div class="brand-left">
       <div class="logo-circle">
-        <img src="logo.png" alt="Mr C Academy Hub Logo" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
+        <img src="logo.png" alt="MC" onerror="this.remove(); this.parentElement.textContent='MC';" />
       </div>
-      <div class="brand-info">
-        <h1>Mr. C Store</h1>
-        <div class="brand-sub">
-          <span id="greeting-text">Guest</span>
-          <span id="owner-header-badge"></span>
-        </div>
+      <div>
+        <div class="brand-title">Mr. C Online Store</div>
+        <div id="owner-badge" class="owner-pill">✓ Owner</div>
       </div>
-    </a>
-
+    </div>
     <div class="header-actions">
-      <button class="storefy-admin-btn" id="storefy-btn" onclick="openStorefyAdmin()">Storefy Admin</button>
-      <button type="button" class="signin-pill" id="header-login-btn" onclick="openAccountModal()">Sign In</button>
+      <button id="open-admin-btn" class="btn-header btn-admin">Storefy Admin</button>
+      <button id="auth-btn" class="btn-header btn-auth">Sign In</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Banner (Option 2) -->
+    <section class="hero-banner">
+      <h1>Mr. C Online Store</h1>
+      <p>Handpicked essentials delivered straight to your door in less than 24 hours. Reliable local and global shipping—shop smart on Mr. C Store.</p>
+    </section>
+
+    <!-- Search -->
+    <input id="store-search" type="search" class="search-box" placeholder="Search product, category, or keyword..." />
+
+    <!-- Side-by-Side Store Tabs -->
+    <div class="region-tabs">
+      <button class="region-tab active" data-region="nigeria">
+        <span class="tab-title">African Things 🇳🇬</span>
+        <span class="tab-sub">Nigeria &amp; Local Delivery</span>
+      </button>
+      <button class="region-tab" data-region="abroad">
+        <span class="tab-title">Amazon 🌍</span>
+        <span class="tab-sub">International &amp; Abroad Delivery</span>
+      </button>
+    </div>
+
+    <!-- Clear Delivery Location Bar -->
+    <div id="delivery-note" class="delivery-note">
+      📍 <strong>Delivery Zone:</strong> Showing products delivered within <strong>Nigeria</strong> via African Things / Local partners.
+    </div>
+
+    <!-- Category Pills -->
+    <div class="categories">
+      <button class="cat-pill active" data-cat="all">All Items</button>
+      <button class="cat-pill" data-cat="Bags">Bags</button>
+      <button class="cat-pill" data-cat="Laptops & Tech">Laptops &amp; Tech</button>
+      <button class="cat-pill" data-cat="Perfumes">Perfumes</button>
+      <button class="cat-pill" data-cat="Skincare">Skincare</button>
+      <button class="cat-pill" data-cat="Study Packs">Study Packs</button>
+      <button class="cat-pill" data-cat="Accessories">Accessories</button>
+    </div>
+
+    <!-- Product Grid -->
+    <section id="products-grid" class="products-grid"></section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="index.html" class="nav-item">Home</a>
+    <a href="fee-checker.html" class="nav-item">Fee Checker</a>
+    <a href="store.html" class="nav-item active">Mr. C Store</a>
+    <a href="account.html" class="nav-item">Account</a>
+  </nav>
+
+  <!-- Sign In Modal -->
+  <div id="auth-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Owner / Member Sign In</h2>
+        <button class="close-btn" onclick="closeModal('auth-modal')">×</button>
+      </div>
+      <form id="auth-form">
+        <div class="field">
+          <label>Email</label>
+          <input id="auth-email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="auth-password" type="password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="submit-btn">Sign In</button>
+        <div id="auth-msg" class="status-msg"></div>
+      </form>
     </div>
   </div>
-</header>
 
-<main class="container">
+  <!-- Storefy Admin Modal -->
+  <div id="storefy-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Storefy Product Manager</h2>
+        <button class="close-btn" onclick="closeModal('storefy-modal')">×</button>
+      </div>
+      <form id="storefy-form">
+        <div class="field">
+          <label>Store Channel (Strict Tab Isolation)</label>
+          <select id="p-region" required>
+            <option value="nigeria">African Things — Nigeria &amp; Local Delivery</option>
+            <option value="abroad">Amazon — International &amp; Abroad Delivery</option>
+          </select>
+        </div>
 
-  <div class="store-intro">
-    <h2>Mr. C Store &amp; Affiliate Hub</h2>
-    <p>Handpicked academic essentials, tech accessories, skincare, and lifestyle gear. Sourced from local partners and Amazon Global.</p>
-  </div>
+        <div class="field">
+          <label>Product Title</label>
+          <input id="p-title" type="text" required placeholder="e.g., Heavy-Duty Laptop Backpack" />
+        </div>
 
-  <div class="search-filter-section">
-    <!-- SEARCH BAR -->
-    <div class="search-bar-wrap">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="store-search" class="search-input" placeholder="Search product, category, or keyword..." oninput="filterStore()">
-    </div>
-
-    <!-- REGION SWITCHER (Plain, understandable choice) -->
-    <div class="region-nav">
-      <button class="region-tab active" data-region="all" onclick="setRegion('all')">All Products</button>
-      <button class="region-tab" data-region="nigeria" onclick="setRegion('nigeria')">Nigeria 🇳🇬 (African Things / Local)</button>
-      <button class="region-tab" data-region="abroad" onclick="setRegion('abroad')">Abroad 🌍 (Amazon)</button>
-    </div>
-  </div>
-
-  <!-- CATEGORY CAROUSEL -->
-  <div class="category-scroll">
-    <button class="cat-pill active" data-cat="all" onclick="setCategory('all')">All Items</button>
-    <button class="cat-pill" data-cat="Bags" onclick="setCategory('Bags')">Bags</button>
-    <button class="cat-pill" data-cat="Laptops" onclick="setCategory('Laptops')">Laptops &amp; Tech</button>
-    <button class="cat-pill" data-cat="Perfumes" onclick="setCategory('Perfumes')">Perfumes</button>
-    <button class="cat-pill" data-cat="Skincare" onclick="setCategory('Skincare')">Skincare</button>
-    <button class="cat-pill" data-cat="Study Packs" onclick="setCategory('Study Packs')">Study Packs</button>
-    <button class="cat-pill" data-cat="Accessories" onclick="setCategory('Accessories')">Accessories</button>
-  </div>
-
-  <!-- AMAZON-STYLE PRODUCT GRID -->
-  <div class="products-grid" id="products-grid">
-    <!-- Loaded dynamically -->
-  </div>
-
-</main>
-
-<button class="owner-admin-panel" id="floating-admin" onclick="openStorefyAdmin()">⚙ Storefy Admin</button>
-
-<nav class="bottom-nav">
-  <div class="bottom-nav-inner">
-    <a href="index.html" class="tab-link">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>Home</span>
-    </a>
-    <a href="index.html#fee-modal" class="tab-link">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>Fee Checker</span>
-    </a>
-    <a href="store.html" class="tab-link active">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <span>Mr. C Store</span>
-    </a>
-    <a href="index.html#account-modal" class="tab-link">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      <span>Account</span>
-    </a>
-  </div>
-</nav>
-
-<!-- STOREFY ADMIN MODAL -->
-<div class="modal-overlay" id="storefy-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Storefy Product Manager</h3>
-      <button class="close-x" onclick="closeModal('storefy-modal')">×</button>
-    </div>
-    <form id="storefy-form" onsubmit="saveProduct(event)">
-      <label class="field-label">Product Title</label>
-      <input type="text" id="p-title" class="field-input" placeholder="e.g. Ergonomic Water-Resistant Laptop Backpack" required>
-
-      <div class="two-col">
-        <div>
-          <label class="field-label">Category</label>
-          <select id="p-category" class="field-select">
+        <div class="field">
+          <label>Category</label>
+          <select id="p-category" required>
             <option value="Bags">Bags</option>
-            <option value="Laptops">Laptops</option>
+            <option value="Laptops & Tech">Laptops &amp; Tech</option>
             <option value="Perfumes">Perfumes</option>
             <option value="Skincare">Skincare</option>
             <option value="Study Packs">Study Packs</option>
             <option value="Accessories">Accessories</option>
           </select>
         </div>
-        <div>
-          <label class="field-label">Badge (e.g. Best Seller, Hot)</label>
-          <input type="text" id="p-badge" class="field-input" placeholder="e.g. Hot Sale">
+
+        <div class="field">
+          <label>Badge (Optional)</label>
+          <input id="p-badge" type="text" placeholder="e.g., Best Seller, Top Pick, Hot" />
         </div>
-      </div>
 
-      <div class="two-col">
-        <div>
-          <label class="field-label">Nigeria Price (₦)</label>
-          <input type="text" id="p-price-ng" class="field-input" placeholder="e.g. ₦18,500">
+        <div class="field" id="price-ng-wrap">
+          <label>Nigeria Price (₦)</label>
+          <input id="p-price-ng" type="text" placeholder="e.g., ₦22,500" />
         </div>
-        <div>
-          <label class="field-label">Abroad Price ($ / £)</label>
-          <input type="text" id="p-price-global" class="field-input" placeholder="e.g. $24.99">
+
+        <div class="field" id="price-global-wrap" style="display:none;">
+          <label>Abroad Price ($ / £)</label>
+          <input id="p-price-global" type="text" placeholder="e.g., $29.99" />
         </div>
-      </div>
 
-      <label class="field-label">Product Image URL</label>
-      <input type="url" id="p-image" class="field-input" placeholder="https://... (or logo.png fallback)">
+        <div class="field">
+          <label>Product Image URL (Direct https:// image link)</label>
+          <input id="p-image" type="url" placeholder="https://example.com/product.jpg" />
+        </div>
 
-      <label class="field-label">Nigeria Affiliate Link (African Things / Local)</label>
-      <input type="url" id="p-link-ng" class="field-input" placeholder="https://africanthings.org/your-affiliate-tag">
+        <div class="field" id="link-ng-wrap">
+          <label>African Things Affiliate Link (Nigeria)</label>
+          <input id="p-link-ng" type="url" placeholder="https://..." />
+        </div>
 
-      <label class="field-label">Abroad Affiliate Link (Amazon Global)</label>
-      <input type="url" id="p-link-global" class="field-input" placeholder="https://amazon.com/dp/your-tag">
+        <div class="field" id="link-global-wrap" style="display:none;">
+          <label>Amazon Affiliate Link (Abroad)</label>
+          <input id="p-link-global" type="url" placeholder="https://..." />
+        </div>
 
-      <label class="field-label">Availability Region</label>
-      <select id="p-region" class="field-select">
-        <option value="both">Available in both Nigeria &amp; Abroad</option>
-        <option value="nigeria">Nigeria Only (Local Delivery)</option>
-        <option value="abroad">Abroad Only (Amazon Delivery)</option>
-      </select>
-
-      <button type="submit" class="primary-btn">Save to Store Catalog</button>
-    </form>
-  </div>
-</div>
-
-<!-- ACCOUNT MODAL -->
-<div class="modal-overlay" id="account-modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h3>Account</h3>
-      <button class="close-x" onclick="closeModal('account-modal')">×</button>
-    </div>
-    <div id="auth-box">
-      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Sign in to unlock Storefy Admin controls (Owner accounts only).</p>
-      <input type="email" id="login-email" class="field-input" placeholder="Email Address">
-      <input type="password" id="login-pass" class="field-input" placeholder="Password">
-      <button class="primary-btn" onclick="loginOwner()">Sign In</button>
+        <button type="submit" class="submit-btn">Save to Store Catalog</button>
+        <div id="storefy-msg" class="status-msg"></div>
+      </form>
     </div>
   </div>
-</div>
 
-<script>
-const SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
-const SUPABASE_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
-const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
+  <script>
+    // Replace these with your existing Supabase project credentials
+    const SUPABASE_URL = "YOUR_SUPABASE_URL";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
 
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let productsList = [];
-let activeCategory = "all";
-let activeRegion = "all";
-let currentUser = null;
+    let currentUser = null;
+    let productsList = [];
+    let activeRegion = "nigeria"; // Default to African Things
+    let activeCategory = "all";
 
-// Initial products fallback if database is empty
-const fallbackProducts = [
-  {
-    id: "fb-1",
-    title: "Heavy-Duty Water-Resistant Laptop Backpack",
-    category: "Bags",
-    price_ng: "₦22,500",
-    price_global: "$29.99",
-    image_url: "logo.png",
-    affiliate_url_ng: "https://wa.me/2349046023711?text=I%20want%20to%20order%20the%20Laptop%20Backpack",
-    affiliate_url_global: "https://amazon.com",
-    badge: "Best Seller",
-    region: "both"
-  },
-  {
-    id: "fb-2",
-    title: "15.6-inch Core i5 Student Study Laptop",
-    category: "Laptops",
-    price_ng: "₦385,000",
-    price_global: "$399.00",
-    image_url: "logo.png",
-    affiliate_url_ng: "https://wa.me/2349046023711?text=Inquire%20about%20Student%20Laptop",
-    affiliate_url_global: "https://amazon.com",
-    badge: "Top Pick",
-    region: "both"
-  }
-];
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
-async function loadProducts() {
-  try {
-    const { data, error } = await sb.from("store_products").select("*").order("created_at", { ascending: false });
-    if (error) throw error;
-    productsList = data && data.length ? data : fallbackProducts;
-  } catch (err) {
-    console.warn("Could not load from database, using local fallback items:", err);
-    productsList = fallbackProducts;
-  }
-  renderStore();
-}
-
-function renderStore() {
-  const grid = document.getElementById("products-grid");
-  const query = document.getElementById("store-search").value.toLowerCase().trim();
-  const isAdmin = currentUser && currentUser.id === ADMIN_UID;
-
-  let filtered = productsList.filter(p => {
-    const matchesSearch = p.title.toLowerCase().includes(query) || p.category.toLowerCase().includes(query);
-    const matchesCat = activeCategory === "all" || p.category === activeCategory;
-    
-    let matchesReg = true;
-    if (activeRegion === "nigeria") {
-      matchesReg = p.region === "nigeria" || p.region === "both";
-    } else if (activeRegion === "abroad") {
-      matchesReg = p.region === "abroad" || p.region === "both";
+    function syncAdminFormChannel() {
+      const ch = document.getElementById("p-region").value;
+      const isNg = ch === "nigeria";
+      document.getElementById("price-ng-wrap").style.display = isNg ? "block" : "none";
+      document.getElementById("link-ng-wrap").style.display = isNg ? "block" : "none";
+      document.getElementById("price-global-wrap").style.display = isNg ? "none" : "block";
+      document.getElementById("link-global-wrap").style.display = isNg ? "none" : "block";
     }
-    
-    return matchesSearch && matchesCat && matchesReg;
-  });
+    document.getElementById("p-region").addEventListener("change", syncAdminFormChannel);
 
-  if (!filtered.length) {
-    grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 32px; color: var(--muted); font-size: 13px;">No items match your criteria. Try switching regions or categories.</div>`;
-    return;
-  }
+    function updateAuthUI() {
+      const isAdmin = currentUser && currentUser.id === ADMIN_UID;
+      document.getElementById("owner-badge").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("open-admin-btn").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Sign In";
+      renderStore();
+    }
 
-  grid.innerHTML = filtered.map(p => {
-    const showNg = p.affiliate_url_ng && (p.region === "nigeria" || p.region === "both");
-    const showGlobal = p.affiliate_url_global && (p.region === "abroad" || p.region === "both");
+    document.getElementById("auth-btn").addEventListener("click", async () => {
+      if (currentUser) {
+        await sb.auth.signOut();
+        currentUser = null;
+        updateAuthUI();
+      } else {
+        openModal("auth-modal");
+      }
+    });
 
-    return `
-      <div class="product-card">
-        <div>
-          ${p.badge ? `<span class="badge-tag">${p.badge}</span>` : ""}
-          <div class="product-img-box">
-            <img src="${p.image_url || 'logo.png'}" onerror="this.src='logo.png'">
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      document.getElementById("p-region").value = activeRegion;
+      syncAdminFormChannel();
+      document.getElementById("storefy-msg").textContent = "";
+      openModal("storefy-modal");
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const msg = document.getElementById("auth-msg");
+      msg.textContent = "Signing in...";
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = error.message;
+        return;
+      }
+      currentUser = data.user;
+      msg.textContent = "";
+      closeModal("auth-modal");
+      updateAuthUI();
+    });
+
+    async function loadProducts() {
+      const { data, error } = await sb
+        .from("store_products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Failed to load products:", error);
+        productsList = [];
+      } else {
+        productsList = data || [];
+      }
+      renderStore();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStore() {
+      const grid = document.getElementById("products-grid");
+      const note = document.getElementById("delivery-note");
+      const query = document.getElementById("store-search").value.toLowerCase().trim();
+      const isAdmin = currentUser && currentUser.id === ADMIN_UID;
+
+      if (activeRegion === "nigeria") {
+        note.innerHTML = `📍 <strong>Delivery Zone:</strong> Showing products delivered within <strong>Nigeria</strong> via African Things / Local partners.`;
+      } else {
+        note.innerHTML = `🌍 <strong>Delivery Zone:</strong> Showing products available for <strong>International / Abroad Delivery</strong> via Amazon.`;
+      }
+
+      // Strict tab isolation: only items saved to the active region appear here
+      const filtered = productsList.filter((p) => {
+        const matchesRegion = p.region === activeRegion;
+        const matchesCat = activeCategory === "all" || p.category === activeCategory;
+        const matchesSearch =
+          !query ||
+          (p.title || "").toLowerCase().includes(query) ||
+          (p.category || "").toLowerCase().includes(query);
+        return matchesRegion && matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        const storeLabel = activeRegion === "nigeria" ? "African Things (Nigeria)" : "Amazon (Abroad)";
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>Items yet to be added</h3>
+            <p>No products have been added to ${storeLabel}${activeCategory !== "all" ? ` under ${escapeHtml(activeCategory)}` : ""} yet. Check back soon.</p>
           </div>
-          <div class="product-meta">
-            <span class="prod-cat">${p.category}</span>
-            <div class="prod-title">${p.title}</div>
-            <div class="prod-price-line">
-              ${p.price_ng ? `<div class="price-row"><span class="flag">🇳🇬</span> <span class="val">${p.price_ng}</span></div>` : ""}
-              ${p.price_global ? `<div class="price-row"><span class="flag">🌍</span> <span class="val">${p.price_global}</span></div>` : ""}
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const hasImg = Boolean(p.image_url && p.image_url.trim().startsWith("http"));
+        const isNg = p.region === "nigeria";
+        const buyLink = isNg ? p.affiliate_url_ng : p.affiliate_url_global;
+        const priceText = isNg ? p.price_ng : p.price_global;
+        const locationLabel = isNg ? "📍 Local Delivery (Nigeria)" : "🌍 International Delivery (Amazon)";
+        const btnClass = isNg ? "btn-ng" : "btn-global";
+        const btnText = isNg ? "Buy on African Things 🇳🇬" : "Buy on Amazon 🌍";
+
+        return `
+          <div class="product-card">
+            <div>
+              ${p.badge ? `<span class="badge-tag">${escapeHtml(p.badge)}</span>` : ""}
+              <div class="product-img-box">
+                ${hasImg
+                  ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.title)}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Image unavailable',className:'no-img-text'}));">`
+                  : `<span class="no-img-text">No image added</span>`
+                }
+              </div>
+              <span class="prod-cat">${escapeHtml(p.category)}</span>
+              <div class="prod-title">${escapeHtml(p.title)}</div>
+              <div class="prod-location">${locationLabel}</div>
+              ${priceText ? `<div class="prod-price">${escapeHtml(priceText)}</div>` : ""}
+            </div>
+            <div>
+              ${buyLink && buyLink.trim()
+                ? `<a href="${escapeHtml(buyLink)}" target="_blank" rel="noopener sponsored" class="buy-btn ${btnClass}">${btnText}</a>`
+                : ""
+              }
+              <div class="admin-card-controls" style="display: ${isAdmin ? "flex" : "none"}">
+                <button class="admin-del-btn" onclick="deleteProduct('${p.id}')">Delete Item</button>
+              </div>
             </div>
           </div>
-        </div>
-        <div>
-          <div class="buy-actions">
-            ${showNg ? `<a href="${p.affiliate_url_ng}" target="_blank" rel="noopener sponsored" class="buy-btn btn-ng">Buy in Nigeria 🇳🇬</a>` : ""}
-            ${showGlobal ? `<a href="${p.affiliate_url_global}" target="_blank" rel="noopener sponsored" class="buy-btn btn-global">Buy Abroad (Amazon) 🌍</a>` : ""}
-          </div>
-          <div class="admin-card-controls" style="display: ${isAdmin ? 'flex' : 'none'}">
-            <button class="admin-del-btn" onclick="deleteProduct('${p.id}')">Delete Item</button>
-          </div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
+        `;
+      }).join("");
+    }
 
-function setCategory(cat) {
-  activeCategory = cat;
-  document.querySelectorAll(".cat-pill").forEach(el => el.classList.toggle("active", el.dataset.cat === cat));
-  renderStore();
-}
+    // Save Product
+    document.getElementById("storefy-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("storefy-msg");
+      const region = document.getElementById("p-region").value;
+      const isNg = region === "nigeria";
 
-function setRegion(reg) {
-  activeRegion = reg;
-  document.querySelectorAll(".region-tab").forEach(el => el.classList.toggle("active", el.dataset.region === reg));
-  renderStore();
-}
+      const payload = {
+        title: document.getElementById("p-title").value.trim(),
+        category: document.getElementById("p-category").value,
+        badge: document.getElementById("p-badge").value.trim() || null,
+        region,
+        price_ng: isNg ? (document.getElementById("p-price-ng").value.trim() || null) : null,
+        price_global: !isNg ? (document.getElementById("p-price-global").value.trim() || null) : null,
+        image_url: document.getElementById("p-image").value.trim() || null,
+        affiliate_url_ng: isNg ? (document.getElementById("p-link-ng").value.trim() || null) : null,
+        affiliate_url_global: !isNg ? (document.getElementById("p-link-global").value.trim() || null) : null
+      };
 
-function filterStore() {
-  renderStore();
-}
+      const requiredLink = isNg ? payload.affiliate_url_ng : payload.affiliate_url_global;
+      if (!requiredLink) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = isNg
+          ? "Please paste the African Things affiliate link."
+          : "Please paste the Amazon affiliate link.";
+        return;
+      }
 
-function openModal(id) { document.getElementById(id).style.display = "flex"; }
-function closeModal(id) { document.getElementById(id).style.display = "none"; }
+      msg.style.color = "#072617";
+      msg.textContent = "Saving...";
 
-function openStorefyAdmin() {
-  if (!currentUser || currentUser.id !== ADMIN_UID) {
-    alert("Owner login required to open Storefy.");
-    openModal("account-modal");
-    return;
-  }
-  openModal("storefy-modal");
-}
+      const { error } = await sb.from("store_products").insert([payload]);
+      if (error) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = error.message;
+        return;
+      }
 
-async function saveProduct(e) {
-  e.preventDefault();
-  if (!currentUser || currentUser.id !== ADMIN_UID) return;
+      document.getElementById("storefy-form").reset();
+      activeRegion = region;
+      document.querySelectorAll(".region-tab").forEach((b) => {
+        b.classList.toggle("active", b.dataset.region === region);
+      });
+      closeModal("storefy-modal");
+      await loadProducts();
+    });
 
-  const payload = {
-    title: document.getElementById("p-title").value.trim(),
-    category: document.getElementById("p-category").value,
-    price_ng: document.getElementById("p-price-ng").value.trim() || null,
-    price_global: document.getElementById("p-price-global").value.trim() || null,
-    image_url: document.getElementById("p-image").value.trim() || "logo.png",
-    affiliate_url_ng: document.getElementById("p-link-ng").value.trim() || null,
-    affiliate_url_global: document.getElementById("p-link-global").value.trim() || null,
-    badge: document.getElementById("p-badge").value.trim() || null,
-    region: document.getElementById("p-region").value
-  };
+    async function deleteProduct(id) {
+      if (!confirm("Delete this product from Mr. C Online Store?")) return;
+      const { error } = await sb.from("store_products").delete().eq("id", id);
+      if (error) {
+        alert("Delete failed: " + error.message);
+        return;
+      }
+      await loadProducts();
+    }
 
-  const { error } = await sb.from("store_products").insert(payload);
-  if (error) {
-    alert("Error saving: " + error.message);
-  } else {
-    document.getElementById("storefy-form").reset();
-    closeModal("storefy-modal");
-    await loadProducts();
-  }
-}
+    // Event Listeners
+    document.querySelectorAll(".region-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".region-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRegion = btn.dataset.region;
+        renderStore();
+      });
+    });
 
-async function deleteProduct(id) {
-  if (!currentUser || currentUser.id !== ADMIN_UID) return;
-  if (!confirm("Delete this product from the store?")) return;
+    document.querySelectorAll(".cat-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderStore();
+      });
+    });
 
-  const { error } = await sb.from("store_products").delete().eq("id", id);
-  if (error) {
-    alert("Error deleting: " + error.message);
-  } else {
-    await loadProducts();
-  }
-}
+    document.getElementById("store-search").addEventListener("input", renderStore);
 
-async function loginOwner() {
-  const email = document.getElementById("login-email").value.trim();
-  const pass = document.getElementById("login-pass").value;
-  const { data, error } = await sb.auth.signInWithPassword({ email, password: pass });
-  if (error) {
-    alert(error.message);
-  } else {
-    currentUser = data?.session?.user || null;
-    closeModal("account-modal");
-    syncUserUI();
-    renderStore();
-  }
-}
-
-function syncUserUI() {
-  const isOwner = currentUser && currentUser.id === ADMIN_UID;
-  document.getElementById("floating-admin").style.display = isOwner ? "block" : "none";
-  document.getElementById("storefy-btn").style.display = isOwner ? "block" : "none";
-  document.getElementById("greeting-text").textContent = currentUser ? (currentUser.user_metadata?.full_name || currentUser.email.split("@")[0]) : "Guest";
-  document.getElementById("owner-header-badge").innerHTML = isOwner ? `<span class="owner-badge">✓ Owner</span>` : "";
-  document.getElementById("header-login-btn").textContent = currentUser ? "Sign Out" : "Sign In";
-}
-
-function openAccountModal() {
-  if (currentUser) {
-    sb.auth.signOut();
-    currentUser = null;
-    syncUserUI();
-    renderStore();
-  } else {
-    openModal("account-modal");
-  }
-}
-
-window.addEventListener("click", e => {
-  if (e.target.classList.contains("modal-overlay")) e.target.style.display = "none";
-});
-
-// Initialization
-(async function initStore() {
-  try {
-    const { data } = await sb.auth.getSession();
-    currentUser = data?.session?.user || null;
-  } catch (_) { currentUser = null; }
-  syncUserUI();
-  await loadProducts();
-})();
-</script>
+    // Init
+    (async () => {
+      const { data } = await sb.auth.getUser();
+      currentUser = data?.user || null;
+      updateAuthUI();
+      await loadProducts();
+    })();
+  </script>
 </body>
 </html>
