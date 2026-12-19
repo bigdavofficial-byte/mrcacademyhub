@@ -486,11 +486,11 @@
 
     <!-- Side-by-Side Store Tabs -->
     <div class="region-tabs">
-      <button class="region-tab active" data-region="nigeria">
+      <button type="button" class="region-tab active" data-region="nigeria">
         <span class="tab-title">African Things 🇳🇬</span>
         <span class="tab-sub">Nigeria &amp; Local Delivery</span>
       </button>
-      <button class="region-tab" data-region="abroad">
+      <button type="button" class="region-tab" data-region="abroad">
         <span class="tab-title">Amazon 🌍</span>
         <span class="tab-sub">International &amp; Abroad Delivery</span>
       </button>
@@ -503,13 +503,13 @@
 
     <!-- Category Pills -->
     <div class="categories">
-      <button class="cat-pill active" data-cat="all">All Items</button>
-      <button class="cat-pill" data-cat="Bags">Bags</button>
-      <button class="cat-pill" data-cat="Laptops & Tech">Laptops &amp; Tech</button>
-      <button class="cat-pill" data-cat="Perfumes">Perfumes</button>
-      <button class="cat-pill" data-cat="Skincare">Skincare</button>
-      <button class="cat-pill" data-cat="Study Packs">Study Packs</button>
-      <button class="cat-pill" data-cat="Accessories">Accessories</button>
+      <button type="button" class="cat-pill active" data-cat="all">All Items</button>
+      <button type="button" class="cat-pill" data-cat="Bags">Bags</button>
+      <button type="button" class="cat-pill" data-cat="Laptops & Tech">Laptops &amp; Tech</button>
+      <button type="button" class="cat-pill" data-cat="Perfumes">Perfumes</button>
+      <button type="button" class="cat-pill" data-cat="Skincare">Skincare</button>
+      <button type="button" class="cat-pill" data-cat="Study Packs">Study Packs</button>
+      <button type="button" class="cat-pill" data-cat="Accessories">Accessories</button>
     </div>
 
     <!-- Product Grid -->
@@ -541,7 +541,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <h2>Owner / Member Sign In</h2>
-        <button class="close-btn" onclick="closeModal('auth-modal')">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('auth-modal')">×</button>
       </div>
       <form id="auth-form">
         <div class="field">
@@ -563,7 +563,7 @@
     <div class="modal-box">
       <div class="modal-header">
         <h2>Storefy Product Manager</h2>
-        <button class="close-btn" onclick="closeModal('storefy-modal')">×</button>
+        <button type="button" class="close-btn" onclick="closeModal('storefy-modal')">×</button>
       </div>
       <form id="storefy-form">
         <div class="field">
@@ -630,7 +630,7 @@
   <script>
     const SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
-    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";[span_3](start_span)[span_3](end_span)
+    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
 
     let sb = null;
     try {
@@ -734,7 +734,7 @@
                 : ""
               }
               <div class="admin-card-controls" style="display: ${isAdmin ? "flex" : "none"}">
-                <button class="admin-del-btn" onclick="deleteProduct('${p.id}')">Delete Item</button>
+                <button type="button" class="admin-del-btn" onclick="deleteProduct('${p.id}')">Delete Item</button>
               </div>
             </div>
           </div>
