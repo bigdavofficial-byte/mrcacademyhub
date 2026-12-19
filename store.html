@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mr. C Online Store</title>
+  <meta
+    name="description"
+    content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
+  />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -357,6 +361,8 @@
       z-index: 40;
     }
     .nav-item {
+      background: none;
+      border: none;
       color: #d8e6dd;
       text-decoration: none;
       font-size: 11px;
@@ -367,6 +373,7 @@
       justify-content: center;
       gap: 3px;
       padding: 2px;
+      cursor: pointer;
     }
     .nav-item svg {
       width: 19px;
@@ -410,7 +417,7 @@
       align-items: center;
       margin-bottom: 12px;
     }
-    .modal-header h2 { font-size: 16px; color: var(--green); }
+    .modal-header h2, .modal-header h3 { font-size: 16px; color: var(--green); }
     .close-btn {
       border: none;
       background: #eee;
@@ -452,6 +459,23 @@
       font-size: 12px;
       font-weight: 700;
       text-align: center;
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .signed-in-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
   </style>
 </head>
@@ -530,11 +554,75 @@
       <svg viewBox="0 0 24 24"><path d="M6 7h12l1 13H5L6 7z" /><path d="M9 7a3 3 0 0 1 6 0" /></svg>
       <span>Mr. C Store</span>
     </a>
-    <a href="account.html" class="nav-item">
+    <button type="button" class="nav-item" onclick="openAccountModal()">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 20a8 8 0 0 1 16 0" /></svg>
       <span>Account</span>
-    </a>
+    </button>
   </nav>
+
+  <!-- Account Modal (Matches Home Page) -->
+  <div id="account-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>Account</h3>
+        <button type="button" class="close-btn" onclick="closeModal('account-modal')">×</button>
+      </div>
+      <div id="auth-error" class="status-msg" style="color:#B91C1C;margin-bottom:8px;"></div>
+
+      <div id="signed-in-profile" style="display:none;">
+        <div class="signed-in-banner">
+          <div>
+            <div id="profile-display-name" style="font-size:14px;font-weight:800;"></div>
+            <div id="profile-display-meta" style="font-size:11px;color:var(--muted);margin-top:2px;"></div>
+          </div>
+          <button type="button" class="btn-header btn-auth" style="color:var(--text);border-color:var(--border);" onclick="signOutAccount()">Log Out</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);">You are signed in. Browsing and buying summaries never require login.</p>
+      </div>
+
+      <div id="auth-forms-wrap">
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+          Sign in or create an account to manage your profile. Browsing and buying summaries work without signing in.
+        </p>
+        <div class="auth-tabs">
+          <button type="button" id="tab-signin" class="cat-pill active" onclick="switchAuthTab('signin')">Sign In</button>
+          <button type="button" id="tab-signup" class="cat-pill" onclick="switchAuthTab('signup')">Create Account</button>
+        </div>
+
+        <div id="signin-form">
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" placeholder="Your password" />
+          </div>
+          <button type="button" class="submit-btn" onclick="submitSignIn()">Sign In</button>
+        </div>
+
+        <div id="signup-form" style="display:none;">
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input type="text" id="reg-name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input type="email" id="reg-email" placeholder="name@example.com" />
+          </div>
+          <div class="field">
+            <label for="reg-dept">Department / Level (Optional)</label>
+            <input type="text" id="reg-dept" placeholder="e.g. Mass Comm • 300L" />
+          </div>
+          <div class="field">
+            <label for="reg-pass">Password</label>
+            <input type="password" id="reg-pass" placeholder="Create a password" />
+          </div>
+          <button type="button" class="submit-btn" onclick="submitCreateAccount()">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Sign In Modal -->
   <div id="auth-modal" class="modal-backdrop">
@@ -665,11 +753,87 @@
       document.getElementById("link-global-wrap").style.display = isNg ? "none" : "block";
     }
 
+    function switchAuthTab(mode) {
+      const isSignIn = mode === "signin";
+      document.getElementById("signin-form").style.display = isSignIn ? "block" : "none";
+      document.getElementById("signup-form").style.display = isSignIn ? "none" : "block";
+      document.getElementById("tab-signin").classList.toggle("active", isSignIn);
+      document.getElementById("tab-signup").classList.toggle("active", !isSignIn);
+      const err = document.getElementById("auth-error");
+      err.style.color = "#B91C1C";
+      err.textContent = "";
+    }
+
+    function syncAccountModalUI() {
+      const signedIn = Boolean(currentUser);
+      document.getElementById("signed-in-profile").style.display = signedIn ? "block" : "none";
+      document.getElementById("auth-forms-wrap").style.display = signedIn ? "none" : "block";
+      if (signedIn) {
+        const meta = currentUser.user_metadata || {};
+        document.getElementById("profile-display-name").textContent = meta.full_name || currentUser.email || "Member";
+        document.getElementById("profile-display-meta").textContent = meta.dept || currentUser.email || "";
+      }
+    }
+
+    function openAccountModal() {
+      syncAccountModalUI();
+      const err = document.getElementById("auth-error");
+      err.style.color = "#B91C1C";
+      err.textContent = "";
+      openModal("account-modal");
+    }
+
+    async function submitSignIn() {
+      const errEl = document.getElementById("auth-error");
+      errEl.style.color = "#B91C1C";
+      if (!sb) { errEl.textContent = "Supabase client failed to initialize."; return; }
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-pass").value;
+      if (!email || !password) { errEl.textContent = "Enter email and password."; return; }
+      errEl.textContent = "Signing in...";
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { errEl.textContent = error.message; return; }
+      currentUser = data.user;
+      updateAuthUI();
+      closeModal("account-modal");
+    }
+
+    async function submitCreateAccount() {
+      const errEl = document.getElementById("auth-error");
+      errEl.style.color = "#B91C1C";
+      if (!sb) { errEl.textContent = "Supabase client failed to initialize."; return; }
+      const full_name = document.getElementById("reg-name").value.trim();
+      const email = document.getElementById("reg-email").value.trim();
+      const dept = document.getElementById("reg-dept").value.trim();
+      const password = document.getElementById("reg-pass").value;
+      if (!email || !password) { errEl.textContent = "Email and password are required."; return; }
+      errEl.textContent = "Creating account...";
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { full_name, dept } }
+      });
+      if (error) { errEl.textContent = error.message; return; }
+      currentUser = data.user || null;
+      updateAuthUI();
+      errEl.style.color = "#072617";
+      errEl.textContent = data.session ? "Account created." : "Check your email to confirm your account.";
+    }
+
+    async function signOutAccount() {
+      if (currentUser && sb) {
+        await sb.auth.signOut();
+        currentUser = null;
+        updateAuthUI();
+      }
+    }
+
     function updateAuthUI() {
       const isAdmin = Boolean(currentUser && currentUser.id === ADMIN_UID);
       document.getElementById("owner-badge").style.display = isAdmin ? "inline-block" : "none";
       document.getElementById("open-admin-btn").style.display = isAdmin ? "inline-block" : "none";
       document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Sign In";
+      syncAccountModalUI();
       renderStore();
     }
 
@@ -793,7 +957,7 @@
         currentUser = null;
         updateAuthUI();
       } else {
-        openModal("auth-modal");
+        openAccountModal();
       }
     });
 
