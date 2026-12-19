@@ -459,7 +459,7 @@
   </header>
 
   <main class="container">
-    <!-- Hero Banner (Option 2) -->
+    <!-- Hero Banner -->
     <section class="hero-banner">
       <h1>Mr. C Online Store</h1>
       <p>Handpicked essentials delivered straight to your door in less than 24 hours. Reliable local and global shipping—shop smart on Mr. C Store.</p>
@@ -603,86 +603,24 @@
     // Replace these with your existing Supabase project credentials
     const SUPABASE_URL = "YOUR_SUPABASE_URL";
     const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
-    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
+    const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";[span_0](start_span)[span_0](end_span)
 
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let sb = null;
+    try {
+      if (window.supabase && SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.length > 20) {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (err) {
+      console.error("Supabase init failed:", err);
+    }
 
     let currentUser = null;
     let productsList = [];
-    let activeRegion = "nigeria"; // Default to African Things
+    let activeRegion = "nigeria";
     let activeCategory = "all";
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function syncAdminFormChannel() {
-      const ch = document.getElementById("p-region").value;
-      const isNg = ch === "nigeria";
-      document.getElementById("price-ng-wrap").style.display = isNg ? "block" : "none";
-      document.getElementById("link-ng-wrap").style.display = isNg ? "block" : "none";
-      document.getElementById("price-global-wrap").style.display = isNg ? "none" : "block";
-      document.getElementById("link-global-wrap").style.display = isNg ? "none" : "block";
-    }
-    document.getElementById("p-region").addEventListener("change", syncAdminFormChannel);
-
-    function updateAuthUI() {
-      const isAdmin = currentUser && currentUser.id === ADMIN_UID;
-      document.getElementById("owner-badge").style.display = isAdmin ? "inline-block" : "none";
-      document.getElementById("open-admin-btn").style.display = isAdmin ? "inline-block" : "none";
-      document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Sign In";
-      renderStore();
-    }
-
-    document.getElementById("auth-btn").addEventListener("click", async () => {
-      if (currentUser) {
-        await sb.auth.signOut();
-        currentUser = null;
-        updateAuthUI();
-      } else {
-        openModal("auth-modal");
-      }
-    });
-
-    document.getElementById("open-admin-btn").addEventListener("click", () => {
-      document.getElementById("p-region").value = activeRegion;
-      syncAdminFormChannel();
-      document.getElementById("storefy-msg").textContent = "";
-      openModal("storefy-modal");
-    });
-
-    document.getElementById("auth-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("auth-email").value.trim();
-      const password = document.getElementById("auth-password").value;
-      const msg = document.getElementById("auth-msg");
-      msg.textContent = "Signing in...";
-
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        msg.style.color = "#B91C1C";
-        msg.textContent = error.message;
-        return;
-      }
-      currentUser = data.user;
-      msg.textContent = "";
-      closeModal("auth-modal");
-      updateAuthUI();
-    });
-
-    async function loadProducts() {
-      const { data, error } = await sb
-        .from("store_products")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        console.error("Failed to load products:", error);
-        productsList = [];
-      } else {
-        productsList = data || [];
-      }
-      renderStore();
-    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -692,19 +630,32 @@
         .replace(/"/g, "&quot;");
     }
 
+    function syncAdminFormChannel() {
+      const isNg = document.getElementById("p-region").value === "nigeria";
+      document.getElementById("price-ng-wrap").style.display = isNg ? "block" : "none";
+      document.getElementById("link-ng-wrap").style.display = isNg ? "block" : "none";
+      document.getElementById("price-global-wrap").style.display = isNg ? "none" : "block";
+      document.getElementById("link-global-wrap").style.display = isNg ? "none" : "block";
+    }
+
+    function updateAuthUI() {
+      const isAdmin = Boolean(currentUser && currentUser.id === ADMIN_UID);
+      document.getElementById("owner-badge").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("open-admin-btn").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Sign In";
+      renderStore();
+    }
+
     function renderStore() {
       const grid = document.getElementById("products-grid");
       const note = document.getElementById("delivery-note");
       const query = document.getElementById("store-search").value.toLowerCase().trim();
-      const isAdmin = currentUser && currentUser.id === ADMIN_UID;
+      const isAdmin = Boolean(currentUser && currentUser.id === ADMIN_UID);
 
-      if (activeRegion === "nigeria") {
-        note.innerHTML = `📍 <strong>Delivery Zone:</strong> Showing products delivered within <strong>Nigeria</strong> via African Things / Local partners.`;
-      } else {
-        note.innerHTML = `🌍 <strong>Delivery Zone:</strong> Showing products available for <strong>International / Abroad Delivery</strong> via Amazon.`;
-      }
+      note.innerHTML = activeRegion === "nigeria"
+        ? `📍 <strong>Delivery Zone:</strong> Showing products delivered within <strong>Nigeria</strong> via African Things / Local partners.`
+        : `🌍 <strong>Delivery Zone:</strong> Showing products available for <strong>International / Abroad Delivery</strong> via Amazon.`;
 
-      // Strict tab isolation: only items saved to the active region appear here
       const filtered = productsList.filter((p) => {
         const matchesRegion = p.region === activeRegion;
         const matchesCat = activeCategory === "all" || p.category === activeCategory;
@@ -764,55 +715,22 @@
       }).join("");
     }
 
-    // Save Product
-    document.getElementById("storefy-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("storefy-msg");
-      const region = document.getElementById("p-region").value;
-      const isNg = region === "nigeria";
-
-      const payload = {
-        title: document.getElementById("p-title").value.trim(),
-        category: document.getElementById("p-category").value,
-        badge: document.getElementById("p-badge").value.trim() || null,
-        region,
-        price_ng: isNg ? (document.getElementById("p-price-ng").value.trim() || null) : null,
-        price_global: !isNg ? (document.getElementById("p-price-global").value.trim() || null) : null,
-        image_url: document.getElementById("p-image").value.trim() || null,
-        affiliate_url_ng: isNg ? (document.getElementById("p-link-ng").value.trim() || null) : null,
-        affiliate_url_global: !isNg ? (document.getElementById("p-link-global").value.trim() || null) : null
-      };
-
-      const requiredLink = isNg ? payload.affiliate_url_ng : payload.affiliate_url_global;
-      if (!requiredLink) {
-        msg.style.color = "#B91C1C";
-        msg.textContent = isNg
-          ? "Please paste the African Things affiliate link."
-          : "Please paste the Amazon affiliate link.";
+    async function loadProducts() {
+      if (!sb) {
+        productsList = [];
+        renderStore();
         return;
       }
-
-      msg.style.color = "#072617";
-      msg.textContent = "Saving...";
-
-      const { error } = await sb.from("store_products").insert([payload]);
-      if (error) {
-        msg.style.color = "#B91C1C";
-        msg.textContent = error.message;
-        return;
-      }
-
-      document.getElementById("storefy-form").reset();
-      activeRegion = region;
-      document.querySelectorAll(".region-tab").forEach((b) => {
-        b.classList.toggle("active", b.dataset.region === region);
-      });
-      closeModal("storefy-modal");
-      await loadProducts();
-    });
+      const { data, error } = await sb
+        .from("store_products")
+        .select("*")
+        .order("created_at", { ascending: false });
+      productsList = error ? [] : (data || []);
+      renderStore();
+    }
 
     async function deleteProduct(id) {
-      if (!confirm("Delete this product from Mr. C Online Store?")) return;
+      if (!sb || !confirm("Delete this product from Mr. C Online Store?")) return;
       const { error } = await sb.from("store_products").delete().eq("id", id);
       if (error) {
         alert("Delete failed: " + error.message);
@@ -821,7 +739,6 @@
       await loadProducts();
     }
 
-    // Event Listeners
     document.querySelectorAll(".region-tab").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".region-tab").forEach((b) => b.classList.remove("active"));
@@ -841,9 +758,94 @@
     });
 
     document.getElementById("store-search").addEventListener("input", renderStore);
+    document.getElementById("p-region").addEventListener("change", syncAdminFormChannel);
 
-    // Init
+    document.getElementById("auth-btn").addEventListener("click", async () => {
+      if (currentUser && sb) {
+        await sb.auth.signOut();
+        currentUser = null;
+        updateAuthUI();
+      } else {
+        openModal("auth-modal");
+      }
+    });
+
+    document.getElementById("open-admin-btn").addEventListener("click", () => {
+      document.getElementById("p-region").value = activeRegion;
+      syncAdminFormChannel();
+      document.getElementById("storefy-msg").textContent = "";
+      openModal("storefy-modal");
+    });
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("auth-msg");
+      if (!sb) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = "Supabase URL/Key not configured.";
+        return;
+      }
+      msg.textContent = "Signing in...";
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: document.getElementById("auth-email").value.trim(),
+        password: document.getElementById("auth-password").value
+      });
+      if (error) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = error.message;
+        return;
+      }
+      currentUser = data.user;
+      msg.textContent = "";
+      closeModal("auth-modal");
+      updateAuthUI();
+    });
+
+    document.getElementById("storefy-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("storefy-msg");
+      if (!sb) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = "Supabase URL/Key not configured.";
+        return;
+      }
+      const region = document.getElementById("p-region").value;
+      const isNg = region === "nigeria";
+      const payload = {
+        title: document.getElementById("p-title").value.trim(),
+        category: document.getElementById("p-category").value,
+        badge: document.getElementById("p-badge").value.trim() || null,
+        region,
+        price_ng: isNg ? (document.getElementById("p-price-ng").value.trim() || null) : null,
+        price_global: !isNg ? (document.getElementById("p-price-global").value.trim() || null) : null,
+        image_url: document.getElementById("p-image").value.trim() || null,
+        affiliate_url_ng: isNg ? (document.getElementById("p-link-ng").value.trim() || null) : null,
+        affiliate_url_global: !isNg ? (document.getElementById("p-link-global").value.trim() || null) : null
+      };
+      const requiredLink = isNg ? payload.affiliate_url_ng : payload.affiliate_url_global;
+      if (!requiredLink) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = isNg ? "Please paste the African Things affiliate link." : "Please paste the Amazon affiliate link.";
+        return;
+      }
+      msg.style.color = "#072617";
+      msg.textContent = "Saving...";
+      const { error } = await sb.from("store_products").insert([payload]);
+      if (error) {
+        msg.style.color = "#B91C1C";
+        msg.textContent = error.message;
+        return;
+      }
+      document.getElementById("storefy-form").reset();
+      activeRegion = region;
+      document.querySelectorAll(".region-tab").forEach((b) => b.classList.toggle("active", b.dataset.region === region));
+      closeModal("storefy-modal");
+      await loadProducts();
+    });
+
+    renderStore();
     (async () => {
+      if (!sb) return;
       const { data } = await sb.auth.getUser();
       currentUser = data?.user || null;
       updateAuthUI();
