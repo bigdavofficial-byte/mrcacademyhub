@@ -39,22 +39,23 @@
       z-index: 50;
       background: var(--green-dark);
       color: #fff;
-      padding: 12px 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       border-bottom: 2px solid var(--gold);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     }
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
-      cursor: pointer;
+      gap: 9px;
+      min-width: 0;
     }
     .logo-circle {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       background: var(--green);
@@ -64,7 +65,7 @@
       overflow: hidden;
       font-weight: 800;
       color: var(--gold);
-      font-size: 13px;
+      font-size: 12px;
       flex-shrink: 0;
     }
     .logo-circle img {
@@ -72,41 +73,53 @@
       height: 100%;
       object-fit: cover;
     }
-    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.1; letter-spacing: -0.2px; }
-    .brand-sub { font-size: 10.5px; color: var(--gold); font-weight: 600; margin-top: 2px; }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub { font-size: 10px; color: var(--gold); font-weight: 600; margin-top: 2px; }
     .owner-pill {
       display: none;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       background: rgba(212, 175, 55, 0.2);
       color: var(--gold);
       border: 1px solid var(--gold);
-      padding: 2px 7px;
+      padding: 1px 6px;
       border-radius: 999px;
-      margin-left: 6px;
+      margin-left: 5px;
     }
-    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .btn-header {
       border: none;
       border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 11.5px;
+      padding: 7px 10px;
+      font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
+      white-space: nowrap;
     }
     .btn-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  text-decoration: none;
-  background: transparent;
-  color: var(--gold);
-  border: 1px solid rgba(212, 175, 55, 0.55);
-}
-.btn-home:hover {
-  background: rgba(212, 175, 55, 0.14);
-}
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      text-decoration: none;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+    }
+    .btn-home:hover { background: rgba(212, 175, 55, 0.14); }
     .btn-admin {
       background: var(--gold);
       color: var(--green-dark);
@@ -153,9 +166,7 @@
       max-width: 580px;
       margin: 0 auto;
     }
-    .hero-cta-row {
-      margin-top: 6px;
-    }
+    .hero-cta-row { margin-top: 6px; }
     .hero-link-btn {
       display: inline-block;
       background: var(--jumia-orange);
@@ -320,7 +331,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      opacity: 0.8;
+      opacity: 0.85;
     }
     .prod-cat {
       font-size: 10px;
@@ -342,13 +353,6 @@
       overflow: hidden;
       min-height: 32px;
     }
-    .prod-rating {
-      font-size: 11px;
-      color: #F68B1E;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .prod-rating span { color: var(--muted); font-weight: 500; }
     .price-row {
       display: flex;
       align-items: baseline;
@@ -475,6 +479,11 @@
       margin-bottom: 4px;
       color: var(--text);
     }
+    .field-hint {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
     .field input, .field select {
       width: 100%;
       padding: 9px 11px;
@@ -484,6 +493,16 @@
       outline: none;
     }
     .field input:focus, .field select:focus { border-color: var(--green); }
+    .preview-box {
+      display: none;
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 6px;
+      border: 1px solid var(--border);
+      background: #F4F2EB;
+    }
     .submit-btn {
       width: 100%;
       background: var(--green);
@@ -524,17 +543,15 @@
         <img src="logo.png" alt="MC" onerror="this.remove(); this.parentElement.textContent='MC';" />
       </div>
       <div>
-        <div class="brand-title">Mr. C Online Store<span id="owner-badge" class="owner-pill">✓ Admin</span></div>
+        <div class="brand-title">Mr. C Store<span id="owner-badge" class="owner-pill">✓ Admin</span></div>
         <div class="brand-sub">Verified Jumia Nigeria Picks</div>
       </div>
     </div>
     <div class="header-actions">
-          <div class="header-actions">
       <a href="index.html" class="btn-header btn-home" aria-label="Back to Home Page">← Home</a>
-      <button id="open-admin-btn" class="btn-header btn-admin">+ Add Product</button>
-      <button id="auth-btn" class="btn-header btn-auth">Admin Login</button>
+      <button id="open-admin-btn" class="btn-header btn-admin">+ Add</button>
+      <button id="auth-btn" class="btn-header btn-auth">Admin</button>
     </div>
-      
   </header>
 
   <main class="container">
@@ -614,7 +631,7 @@
 
         <div class="field">
           <label for="p-title">Product Title *</label>
-          <input id="p-title" type="text" required placeholder="e.g., Unisex Canvas Shoulder Chest Bag" />
+          <input id="p-title" type="text" required placeholder="e.g., Stylish Glossy Leather Handbag - Black" />
         </div>
 
         <div class="field-row">
@@ -631,29 +648,38 @@
           </div>
           <div class="field">
             <label for="p-badge">Top Badge (Optional)</label>
-            <input id="p-badge" type="text" placeholder="e.g., Top Pick, -50%" />
+            <input id="p-badge" type="text" placeholder="e.g., Top Pick, Hot Deal" />
           </div>
         </div>
 
         <div class="field-row">
           <div class="field">
             <label for="p-price">Price (₦) (Optional)</label>
-            <input id="p-price" type="text" placeholder="e.g., ₦9,300" />
+            <input id="p-price" type="text" placeholder="e.g., ₦21,734" />
           </div>
           <div class="field">
             <label for="p-old-price">Old Price (Optional)</label>
-            <input id="p-old-price" type="text" placeholder="e.g., ₦19,200" />
+            <input id="p-old-price" type="text" placeholder="e.g., ₦34,120" />
           </div>
         </div>
 
         <div class="field">
-          <label for="p-image">Product Image URL (Direct https:// link)</label>
-          <input id="p-image" type="url" placeholder="https://ng.jumia.is/..." />
+          <label for="p-image">Product Image URL (Optional)</label>
+          <input id="p-image" type="url" placeholder="https://... (direct .jpg/.png/.webp link)" />
+          <div class="field-hint">Preview shows below if the link is a direct photo. Leave blank to skip.</div>
+          <img id="p-image-preview" class="preview-box" alt="Preview" />
         </div>
 
         <div class="field">
-          <label for="p-link">Jumia Affiliate Link *</label>
-          <input id="p-link" type="url" required placeholder="https://jmia.io/..." />
+          <label for="p-file">Or Upload Photo From Phone/PC (Optional)</label>
+          <input id="p-file" type="file" accept="image/*" />
+          <div class="field-hint">Uses your public Supabase bucket named <strong>store-images</strong>.</div>
+        </div>
+
+        <div class="field">
+          <label for="p-link">Jumia Affiliate Link (Optional — defaults to general link)</label>
+          <input id="p-link" type="url" placeholder="https://jmia.io/..." />
+          <div class="field-hint">Leave blank to use your general Jumia link automatically.</div>
         </div>
 
         <button type="submit" id="save-product-btn" class="submit-btn">Save Product to Store</button>
@@ -666,9 +692,10 @@
     const SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
     const ADMIN_UID = "bfdcd739-6bcb-4a2d-bbe8-7e12c306a8b7";
+    const STORAGE_BUCKET = "store-images";
     const GENERAL_JUMIA_LINK = "https://jforce.jumia.com.ng/s/vjuw8GC";
 
-    // Your 5 verified live affiliate links pre-loaded as default catalog items
+    // Pre-loaded starter cards shown ONLY while Supabase store_products has 0 rows
     const DEFAULT_AFFILIATE_ITEMS = [
       {
         id: "default-laptops",
@@ -746,10 +773,9 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Parse optional old price if stored as "₦9,300|₦19,200"
     function parsePricePair(rawPrice) {
       if (!rawPrice) return { current: "", old: "", discount: "" };
-      const parts = String(rawPrice).split("|").map(s => s.trim());
+      const parts = String(rawPrice).split("|").map((s) => s.trim());
       const current = parts[0] || "";
       const old = parts[1] || "";
       let discount = "";
@@ -769,8 +795,20 @@
       const admin = isAdminUser();
       document.getElementById("owner-badge").style.display = admin ? "inline-block" : "none";
       document.getElementById("open-admin-btn").style.display = admin ? "inline-block" : "none";
-      document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Admin Login";
+      document.getElementById("auth-btn").textContent = currentUser ? "Sign Out" : "Admin";
       renderStore();
+    }
+
+    function updateImagePreview(url) {
+      const img = document.getElementById("p-image-preview");
+      const clean = String(url || "").trim();
+      if (/^https?:\/\//i.test(clean)) {
+        img.src = clean;
+        img.style.display = "block";
+        img.onerror = () => { img.style.display = "none"; };
+      } else {
+        img.style.display = "none";
+      }
     }
 
     function renderStore() {
@@ -778,7 +816,6 @@
       const query = document.getElementById("store-search").value.toLowerCase().trim();
       const admin = isAdminUser();
 
-      // Show Supabase products + fallback defaults if none added yet
       const sourceList = dbProducts.length > 0 ? dbProducts : DEFAULT_AFFILIATE_ITEMS;
 
       const filtered = sourceList.filter((p) => {
@@ -807,8 +844,8 @@
       }
 
       grid.innerHTML = filtered.map((p) => {
-        const hasImg = Boolean(p.image_url && p.image_url.trim().startsWith("https://"));
-        const buyLink = (p.affiliate_url_ng && p.affiliate_url_ng.trim().startsWith("https://"))
+        const hasImg = Boolean(p.image_url && /^https?:\/\//i.test(p.image_url.trim()));
+        const buyLink = (p.affiliate_url_ng && /^https?:\/\//i.test(p.affiliate_url_ng.trim()))
           ? p.affiliate_url_ng.trim()
           : GENERAL_JUMIA_LINK;
         const { current, old, discount } = parsePricePair(p.price_ng);
@@ -870,6 +907,7 @@
       document.getElementById("admin-modal-title").textContent = "Add Jumia Product";
       document.getElementById("save-product-btn").textContent = "Save Product to Store";
       document.getElementById("admin-msg").textContent = "";
+      updateImagePreview("");
       openModal("admin-modal");
     }
 
@@ -884,10 +922,12 @@
       document.getElementById("p-price").value = current;
       document.getElementById("p-old-price").value = old;
       document.getElementById("p-image").value = p.image_url || "";
+      document.getElementById("p-file").value = "";
       document.getElementById("p-link").value = p.affiliate_url_ng || "";
       document.getElementById("admin-modal-title").textContent = "Edit Jumia Product";
       document.getElementById("save-product-btn").textContent = "Update Product";
       document.getElementById("admin-msg").textContent = "";
+      updateImagePreview(p.image_url || "");
       openModal("admin-modal");
     }
 
@@ -913,6 +953,15 @@
 
     document.getElementById("store-search").addEventListener("input", renderStore);
     document.getElementById("open-admin-btn").addEventListener("click", openAddProduct);
+    document.getElementById("p-image").addEventListener("input", (e) => updateImagePreview(e.target.value));
+
+    document.getElementById("p-file").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById("p-image-preview");
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+    });
 
     document.getElementById("auth-btn").addEventListener("click", async () => {
       if (currentUser && sb) {
@@ -966,10 +1015,30 @@
         ? (priceOld ? `${priceCurr}|${priceOld}` : priceCurr)
         : null;
 
-      const affiliateUrl = document.getElementById("p-link").value.trim();
-      if (!affiliateUrl.startsWith("https://")) {
+      let imageUrl = document.getElementById("p-image").value.trim() || null;
+      const fileInput = document.getElementById("p-file");
+      if (fileInput && fileInput.files[0]) {
+        msg.style.color = "#0B3B24";
+        msg.textContent = "Uploading photo...";
+        const file = fileInput.files[0];
+        const path = `products/${Date.now()}-${file.name.replace(/\s+/g, "-")}`;
+        const { error: upErr } = await sb.storage
+          .from(STORAGE_BUCKET)
+          .upload(path, file, { upsert: true });
+        if (upErr) {
+          msg.style.color = "#DC2626";
+          msg.textContent = "Photo upload failed: " + upErr.message + " (save without photo or use a direct URL).";
+          return;
+        }
+        const { data: pub } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+        imageUrl = pub.publicUrl;
+      }
+
+      const rawLink = document.getElementById("p-link").value.trim();
+      const affiliateUrl = rawLink || GENERAL_JUMIA_LINK;
+      if (!/^https?:\/\//i.test(affiliateUrl)) {
         msg.style.color = "#DC2626";
-        msg.textContent = "Please enter a valid https:// Jumia affiliate link.";
+        msg.textContent = "Affiliate link must start with https://";
         return;
       }
 
@@ -980,7 +1049,7 @@
         region: "nigeria",
         price_ng: combinedPrice,
         price_global: null,
-        image_url: document.getElementById("p-image").value.trim() || null,
+        image_url: imageUrl,
         affiliate_url_ng: affiliateUrl,
         affiliate_url_global: null
       };
