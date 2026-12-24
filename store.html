@@ -95,6 +95,18 @@
       cursor: pointer;
       transition: 0.2s;
     }
+    .btn-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+}
+.btn-home:hover {
+  background: rgba(212, 175, 55, 0.14);
+}
     .btn-admin {
       background: var(--gold);
       color: var(--green-dark);
@@ -517,6 +529,12 @@
       </div>
     </div>
     <div class="header-actions">
+          <div class="header-actions">
+      <a href="index.html" class="btn-header btn-home" aria-label="Back to Home Page">← Home</a>
+      <button id="open-admin-btn" class="btn-header btn-admin">+ Add Product</button>
+      <button id="auth-btn" class="btn-header btn-auth">Admin Login</button>
+    </div>
+      
       <button id="open-admin-btn" class="btn-header btn-admin">+ Add Product</button>
       <button id="auth-btn" class="btn-header btn-auth">Admin Login</button>
     </div>
