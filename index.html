@@ -714,7 +714,11 @@ header {
   cursor: pointer;
 }
 
-.p-act-btn:hover, .p-act-btn.liked { color: #DC2626; }
+.p-act-btn { -webkit-tap-highlight-color: transparent; }
+.p-act-btn:focus { outline: none; }
+.p-act-btn.liked { color: #DC2626; }
+.p-act-btn.liked .heart { color: #DC2626; }
+.p-act-btn:not(.liked) .heart { color: inherit; }
 .p-act-btn.pin-btn.pinned-active { color: var(--green); }
 .p-act-btn.del-btn:hover { color: #B91C1C; }
 
@@ -1005,8 +1009,9 @@ header {
   </section>
 
   <!-- OPAY-STYLE 5x2 LIST (5 UP, 5 DOWN, NO CARDS) -->
-  <h3 class="sec-title">Quick Services</h3>
-  <section class="opay-strip" aria-label="Quick Services">
+  <h3 class="sec-title" style="margin-bottom:2px;">NOUN Student Tools</h3>
+  <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Made specifically for National Open University of Nigeria (NOUN) students.</p>
+  <section class="opay-strip" aria-label="NOUN Student Tools">
     <a href="tma.html" class="opay-item">
       <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
       <span class="opay-label">TMA</span>
@@ -1019,22 +1024,22 @@ header {
 
     <a href="summary.html" class="opay-item">
       <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
-      <span class="opay-label">Summaries</span>
+      <span class="opay-label">NOUN Summary Store</span>
     </a>
 
     <a href="past-questions.html" class="opay-item">
       <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-      <span class="opay-label">Past Qs</span>
+      <span class="opay-label">NOUN Past Questions</span>
     </a>
 
     <a href="materials.html" class="opay-item">
       <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
-      <span class="opay-label">Materials</span>
+      <span class="opay-label">NOUN Course Materials</span>
     </a>
 
     <a href="project.html" class="opay-item">
       <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-      <span class="opay-label">Projects</span>
+      <span class="opay-label">NOUN Projects</span>
     </a>
 
     <a href="resources.html" class="opay-item">
@@ -1144,10 +1149,10 @@ header {
     </div>
     <div class="menu-stack">
       <a href="tma.html" class="menu-link"><div>Book TMA Assistance<small>Fast, accurate semester TMA support</small></div><span>→</span></a>
-      <a href="summary.html" class="menu-link"><div>Buy Course Summary<small>40+ pages exam summaries (₦1,000)</small></div><span>→</span></a>
-      <a href="materials.html" class="menu-link"><div>Download NOUN Course Material<small>Free NOUN e-courseware PDFs</small></div><span>→</span></a>
-      <a href="past-questions.html" class="menu-link"><div>Download Past Questions<small>2015–2024 past exam papers (Free)</small></div><span>→</span></a>
-      <a href="project.html" class="menu-link"><div>Generate Project Topic<small>Approved department research topics</small></div><span>→</span></a>
+      <a href="summary.html" class="menu-link"><div>NOUN Summary Store<small>Exam summaries for NOUN courses (₦500 each)</small></div><span>→</span></a>
+      <a href="materials.html" class="menu-link"><div>NOUN Course Materials<small>Free NOUN e-courseware PDFs</small></div><span>→</span></a>
+      <a href="past-questions.html" class="menu-link"><div>NOUN Past Questions<small>2015–2024 NOUN past exam papers (Free)</small></div><span>→</span></a>
+      <a href="project.html" class="menu-link"><div>NOUN Projects<small>Approved NOUN department research topics</small></div><span>→</span></a>
       <a href="resources.html" class="menu-link"><div>NOUN General Portal Links<small>Student portal, eLearn &amp; resources</small></div><span>→</span></a>
     </div>
   </div>
@@ -1280,7 +1285,7 @@ header {
       <a href="store.html" class="menu-link"><div>Mr. C Store<small>Accessories, bags &amp; essentials</small></div><span>→</span></a>
       <a href="jamb-neco.html#neco" class="menu-link"><div>NECO Portal<small>Result checking portal &amp; guide</small></div><span>→</span></a>
       <a href="jamb-neco.html#jamb" class="menu-link"><div>JAMB Portal<small>CAPS, admission &amp; result links</small></div><span>→</span></a>
-      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summaries, Past Qs, Materials, Projects, Portals</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summary Store, Past Questions, Course Materials, Projects, Portals</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result Checker<small>Check result or prepare SMS / PIN</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Fee Checker<small>Direct fee checker links</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
@@ -1600,7 +1605,7 @@ function createPostElement({ id, author, category, timeText, body, url, likes = 
       <p class="post-body">${safeBody}</p>
     </div>
     <div class="post-actions">
-      <button class="p-act-btn ${likedByMe ? "liked" : ""}" onclick="toggleLike(this, '${escapeAttr(id)}', ${isSupabase})">♥ <span class="l-num">${likes}</span> Likes</button>
+      <button class="p-act-btn ${likedByMe ? "liked" : ""}" onclick="toggleLike(this, '${escapeAttr(id)}', ${isSupabase})"><span class="heart">♥</span> <span class="l-num">${likes}</span> Likes</button>
       <button class="p-act-btn" onclick="openCommentModal('${escapeAttr(id)}', 'Comments', ${isSupabase})">💬 <span class="c-num">${commentCount}</span> Comments</button>
       ${pinActionHtml}
       <button class="p-act-btn" onclick="shareItem('${escapeAttr(body.slice(0, 60))}', '${escapeAttr(url || window.location.href)}')">↗ Share</button>
@@ -1636,22 +1641,42 @@ async function deleteSupabasePost(postId) {
   await loadSupabaseFeed();
 }
 
+let likeBusy = false;
 async function toggleLike(btn, postId, isSupabase) {
-  if (!getCurrentUser()) { openAccountModal(() => loadSupabaseFeed()); return; }
-  const numEl = btn.querySelector(".l-num");
-  let val = parseInt(numEl.textContent, 10) || 0;
-  if (!isSupabase) {
-    if (btn.classList.contains("liked")) { btn.classList.remove("liked"); numEl.textContent = Math.max(0, val - 1); }
-    else { btn.classList.add("liked"); numEl.textContent = val + 1; }
+  if (!getCurrentUser()) {
+    openAccountModal(() => loadSupabaseFeed());
+    const errEl = document.getElementById("auth-error");
+    errEl.textContent = "Please sign in or create an account to like posts.";
+    errEl.style.display = "block";
     return;
   }
+  if (likeBusy) return;
+  const numEl = btn.querySelector(".l-num");
+  const val = parseInt(numEl.textContent, 10) || 0;
+  const isLiked = btn.classList.contains("liked");
+
+  if (!isSupabase) {
+    btn.classList.toggle("liked", !isLiked);
+    numEl.textContent = isLiked ? Math.max(0, val - 1) : val + 1;
+    btn.blur();
+    return;
+  }
+
+  likeBusy = true;
   const user = getCurrentUser();
-  if (likedPostIds.has(postId) || btn.classList.contains("liked")) {
-    const { error } = await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", user.id);
-    if (!error) { likedPostIds.delete(postId); btn.classList.remove("liked"); numEl.textContent = Math.max(0, val - 1); }
-  } else {
-    const { error } = await sb.from("post_likes").insert({ post_id: postId, user_id: user.id });
-    if (!error) { likedPostIds.add(postId); btn.classList.add("liked"); numEl.textContent = val + 1; }
+  try {
+    if (isLiked) {
+      const { error } = await sb.from("post_likes").delete().eq("post_id", postId).eq("user_id", user.id);
+      if (error) { alert("Could not unlike: " + error.message); }
+      else { likedPostIds.delete(postId); btn.classList.remove("liked"); numEl.textContent = Math.max(0, val - 1); }
+    } else {
+      const { error } = await sb.from("post_likes").insert({ post_id: postId, user_id: user.id });
+      if (error) { alert("Could not like: " + error.message); }
+      else { likedPostIds.add(postId); btn.classList.add("liked"); numEl.textContent = val + 1; }
+    }
+  } finally {
+    likeBusy = false;
+    btn.blur();
   }
 }
 
