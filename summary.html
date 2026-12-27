@@ -244,26 +244,6 @@ header {
   display: block;
 }
 
-.email-group {
-  margin-bottom: 14px;
-}
-
-.email-input {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  font-size: 13.5px;
-  font-weight: 600;
-  outline: none;
-  background: #FAFBF9;
-}
-
-.email-input:focus {
-  border-color: var(--green);
-  background: #FFFFFF;
-}
-
 .search-row {
   display: flex;
   gap: 8px;
@@ -737,7 +717,7 @@ header {
     </div>
     <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
     <p>
-      Enter your email and course code to check availability. Buy a single summary immediately or add multiple summaries to your cart for one combined payment.
+      Enter your course code to check live availability. Buy a single summary immediately or add multiple summaries to your cart for one combined payment.
     </p>
   </section>
 
@@ -752,17 +732,6 @@ header {
   </div>
 
   <section class="checker-card">
-    <div class="email-group">
-      <label for="studentEmailInput" class="checker-label">Your Email (for Payment Receipt)</label>
-      <input
-        type="email"
-        id="studentEmailInput"
-        class="email-input"
-        placeholder="Enter your email address"
-        required
-      >
-    </div>
-
     <label for="courseCodeInput" class="checker-label">Course Code Lookup</label>
     <form class="search-row" onsubmit="handleSearchSubmit(event)">
       <input
@@ -865,7 +834,7 @@ header {
 const SUPABASE_BASE = "https://supabase.co";
 const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
 const WHATSAPP_NUMBER = "2349046023711";
-const ADMIN_NOTIFICATION_EMAIL = "bigdavofficial@gmail.com";
+const OWNER_EMAIL = "bigdavofficial@gmail.com";
 
 const UNIT_PRICE_NAIRA = 500;
 let cart = [];
@@ -893,18 +862,6 @@ function calculatePaystackCharge(netAmountNaira) {
     totalNaira: grossAmount,
     totalKobo: grossAmount * 100
   };
-}
-
-function getValidatedEmail() {
-  const emailInput = document.getElementById("studentEmailInput");
-  const email = emailInput.value.trim();
-  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (!isValid) {
-    alert("Please enter a valid email address first so we can send your receipt.");
-    emailInput.focus();
-    return null;
-  }
-  return email;
 }
 
 function handleSearchSubmit(e) {
@@ -1035,31 +992,25 @@ function renderCart() {
 }
 
 function buySingleSummary(code, fileUrl) {
-  const email = getValidatedEmail();
-  if (!email) return;
-
   const items = [{ code, fileUrl, price: UNIT_PRICE_NAIRA }];
   const pricing = calculatePaystackCharge(UNIT_PRICE_NAIRA);
-  launchPaystack(email, items, pricing, false);
+  launchPaystack(items, pricing, false);
 }
 
 function checkoutCart() {
   if (cart.length === 0) return;
-  const email = getValidatedEmail();
-  if (!email) return;
-
   const subtotal = cart.length * UNIT_PRICE_NAIRA;
   const pricing = calculatePaystackCharge(subtotal);
-  launchPaystack(email, [...cart], pricing, true);
+  launchPaystack([...cart], pricing, true);
 }
 
-function launchPaystack(customerEmail, items, pricing, isFromCart) {
+function launchPaystack(items, pricing, isFromCart) {
   const courseListString = items.map(i => i.code).join(", ");
   const ref = `MRC_${items.length}ITEMS_${Date.now()}`;
 
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
-    email: customerEmail,
+    email: OWNER_EMAIL,
     amount: pricing.totalKobo,
     currency: "NGN",
     ref: ref,
@@ -1079,7 +1030,7 @@ function launchPaystack(customerEmail, items, pricing, isFromCart) {
     },
     callback: function (response) {
       const txRef = response.reference || ref;
-      sendSiteEmailNotification(customerEmail, items, pricing, txRef);
+      sendSiteEmailNotification(items, pricing, txRef);
       showDownloadsModal(items);
       if (isFromCart) {
         clearCart();
@@ -1092,9 +1043,9 @@ function launchPaystack(customerEmail, items, pricing, isFromCart) {
 }
 
 // Sends an automatic email alert from your site to bigdavofficial@gmail.com on every successful payment
-function sendSiteEmailNotification(buyerEmail, items, pricing, reference) {
+function sendSiteEmailNotification(items, pricing, reference) {
   const courses = items.map(i => i.code).join(", ");
-  fetch(`https://formsubmit.co{encodeURIComponent(ADMIN_NOTIFICATION_EMAIL)}`, {
+  fetch(`https://formsubmit.co{encodeURIComponent(OWNER_EMAIL)}`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -1102,7 +1053,6 @@ function sendSiteEmailNotification(buyerEmail, items, pricing, reference) {
     },
     body: JSON.stringify({
       _subject: `New Summary Purchase: ${courses} (₦${pricing.subtotal})`,
-      Buyer_Email: buyerEmail,
       Courses_Purchased: courses,
       Your_Earnings: `₦${pricing.subtotal.toLocaleString()}`,
       Paystack_Fee_Paid_By_Buyer: `₦${pricing.fee.toLocaleString()}`,
