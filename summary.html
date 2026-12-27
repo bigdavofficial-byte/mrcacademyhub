@@ -11,8 +11,8 @@
   content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
 />
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://js.paystack.co/v1/inline.js"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://paystack.co"></script>
 <style>
 :root {
   --green: #072617;
@@ -43,7 +43,6 @@ html, body {
   color: var(--dark);
 }
 
-/* Sticky Header (Home UI) */
 header {
   display: flex;
   justify-content: space-between;
@@ -143,7 +142,6 @@ header {
   padding: 18px 4% 72px;
 }
 
-/* Hero Banner (Home UI) */
 .hero-banner {
   background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
   border: 1.5px solid var(--gold);
@@ -200,6 +198,7 @@ header {
   line-height: 1.5;
 }
 
+/* Arranged Ad Containers */
 .ad-slot {
   margin: 14px 0;
   padding: 10px 12px;
@@ -210,6 +209,7 @@ header {
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+  box-shadow: 0 4px 12px rgba(14, 30, 20, 0.03);
 }
 
 .ad-caption {
@@ -227,7 +227,17 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #FAFBF9;
+  border-radius: 10px;
+}
+
+.ad-banner-box iframe {
+  max-width: 100%;
+  border: none;
+  display: block;
+  margin: 0 auto;
 }
 
 .checker-card {
@@ -313,6 +323,16 @@ header {
   text-align: center;
 }
 
+.status-box.added-msg {
+  display: block;
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  color: #92400E;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
 .status-head {
   display: flex;
   justify-content: space-between;
@@ -366,6 +386,10 @@ header {
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .buy-now-btn:hover {
@@ -382,10 +406,19 @@ header {
   font-size: 13px;
   font-weight: 800;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: transform 0.12s ease, opacity 0.15s ease;
 }
 
 .add-cart-btn:hover {
   opacity: 0.92;
+}
+
+.add-cart-btn:active {
+  transform: scale(0.98);
 }
 
 /* Cart Section */
@@ -410,6 +443,13 @@ header {
   margin-bottom: 12px;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border);
+}
+
+.cart-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--green);
 }
 
 .cart-header h3 {
@@ -485,6 +525,22 @@ header {
   margin-bottom: 0;
 }
 
+.checkout-full-btn {
+  width: 100%;
+  background: var(--green);
+  color: #FFFFFF;
+  border: 1px solid var(--gold);
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.checkout-full-btn:hover {
+  background: var(--green-mid);
+}
+
 .wa-btn {
   display: flex;
   align-items: center;
@@ -527,6 +583,7 @@ header {
   overflow: hidden;
   border: 1.5px solid var(--border);
   background: #F1F4F2;
+  margin-top: 12px;
 }
 
 .sample-img-wrap img {
@@ -706,7 +763,7 @@ header {
 
   <div class="header-right">
     <a href="index.html" class="home-btn">← Home</a>
-    <a href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
+    <a href="https://wa.me" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
   </div>
 </header>
 
@@ -723,14 +780,10 @@ header {
     </p>
   </section>
 
+  <!-- Ad Container 1 -->
   <div class="ad-slot">
-    <div class="ad-caption">Ad</div>
-    <div class="ad-banner-box">
-      <script type="text/javascript">
-        atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-      </script>
-      <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
-    </div>
+    <div class="ad-caption">Sponsored</div>
+    <div id="adContainer1" class="ad-banner-box"></div>
   </div>
 
   <section class="checker-card">
@@ -750,9 +803,17 @@ header {
     <div id="statusBox" class="status-box"></div>
   </section>
 
+  <!-- Multi-Course Cart Card -->
   <section id="cartCard" class="cart-card">
     <div class="cart-header">
-      <h3>Your Summary Cart (<span id="cartCount">0</span>)</h3>
+      <div class="cart-title-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <h3>Your Summary Cart (<span id="cartCount">0</span>)</h3>
+      </div>
       <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear All</button>
     </div>
     <ul id="cartList" class="cart-list"></ul>
@@ -770,7 +831,7 @@ header {
         <span id="cartTotal">₦0</span>
       </div>
     </div>
-    <button type="button" class="buy-now-btn" id="checkoutCartBtn" onclick="checkoutCart()">
+    <button type="button" class="checkout-full-btn" id="checkoutCartBtn" onclick="checkoutCart()">
       Pay Now for All Summaries
     </button>
   </section>
@@ -781,14 +842,10 @@ header {
       See the structure and clarity of our summaries before placing your order.
     </p>
 
+    <!-- Ad Container 2 -->
     <div class="ad-slot">
-      <div class="ad-caption">Ad</div>
-      <div class="ad-banner-box">
-        <script type="text/javascript">
-          atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-        </script>
-        <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
-      </div>
+      <div class="ad-caption">Sponsored</div>
+      <div id="adContainer2" class="ad-banner-box"></div>
     </div>
 
     <div class="sample-img-wrap">
@@ -806,14 +863,14 @@ header {
 </main>
 
 <div class="floating-channels">
-  <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+  <a href="https://t.me" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
     <span class="float-text">Telegram<br>channel</span>
   </a>
 
-  <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+  <a href="https://whatsapp.com" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
     <div class="float-circle wa-btn">
       <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
@@ -832,7 +889,7 @@ header {
 </div>
 
 <script>
-const SUPABASE_BASE = "https://jjhupalxzvudqlgcqeom.supabase.co/storage/v1/object/public/summaries";
+const SUPABASE_BASE = "https://supabase.co";
 const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
 const WHATSAPP_NUMBER = "2349046023711";
 const OWNER_EMAIL = "bigdavofficial@gmail.com";
@@ -840,6 +897,40 @@ const OWNER_EMAIL = "bigdavofficial@gmail.com";
 const UNIT_PRICE_NAIRA = 500;
 let cart = [];
 
+// Load both Adsterra banners cleanly into their own isolated iframes so both display
+function renderAdInContainer(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  const iframe = document.createElement("iframe");
+  iframe.width = "728";
+  iframe.height = "90";
+  iframe.scrolling = "no";
+  iframe.frameBorder = "0";
+  iframe.style.width = "100%";
+  iframe.style.maxWidth = "728px";
+  iframe.style.height = "90px";
+  iframe.style.border = "none";
+  container.innerHTML = "";
+  container.appendChild(iframe);
+
+  const doc = iframe.contentWindow.document;
+  doc.open();
+  doc.write(`<!DOCTYPE html><html><head><style>body{margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}</style></head><body>
+    <script type="text/javascript">
+      atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+    <\/script>
+    <script type="text/javascript" src="https://highrevenueformat.com"><\/script>
+  </body></html>`);
+  doc.close();
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+  renderAdInContainer("adContainer1");
+  renderAdInContainer("adContainer2");
+});
+
+// Calculate Paystack NGN fee passed to buyer (1.5%, + ₦100 if >= ₦2,500, capped at ₦2,000)
 function calculatePaystackCharge(netAmountNaira) {
   const decimalFee = 0.015;
   const flatFee = 100;
@@ -915,7 +1006,12 @@ async function checkRepositoryAvailability(code) {
           Buy Now (₦${singlePricing.totalNaira.toLocaleString()})
         </button>
         <button type="button" class="add-cart-btn" onclick="addToCart('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
-          + Add to Cart
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          Add to Cart
         </button>
       </div>
     `;
@@ -930,7 +1026,7 @@ async function checkRepositoryAvailability(code) {
       <div class="status-desc">
         <strong>${escapeHtml(code)}</strong> summary is not currently listed in the repository. Reach out on WhatsApp to request it.
       </div>
-      <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
+      <a href="https://wa.me{WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
         Contact Us on WhatsApp
       </a>
     `;
@@ -945,10 +1041,14 @@ function addToCart(code, fileUrl) {
   cart.push({ code, fileUrl, price: UNIT_PRICE_NAIRA });
   renderCart();
 
+  // Show confirmation message using CSS class (no inline style override) so subsequent searches always appear
+  const box = document.getElementById("statusBox");
+  box.className = "status-box added-msg";
+  box.textContent = `✓ ${code} added to cart! Search another course code above or pay below.`;
+
   const input = document.getElementById("courseCodeInput");
   input.value = "";
   input.focus();
-  document.getElementById("statusBox").style.display = "none";
 }
 
 function removeFromCart(code) {
@@ -1101,8 +1201,8 @@ function escapeAttr(str) {
   return escapeHtml(str).replace(/`/g, "`");
 }
 </script>
-</body>
-<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
-<script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
+<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script src="https://5gvci.com" data-cfasync="false" async></script>
+</body>
 </html>
