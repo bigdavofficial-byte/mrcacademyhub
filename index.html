@@ -466,11 +466,13 @@ header {
 }
 
 .opay-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--green-light);
-  color: var(--green);
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #0B4D2A 0%, #072617 100%);
+  color: var(--gold);
+  border: 1px solid rgba(200, 162, 77, 0.55);
+  box-shadow: 0 3px 8px rgba(7, 38, 23, 0.18);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -478,9 +480,9 @@ header {
 }
 
 .opay-item.help-item .opay-icon {
-  background: var(--gold-light);
-  color: #7A5A10;
-  border: 1px solid var(--gold-border);
+  background: linear-gradient(145deg, #D9B861 0%, #B8892F 100%);
+  color: #072617;
+  border: 1px solid #E5D4A1;
 }
 
 .opay-label {
@@ -579,17 +581,21 @@ header {
   border-radius: 100px;
 }
 
-#feed-container {
+#feed-container, #blog-container {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
 }
 
 @media (min-width: 900px) {
-  #feed-container {
+  #feed-container, #blog-container {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+.feed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-soft); border: 1px solid var(--border); padding: 4px; border-radius: 12px; margin-bottom: 12px; }
+.feed-tab { border: none; background: transparent; padding: 9px; border-radius: 9px; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
+.feed-tab.active { background: #0B4D2A; color: #FFFFFF; }
 
 .empty-feed {
   grid-column: 1 / -1;
@@ -1013,53 +1019,53 @@ header {
   <p style="font-size:11.5px;color:var(--muted);margin-bottom:8px;">Made specifically for National Open University of Nigeria (NOUN) students.</p>
   <section class="opay-strip" aria-label="NOUN Student Tools">
     <a href="tma.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></div>
       <span class="opay-label">TMA</span>
     </a>
 
     <a href="quiz.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="m9 10 2 2 4-4"/></svg></div>
       <span class="opay-label">CBT Quiz</span>
     </a>
 
     <a href="summary.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
       <span class="opay-label">NOUN Summary Store</span>
     </a>
 
     <a href="past-questions.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9.5 13a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><line x1="12" y1="19" x2="12.01" y2="19"/></svg></div>
       <span class="opay-label">NOUN Past Questions</span>
     </a>
 
     <a href="materials.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></svg></div>
       <span class="opay-label">NOUN Course Materials</span>
     </a>
 
     <a href="project.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 10v6"/></svg></div>
       <span class="opay-label">NOUN Projects</span>
     </a>
 
     <a href="resources.html" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
       <span class="opay-label">Portals</span>
     </a>
 
     <a href="#" onclick="openModal('tech-modal'); return false;" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg></div>
       <span class="opay-label">Tech &amp; Web</span>
     </a>
 
     <a href="#" onclick="openModal('waec-modal'); return false;" class="opay-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.5 13.9 17 22l-5-3-5 3 1.5-8.1"/></svg></div>
       <span class="opay-label">WAEC</span>
     </a>
 
     <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20help%20on%20Mr%20C%20Academy%20Hub" target="_blank" rel="noopener" class="opay-item help-item">
-      <div class="opay-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <span class="opay-label">Help Desk</span>
+      <div class="opay-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg></div>
+      <span class="opay-label">Contact Support</span>
     </a>
   </section>
 
@@ -1083,10 +1089,17 @@ header {
       <span class="feed-filter" id="feed-status">Live</span>
     </div>
 
+    <div class="feed-tabs">
+      <button type="button" class="feed-tab active" id="tab-community" onclick="switchFeedTab('community')">💬 Community</button>
+      <button type="button" class="feed-tab" id="tab-blog" onclick="switchFeedTab('blog')">📝 Blog Updates</button>
+    </div>
+
     <div id="feed-container">
-      <div class="empty-feed" id="empty-feed-msg">
-        No posts yet. Sign in and tap <strong>+ Add post</strong> to publish an update, or your Blogger posts from <strong>mrcacademyhub.blogspot.com</strong> will appear here automatically.
-      </div>
+      <div class="empty-feed" id="empty-feed-msg">Loading community posts...</div>
+    </div>
+
+    <div id="blog-container" style="display:none;">
+      <div class="empty-feed" id="empty-blog-msg">Loading blog posts...</div>
     </div>
   </section>
 
@@ -1126,8 +1139,8 @@ header {
       <span>Home</span>
     </a>
     <a href="#" onclick="openModal('fee-modal'); return false;" class="tab-link">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-      <span>Fee Checker</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+      <span>NOUN Fee Checker</span>
     </a>
     <a href="store.html" class="tab-link">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
@@ -1176,11 +1189,11 @@ header {
 <div class="modal-overlay" id="composer-modal">
   <div class="modal-box">
     <div class="modal-head">
-      <h3>Create a Post</h3>
+      <h3>Share with Students</h3>
       <button class="close-x" onclick="closeModal('composer-modal')">×</button>
     </div>
     <div id="composer-account-info" class="signed-in-banner"></div>
-    <textarea id="post-content" class="field-textarea" rows="4" placeholder="What's happening at Mr. C Academy Hub?"></textarea>
+    <textarea id="post-content" class="field-textarea" rows="4" maxlength="500" placeholder="Share an update, question or thought with other NOUN students..."></textarea>
     <label id="admin-pin-row" style="display:none;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:10px;">
       <input type="checkbox" id="post-pinned">
       Pin post to top of feed (Mr. Consistent)
@@ -1207,16 +1220,16 @@ header {
 <div class="modal-overlay" id="fee-modal">
   <div class="modal-box feechecker-surface">
     <div class="modal-head">
-      <h3>Fee Checker</h3>
+      <h3>NOUN Fee Checker</h3>
       <button class="close-x" onclick="closeModal('fee-modal')">×</button>
     </div>
-    <div class="fc-tag">● Direct Fee Checker Router</div>
-    <p class="fc-lead">Zero clutter. Pick a checker below and jump straight to the tool.</p>
+    <div class="fc-tag">● NOUN Fee Checker</div>
+    <p class="fc-lead">Pick a NOUN fee checker below and jump straight to the tool.</p>
     <a href="https://nounstudent.com/fee-check/" target="_blank" rel="noopener" class="fc-primary-launch">
       <div>Fast Route: NOUN Student Hub Fee Checker<small>nounstudent.com/fee-check</small></div>
       <span style="font-size:16px;font-weight:800;">↗</span>
     </a>
-    <div class="fc-section-label">All Fee Checker Endpoints</div>
+    <div class="fc-section-label">All NOUN Fee Checker Links</div>
     <a href="https://nounstudent.com/fee-check/" target="_blank" rel="noopener" class="fc-link-card">
       <div>NOUN Student Hub Fee Checker<small>Faculty, programme, level &amp; semester checker</small></div>
       <span class="fc-arrow">↗</span>
@@ -1283,11 +1296,12 @@ header {
     </div>
     <div class="menu-stack">
       <a href="store.html" class="menu-link"><div>Mr. C Store<small>Accessories, bags &amp; essentials</small></div><span>→</span></a>
+      <a href="https://wa.me/2349046023711?text=Hi%20Mr%20C%2C%20I%20need%20help%20on%20Mr%20C%20Academy%20Hub" target="_blank" rel="noopener" class="menu-link"><div>Contact Support<small>Chat with our support team on WhatsApp</small></div><span>→</span></a>
       <a href="jamb-neco.html#neco" class="menu-link"><div>NECO Portal<small>Result checking portal &amp; guide</small></div><span>→</span></a>
       <a href="jamb-neco.html#jamb" class="menu-link"><div>JAMB Portal<small>CAPS, admission &amp; result links</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('noun-modal'); return false;" class="menu-link"><div>NOUN Portal Tools<small>TMA, Summary Store, Past Questions, Course Materials, Projects, Portals</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('waec-modal'); return false;" class="menu-link"><div>WAEC Result Checker<small>Check result or prepare SMS / PIN</small></div><span>→</span></a>
-      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>Fee Checker<small>Direct fee checker links</small></div><span>→</span></a>
+      <a href="#" onclick="closeModal('more-modal'); openModal('fee-modal'); return false;" class="menu-link"><div>NOUN Fee Checker<small>Direct NOUN fee checker links</small></div><span>→</span></a>
       <a href="#" onclick="closeModal('more-modal'); openModal('tech-modal'); return false;" class="menu-link"><div>Tech &amp; Digital Services<small>Web development, design, CV &amp; typing</small></div><span>→</span></a>
     </div>
   </div>
@@ -1620,11 +1634,12 @@ async function publishPost() {
   const content = document.getElementById("post-content").value.trim();
   const pinned = isAdminUser() ? Boolean(document.getElementById("post-pinned")?.checked) : false;
   if (!content) { alert("Write your post before publishing."); return; }
+  if (content.length > 500) { alert("Posts can be up to 500 characters."); return; }
   const { error } = await sb.from("posts").insert({ title: content.slice(0, 60), content, pinned, user_id: user.id, author_email: user.name });
   if (error) { alert("Could not publish post: " + error.message); return; }
   document.getElementById("post-content").value = "";
   if (document.getElementById("post-pinned")) document.getElementById("post-pinned").checked = false;
-  closeModal("composer-modal"); await loadSupabaseFeed();
+  closeModal("composer-modal"); switchFeedTab("community"); await loadSupabaseFeed();
 }
 
 async function togglePinPost(postId, nextPinned) {
@@ -1738,18 +1753,35 @@ function shareItem(title, link) {
   else { navigator.clipboard?.writeText(shareUrl); alert("Link copied!"); }
 }
 
+function switchFeedTab(tab) {
+  const isBlog = tab === "blog";
+  document.getElementById("feed-container").style.display = isBlog ? "none" : "grid";
+  document.getElementById("blog-container").style.display = isBlog ? "grid" : "none";
+  document.getElementById("tab-community").classList.toggle("active", !isBlog);
+  document.getElementById("tab-blog").classList.toggle("active", isBlog);
+}
+
 async function loadSupabaseFeed() {
   const container = document.getElementById("feed-container");
   try {
-    const { data: posts, error } = await sb.from("posts").select("*").order("pinned", { ascending: false }).order("created_at", { ascending: false });
-    if (error || !posts || !posts.length) { siteNotifications = []; refreshNotificationBadge(); return; }
-    siteNotifications = posts.slice(0, 6).map(post => {
-      const authorLabel = post.user_id === ADMIN_UID ? ADMIN_NAME : (post.author_email || "Member");
+    const { data: posts, error } = await sb.from("posts").select("*").order("pinned", { ascending: false }).order("created_at", { ascending: false }).limit(100);
+    if (error) {
+      container.innerHTML = '<div class="empty-feed">Could not load community posts: ' + escapeHtml(error.message) + '</div>';
+      return;
+    }
+    if (!posts || !posts.length) {
+      siteNotifications = []; refreshNotificationBadge();
+      container.innerHTML = '<div class="empty-feed" id="empty-feed-msg">No community posts yet. Sign in and tap <strong>+ Add post</strong> to share something with other NOUN students.</div>';
+      return;
+    }
+    siteNotifications = posts.slice(0, 8).map(post => {
+      const isAdminPost = post.user_id === ADMIN_UID;
+      const authorLabel = isAdminPost ? ADMIN_NAME + " (Admin)" : (post.author_email || "A student");
       return {
         id: "sb-" + post.id,
-        heading: "New Site Update from " + authorLabel,
-        summary: post.title || post.content || "A new post was published on the site.",
-        source: "Site Feed",
+        heading: isAdminPost ? "📢 " + ADMIN_NAME + " (Admin) posted an update" : "New community post from " + authorLabel,
+        summary: post.title || post.content || "A new post was published.",
+        source: "Community",
         dateText: post.created_at ? new Date(post.created_at).toLocaleDateString() : "Recent",
         url: ""
       };
@@ -1759,7 +1791,7 @@ async function loadSupabaseFeed() {
     const { data: likes } = await sb.from("post_likes").select("post_id, user_id").in("post_id", postIds);
     const { data: comments } = await sb.from("post_comments").select("post_id").in("post_id", postIds);
     likedPostIds = new Set((likes || []).filter(l => currentAuthUser && l.user_id === currentAuthUser.id).map(l => l.post_id));
-    container.querySelectorAll('[data-sb-post="true"]').forEach(el => el.remove());
+    container.innerHTML = "";
     const fragment = document.createDocumentFragment();
     posts.forEach(post => {
       const isOwnerAuthor = post.user_id === ADMIN_UID;
@@ -1767,7 +1799,7 @@ async function loadSupabaseFeed() {
         id: post.id,
         author: isOwnerAuthor ? ADMIN_NAME : (post.author_email || "Member"),
         category: isOwnerAuthor ? "Owner" : "Member",
-        timeText: post.created_at ? new Date(post.created_at).toLocaleDateString() : "Recent",
+        timeText: post.created_at ? new Date(post.created_at).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) : "Recent",
         body: post.content,
         url: "",
         likes: (likes || []).filter(l => l.post_id === post.id).length,
@@ -1780,10 +1812,10 @@ async function loadSupabaseFeed() {
       card.setAttribute("data-sb-post", "true");
       fragment.appendChild(card);
     });
-    const firstBlogger = container.querySelector('[data-blogger-post="true"]');
-    if (firstBlogger) container.insertBefore(fragment, firstBlogger);
-    else container.appendChild(fragment);
-  } catch (_err) {}
+    container.appendChild(fragment);
+  } catch (err) {
+    container.innerHTML = '<div class="empty-feed">Could not load community posts. Check your connection and refresh.</div>';
+  }
 }
 
 function fitBannerAds() {
@@ -1844,8 +1876,9 @@ function copyWaecSms() {
 
 window.loadBloggerPosts = function(data) {
   const entries = (data && data.feed && data.feed.entry) || [];
-  if (!entries.length) return;
-  const container = document.getElementById("feed-container");
+  if (!entries.length) { document.getElementById("blog-container").innerHTML = '<div class="empty-feed">No blog posts yet.</div>'; return; }
+  const container = document.getElementById("blog-container");
+  container.innerHTML = "";
   bloggerNotifications = [];
   entries.forEach((entry, i) => {
     const title = (entry.title && entry.title.$t) || "Untitled Post";
@@ -1858,7 +1891,7 @@ window.loadBloggerPosts = function(data) {
     if (i < 6) {
       bloggerNotifications.push({
         id: "blog-" + (entry.id && entry.id.$t ? entry.id.$t : i),
-        heading: "New Blog Post: " + title,
+        heading: "📢 " + ADMIN_NAME + " (Admin) posted on the blog: " + title,
         summary: excerpt || "A new post was published on the blog.",
         source: "Blog", dateText: dateStr, url: postUrl
       });
@@ -1870,11 +1903,23 @@ window.loadBloggerPosts = function(data) {
   refreshNotificationBadge();
 };
 
-if (BLOGGER_HOST) {
+function fetchBloggerPosts() {
+  if (!BLOGGER_HOST) return;
+  const old = document.getElementById("blogger-feed-script");
+  if (old) old.remove();
   const script = document.createElement("script");
-  script.src = `https://${BLOGGER_HOST}/feeds/posts/default?alt=json-in-script&max-results=10&callback=loadBloggerPosts`;
+  script.id = "blogger-feed-script";
+  script.src = `https://${BLOGGER_HOST}/feeds/posts/default?alt=json-in-script&max-results=10&callback=loadBloggerPosts&_=${Date.now()}`;
+  script.onerror = () => { document.getElementById("blog-container").innerHTML = '<div class="empty-feed">Could not load blog posts right now.</div>'; };
   document.body.appendChild(script);
 }
+fetchBloggerPosts();
+
+setInterval(() => {
+  if (document.hidden) return;
+  loadSupabaseFeed();
+  fetchBloggerPosts();
+}, 60000);
 
 function escapeHtml(str) { return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m])); }
 function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
