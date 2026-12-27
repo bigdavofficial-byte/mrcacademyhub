@@ -100,6 +100,29 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
  .check-btn{padding:13px 18px}
 }
 @media (min-width:768px){.floating-channels{right:28px}}
+
+.dl-card{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:18px;margin-top:16px;display:none;box-shadow:0 8px 22px rgba(7,38,23,.08)}
+.dl-card h3{font-size:15px;font-weight:800;color:var(--green);margin-bottom:2px}
+.dl-sub{font-size:11.5px;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.order{border:1px solid var(--border);border-radius:14px;padding:12px;margin-top:10px;background:#FAFBF9}
+.order-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;flex-wrap:wrap}
+.cd{background:var(--green);color:var(--gold);border-radius:999px;padding:3px 10px;font-weight:800;font-variant-numeric:tabular-nums}
+.cd.off{background:#DC2626;color:#fff}
+.dl-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed var(--border)}
+.dl-row b{font-size:14px}
+.dl-row small{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:1px}
+.dl-btn{background:var(--green);color:#fff;border:1px solid var(--gold);padding:9px 14px;border-radius:10px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.dl-btn:disabled{opacity:.6}
+.dl-btn.alt{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+.cart-card{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:18px;margin-top:16px;display:none}
+.cart-card h3{font-size:15px;font-weight:800;color:var(--green);margin-bottom:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;border-bottom:1px dashed var(--border)}
+.cart-row.total{font-size:15px;font-weight:800;border-bottom:none;padding-bottom:12px}
+.cart-row .rm{border:none;background:none;color:#DC2626;cursor:pointer;font-size:15px;margin-left:8px}
+.fee-note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.4}
+.btn-main{width:100%;background:var(--green);color:#fff;border:1px solid var(--gold);padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;display:block}
+.btn-main:hover{background:var(--green-mid)}
+.btn-alt{width:100%;background:#fff;color:var(--green);border:1.5px solid var(--green);padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:8px;display:block}
 </style>
 </head>
 <body>
@@ -123,13 +146,15 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
       <span class="price-chip">₦500 / PDF</span>
     </div>
     <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
-    <p>Enter your course code to check availability. Buy one summary directly, or add several to your cart and pay once. Downloads unlock right after payment.</p>
+    <p>Enter your course code to check availability. Buy one summary directly, or add several to your cart and pay once. Everything you pay for appears together in My Downloads.</p>
   </section>
 
   <div class="ad-slot">
     <div class="ad-caption">Ad</div>
     <div class="ad-fit"><div class="ad-scale"><script type="text/javascript">atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script></div></div>
   </div>
+
+  <section class="dl-card" id="myDl"><h3>📥 My Downloads</h3><div class="dl-sub">Everything you have paid for is listed here. Each summary can be downloaded once, within 24 hours of payment.</div><div id="dlList"></div></section>
 
   <section class="checker-card">
     <label for="courseCodeInput" class="checker-label">Course Code Lookup</label>
@@ -179,28 +204,66 @@ header{display:flex;justify-content:space-between;align-items:center;padding:12p
   <div class="modal">
     <div style="font-size:40px">✅</div>
     <h3 id="successTitle">Payment Successful!</h3>
-    <p id="successText">Your summary PDF is ready to download.</p>
-    <div id="downloadList"></div>
+    <p id="successText"></p>
+    <button type="button" class="modal-dl" id="goDl" style="width:100%;cursor:pointer;display:none" onclick="goDownloads()">Go to My Downloads</button>
     <button type="button" class="modal-close" onclick="closeModal()">Close</button>
   </div>
 </div>
 
 <script>
 /* ========== SETTINGS ========== */
+var SUPABASE_URL = "https://jjhupalxzvudqlgcqeom.supabase.co";
+var SUPABASE_KEY = "sb_publishable_iavd9q0HHvO0HlquM7PXjg_iX2yva7j";
+var PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
+var WHATSAPP_NUMBER = "2349046023711";
+var PRICE_NAIRA = 500;
+var BUYER_EMAIL = "student@mrcacademy.com";
+var REF_KEY = "mrc_sum_refs_v2";
+
 var cart = [];
-const SUPABASE_BASE = "https://jjhupalxzvudqlgcqeom.supabase.co/storage/v1/object/public/summaries";
-const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
-const WHATSAPP_NUMBER = "2349046023711";
-const PRICE_NAIRA = 500;
-const BUYER_EMAIL = "student@mrcacademy.com";   // Paystack needs an email; buyers don't type anything
-const OWNER_EMAIL = "";   // PUT YOUR EMAIL HERE to get a sale alert from this site (see note in chat)
+var purchases = [];
+var serverOffset = 0;
+
+function $(id) { return document.getElementById(id); }
+function escapeHtml(s) { return String(s).replace(/[&<>"']/g, function (m) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]; }); }
+function naira(n) { return "₦" + n.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function grossUp(net) {
+  var t = net / 0.985;
+  if (t >= 2500) t = (net + 100) / 0.985;
+  if (t - net > 2000) t = net + 2000;
+  return Math.ceil(t * 100) / 100;
+}
+function rpc(name, args) {
+  return fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+    body: JSON.stringify(args)
+  }).then(function (r) { return r.json(); });
+}
+function api(body) {
+  if (body.action === "check") return rpc("summary_check", { p_code: body.code }).then(function (r) {
+    if (r === true || r === false) return { available: r };
+    return { error: "service" };
+  });
+  if (body.action === "verify") return rpc("summary_verify", { p_reference: body.reference }).then(function (r) {
+    return (r && typeof r.ok !== "undefined") ? r : { ok: false, error: (r && r.message) || "Payment not confirmed yet" };
+  });
+  if (body.action === "status") return rpc("summary_status", { p_refs: body.references });
+  if (body.action === "download") return rpc("summary_download", { p_ref: body.reference, p_code: body.code }).then(function (r) {
+    if (r && (r.url || r.error)) return r;
+    return { error: (r && r.message) || "Could not start the download. Please try again." };
+  });
+  return Promise.resolve({ error: "Unknown action" });
+}
+function getRefs() { try { return JSON.parse(localStorage.getItem(REF_KEY) || "[]"); } catch (e) { return []; } }
+function setRefs(a) { try { localStorage.setItem(REF_KEY, JSON.stringify(a.slice(-20))); } catch (e) {} }
+function addRef(r) { var a = getRefs(); if (a.indexOf(r) < 0) a.push(r); setRefs(a); }
 
 /* ========== ADS ========== */
 function fitAds() {
   document.querySelectorAll(".ad-fit").forEach(function (fit) {
-    const slot = fit.firstElementChild;
-    const avail = fit.clientWidth || 300;
-    const s = Math.min(1, avail / 728);
+    var slot = fit.firstElementChild;
+    var s = Math.min(1, (fit.clientWidth || 300) / 728);
     slot.style.transform = "scale(" + s + ")";
     slot.style.marginRight = (728 * s - 728) + "px";
     slot.style.marginBottom = (90 * s - 90) + "px";
@@ -211,60 +274,42 @@ window.addEventListener("resize", fitAds);
 window.addEventListener("load", fitAds);
 setTimeout(fitAds, 800);
 
-/* ========== FEES (buyer pays Paystack's charge) ========== */
-function grossUp(net) {
-  let t = net / 0.985;                       // 1.5%
-  if (t >= 2500) t = (net + 100) / 0.985;    // + N100 when N2,500 or more
-  if (t - net > 2000) t = net + 2000;        // fee cap N2,000
-  return Math.ceil(t * 100) / 100;
-}
-function naira(n) {
-  return "₦" + n.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
 /* ========== LOOKUP ========== */
-
-document.getElementById("lookupForm").addEventListener("submit", handleSearchSubmit);
-function handleSearchSubmit(e) {
+document.getElementById("lookupForm").addEventListener("submit", function (e) {
   e.preventDefault();
-  const raw = document.getElementById("courseCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
-  document.getElementById("courseCodeInput").value = raw;
-  if (!raw) return;
-  checkRepositoryAvailability(raw);
-}
+  var raw = $("courseCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
+  $("courseCodeInput").value = raw;
+  if (raw) checkAvailability(raw);
+});
 
-async function fileExistsInBucket(url) {
-  try {
-    const res = await fetch(url, { method: "GET", headers: { Range: "bytes=0-0" }, cache: "no-store" });
-    if (res.ok || res.status === 206) return true;
-  } catch (err) {}
-  try {
-    const res2 = await fetch(url, { method: "HEAD", cache: "no-store" });
-    return res2.ok;
-  } catch (err) { return false; }
-}
-
-async function checkRepositoryAvailability(code) {
-  const box = document.getElementById("statusBox");
-  const btn = document.getElementById("checkBtn");
+async function checkAvailability(code) {
+  var box = $("statusBox"), btn = $("checkBtn");
   box.className = "status-box checking";
   box.textContent = "Checking repository for " + code + "...";
   btn.disabled = true;
-
-  const fileUrl = SUPABASE_BASE + "/" + encodeURIComponent(code) + ".pdf";
-  const exists = await fileExistsInBucket(fileUrl);
+  var available = false, failed = false;
+  try {
+    var r = await api({ action: "check", code: code });
+    available = !!r.available;
+    if (r.error) failed = true;
+  } catch (err) { failed = true; }
   btn.disabled = false;
 
-  if (exists) {
-    const inCart = cart.some(function (i) { return i.code === code; });
+  if (failed) {
+    box.className = "status-box unavailable";
+    box.innerHTML = '<div class="status-desc">Could not reach the summary service. Check your internet connection and try again.</div>';
+    return;
+  }
+  if (available) {
+    var inCart = cart.indexOf(code) > -1;
     box.className = "status-box available";
     box.innerHTML =
       '<div class="status-head"><span class="status-pill">AVAILABLE</span><span class="price-tag">₦' + PRICE_NAIRA + '</span></div>' +
       '<div class="status-desc"><strong>' + escapeHtml(code) + '</strong> summary is available.</div>' +
-      '<button type="button" class="btn-main" onclick="buyNow(\'' + escapeAttr(code) + '\')">Buy now – ₦' + PRICE_NAIRA + '</button>' +
-      '<button type="button" class="btn-alt" onclick="addToCart(\'' + escapeAttr(code) + '\')">' + (inCart ? '✓ In cart' : '+ Add to cart') + '</button>';
+      '<button type="button" class="btn-main" onclick="buyNow(\'' + escapeHtml(code) + '\')">Buy now – ₦' + PRICE_NAIRA + '</button>' +
+      '<button type="button" class="btn-alt" onclick="addToCart(\'' + escapeHtml(code) + '\')">' + (inCart ? "✓ In cart" : "+ Add to cart") + '</button>';
   } else {
-    const waText = encodeURIComponent("Hi Mr C, " + code + " summary showed Not Available on the website. Please assist me.");
+    var waText = encodeURIComponent("Hi Mr C, " + code + " summary showed Not Available on the website. Please assist me.");
     box.className = "status-box unavailable";
     box.innerHTML =
       '<div class="status-head"><span class="status-pill">NOT AVAILABLE</span><span class="price-tag">₦' + PRICE_NAIRA + '</span></div>' +
@@ -274,29 +319,19 @@ async function checkRepositoryAvailability(code) {
 }
 
 /* ========== CART ========== */
-function urlFor(code) { return SUPABASE_BASE + "/" + encodeURIComponent(code) + ".pdf"; }
-
 function addToCart(code) {
-  if (!cart.some(function (i) { return i.code === code; })) cart.push({ code: code, url: urlFor(code) });
+  if (cart.indexOf(code) < 0) cart.push(code);
   renderCart();
-  const b = document.querySelector("#statusBox .btn-alt");
+  var b = document.querySelector("#statusBox .btn-alt");
   if (b) b.textContent = "✓ In cart";
-  document.getElementById("cartBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-function removeFromCart(code) {
-  const i = cart.findIndex(function (x) { return x.code === code; });
-  if (i > -1) cart.splice(i, 1);
-  renderCart();
-}
+function removeFromCart(code) { cart = cart.filter(function (c) { return c !== code; }); renderCart(); }
 function renderCart() {
-  const el = document.getElementById("cartBox");
+  var el = $("cartBox");
   if (!cart.length) { el.style.display = "none"; el.innerHTML = ""; return; }
-  const net = cart.length * PRICE_NAIRA;
-  const total = grossUp(net);
-  let rows = "";
-  cart.forEach(function (i) {
-    rows += '<div class="cart-row"><span>' + escapeHtml(i.code) + '</span><span>₦' + PRICE_NAIRA +
-      '<button type="button" class="rm" onclick="removeFromCart(\'' + escapeAttr(i.code) + '\')">✕</button></span></div>';
+  var net = cart.length * PRICE_NAIRA, total = grossUp(net), rows = "";
+  cart.forEach(function (c) {
+    rows += '<div class="cart-row"><span>' + escapeHtml(c) + '</span><span>₦' + PRICE_NAIRA + '<button type="button" class="rm" onclick="removeFromCart(\'' + escapeHtml(c) + '\')">✕</button></span></div>';
   });
   el.style.display = "block";
   el.innerHTML =
@@ -304,93 +339,162 @@ function renderCart() {
     '<div class="cart-row"><span>Subtotal</span><span>' + naira(net) + '</span></div>' +
     '<div class="cart-row"><span>Payment processing fee</span><span>' + naira(total - net) + '</span></div>' +
     '<div class="cart-row total"><span>Total</span><span>' + naira(total) + '</span></div>' +
-    '<button type="button" class="btn-main" onclick="checkoutCart()">Pay ' + naira(total) + ' for ' + cart.length + ' summar' + (cart.length > 1 ? 'ies' : 'y') + '</button>' +
-    '<div class="fee-note">The processing fee is charged by Paystack. All summaries unlock together right after payment.</div>';
+    '<button type="button" class="btn-main" onclick="startPayment(cart.slice(), true)">Pay ' + naira(total) + ' for ' + cart.length + ' summar' + (cart.length > 1 ? "ies" : "y") + '</button>' +
+    '<div class="fee-note">All summaries you pay for here appear together under <b>My Downloads</b>.</div>';
 }
 
 /* ========== PAYMENT ========== */
-function buyNow(code) { startPayment([{ code: code, url: urlFor(code) }], false); }
-function checkoutCart() { if (cart.length) startPayment(cart.slice(), true); }
+function buyNow(code) { startPayment([code], false); }
 
-function startPayment(items, fromCart) {
+function startPayment(codes, fromCart) {
   if (typeof PaystackPop === "undefined") { alert("Payment system did not load. Check your internet and refresh."); return; }
-  const net = items.length * PRICE_NAIRA;
-  const total = grossUp(net);
-  const codes = items.map(function (i) { return i.code; }).join(", ");
-  const ref = "MRC_" + Date.now();
-
-  const handler = PaystackPop.setup({
+  var net = codes.length * PRICE_NAIRA, total = grossUp(net);
+  var ref = "MRC_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+  PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
     email: BUYER_EMAIL,
     amount: Math.round(total * 100),
     currency: "NGN",
     ref: ref,
-    metadata: {
-      courses: codes,
-      subtotal: net,
-      custom_fields: [{ display_name: "Courses", variable_name: "courses", value: codes }]
-    },
-    callback: function (response) {
-      notifyOwner(codes, total, response && response.reference ? response.reference : ref);
-      if (fromCart) { cart.length = 0; renderCart(); }
-      showDownloads(items, ref);
+    metadata: { codes: codes, custom_fields: [{ display_name: "Courses", variable_name: "courses", value: codes.join(", ") }] },
+    callback: function (resp) {
+      var r = (resp && resp.reference) ? resp.reference : ref;
+      if (fromCart) { cart = []; renderCart(); }
+      afterPayment(r);
     },
     onClose: function () {}
-  });
-  handler.openIframe();
+  }).openIframe();
 }
 
-/* Optional alert to your email from this page (free, no server) via FormSubmit */
-function notifyOwner(codes, total, ref) {
-  if (!OWNER_EMAIL) return;
-  try {
-    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_EMAIL), {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({
-        _subject: "New sale: " + codes + " - " + naira(total),
-        courses: codes,
-        amount_paid: naira(total),
-        reference: ref,
-        time: new Date().toLocaleString("en-NG")
-      })
+async function verifyWithRetry(ref, tries) {
+  for (var i = 0; i < tries; i++) {
+    try {
+      var r = await api({ action: "verify", reference: ref });
+      if (r.ok) return true;
+      if (r.error && r.error.indexOf("not confirmed") < 0) return false;
+    } catch (e) {}
+    await new Promise(function (res) { setTimeout(res, 2500); });
+  }
+  return false;
+}
+
+async function afterPayment(ref) {
+  addRef(ref);
+  $("successTitle").textContent = "Confirming your payment...";
+  $("successText").textContent = "Please wait a moment. Do not close this page.";
+  $("goDl").style.display = "none";
+  $("successModal").classList.add("show");
+  var ok = await verifyWithRetry(ref, 6);
+  if (ok) {
+    $("successTitle").textContent = "Payment Successful!";
+    $("successText").textContent = "Your summaries are ready under My Downloads. Each one can be downloaded once, within 24 hours.";
+    $("goDl").style.display = "block";
+    await refreshDownloads();
+  } else {
+    $("successTitle").textContent = "Payment received, confirming...";
+    $("successText").textContent = "We could not confirm it yet. Your reference is " + ref + ". Reopen this page in a minute and it will appear under My Downloads, or contact us on WhatsApp with that reference.";
+  }
+}
+function goDownloads() {
+  closeModal();
+  var el = $("myDl");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function closeModal() { $("successModal").classList.remove("show"); }
+
+/* ========== MY DOWNLOADS ========== */
+async function refreshDownloads() {
+  var refs = getRefs();
+  if (!refs.length) { $("myDl").style.display = "none"; return; }
+  var res;
+  try { res = await api({ action: "status", references: refs }); } catch (e) { return; }
+  if (!res || !res.purchases) return;
+  serverOffset = (res.now || Date.now()) - Date.now();
+  var keep = [], list = [];
+  for (var i = 0; i < res.purchases.length; i++) {
+    var p = res.purchases[i];
+    if (!p.known) { verifyWithRetry(p.reference, 1).then(function (ok) { if (ok) refreshDownloads(); }); keep.push(p.reference); continue; }
+    var anyUseful = p.items.some(function (it) { return it.state === "ready" || it.state === "retry"; });
+    var ageDays = (Date.now() + serverOffset - p.createdAt) / 86400000;
+    if (!anyUseful && ageDays > 2) continue;
+    keep.push(p.reference);
+    list.push(p);
+  }
+  setRefs(keep);
+  purchases = list;
+  renderDownloads();
+}
+
+function fmtLeft(ms) {
+  if (ms <= 0) return "00:00:00";
+  var s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
+  return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (x < 10 ? "0" : "") + x;
+}
+
+function renderDownloads() {
+  var box = $("myDl"), el = $("dlList");
+  if (!purchases.length) { box.style.display = "none"; return; }
+  box.style.display = "block";
+  var html = "";
+  purchases.slice().reverse().forEach(function (p) {
+    var hasReady = p.items.some(function (it) { return it.state === "ready"; });
+    html += '<div class="order"><div class="order-h"><span>Order ' + escapeHtml(p.reference.slice(-6)) + ' · ' + new Date(p.createdAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) + '</span>' +
+      (hasReady ? '<span class="cd" data-exp="' + p.expiresAt + '">--:--:--</span>' : '<span class="cd off">Closed</span>') + '</div>';
+    p.items.forEach(function (it) {
+      var note = "", btn = "";
+      if (it.state === "ready") { note = "Ready to download"; btn = '<button type="button" class="dl-btn" onclick="downloadItem(this,\'' + escapeHtml(p.reference) + '\',\'' + escapeHtml(it.code) + '\')">⬇ Download</button>'; }
+      else if (it.state === "retry") { note = "Downloaded. If it didn't save, tap again within 10 minutes."; btn = '<button type="button" class="dl-btn alt" onclick="downloadItem(this,\'' + escapeHtml(p.reference) + '\',\'' + escapeHtml(it.code) + '\')">⬇ Try again</button>'; }
+      else if (it.state === "used") { note = "Already downloaded. Buy again to download again."; btn = '<button type="button" class="dl-btn alt" onclick="rebuy(\'' + escapeHtml(it.code) + '\')">Buy again</button>'; }
+      else { note = "Access expired. Buy again to download."; btn = '<button type="button" class="dl-btn alt" onclick="rebuy(\'' + escapeHtml(it.code) + '\')">Buy again</button>'; }
+      html += '<div class="dl-row"><div><b>' + escapeHtml(it.code) + '</b><small>' + note + '</small></div>' + btn + '</div>';
     });
-  } catch (err) {}
-}
-
-/* ========== DOWNLOADS ========== */
-function showDownloads(items, ref) {
-  document.getElementById("successTitle").textContent = "Payment Successful!";
-  document.getElementById("successText").textContent = items.length > 1
-    ? "Your " + items.length + " summaries are unlocked. Tap each button if a download doesn't start. Ref: " + ref
-    : "Your summary is unlocked. Ref: " + ref;
-
-  const list = document.getElementById("downloadList");
-  list.innerHTML = "";
-  items.forEach(function (it, n) {
-    const name = it.code + ".pdf";
-    const href = it.url + "?download=" + encodeURIComponent(name);
-    const a = document.createElement("a");
-    a.href = href; a.className = "modal-dl"; a.download = name; a.target = "_blank"; a.rel = "noopener";
-    a.textContent = "Download " + name;
-    list.appendChild(a);
-    setTimeout(function () {
-      const t = document.createElement("a");
-      t.href = href; t.download = name;
-      document.body.appendChild(t); t.click();
-      setTimeout(function () { t.remove(); }, 500);
-    }, n * 900);
+    html += '</div>';
   });
-  document.getElementById("successModal").classList.add("show");
+  el.innerHTML = html;
+  tickTimers();
 }
-function closeModal() { document.getElementById("successModal").classList.remove("show"); }
 
-function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, function (m) {
-    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+function tickTimers() {
+  var expired = false;
+  document.querySelectorAll(".cd[data-exp]").forEach(function (c) {
+    var left = parseInt(c.getAttribute("data-exp"), 10) - (Date.now() + serverOffset);
+    c.textContent = "⏳ " + fmtLeft(left);
+    if (left <= 0) expired = true;
   });
+  if (expired) refreshDownloads();
 }
-function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
+setInterval(tickTimers, 1000);
+
+async function downloadItem(btn, ref, code) {
+  var old = btn.textContent;
+  btn.disabled = true; btn.textContent = "Preparing...";
+  try {
+    var r = await api({ action: "download", reference: ref, code: code });
+    if (r.url) {
+      var a = document.createElement("a");
+      a.href = r.url; a.download = code + ".pdf"; a.style.display = "none";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { a.remove(); }, 1000);
+      btn.textContent = "Downloading...";
+      setTimeout(refreshDownloads, 2500);
+      return;
+    }
+    alert(r.error || "Could not start the download. Please try again.");
+  } catch (e) {
+    alert("Network problem. Please try again.");
+  }
+  btn.disabled = false; btn.textContent = old;
+  refreshDownloads();
+}
+
+function rebuy(code) {
+  $("courseCodeInput").value = code;
+  window.scrollTo({ top: $("statusBox").getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+  checkAvailability(code);
+}
+
+refreshDownloads();
+setInterval(refreshDownloads, 60000);
 </script>
 
 <script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})(document.body.appendChild(document.createElement('script')))</script>
