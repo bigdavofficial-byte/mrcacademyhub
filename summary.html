@@ -6,764 +6,112 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#072617">
 <title>E-Exam &amp; POP Summaries - Mr C Academy Hub</title>
-<meta
-  name="description"
-  content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
-/>
-
-<link href="https://googleapis.com" rel="stylesheet">
-<script src="https://paystack.co"></script>
+<meta name="description" content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria.">
+<meta property="og:title" content="E-Exam &amp; POP Summaries - Mr C Academy Hub">
+<meta property="og:description" content="Check your course code and download your NOUN summary instantly. ₦500 per PDF.">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
 <style>
-:root {
-  --green: #072617;
-  --green-mid: #0B4D2A;
-  --green-soft: #12693B;
-  --green-light: #EBF5EE;
-  --gold: #C8A24D;
-  --dark: #0E1E14;
-  --bg: #F7F8F4;
-  --card: #FFFFFF;
-  --border: #E2DDD0;
-  --muted: #5C6F62;
-  --wa: #25D366;
-  --tg: #229ED9;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-html, body {
-  width: 100%;
-  overflow-x: hidden;
-  background: var(--bg);
-  color: var(--dark);
-}
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 5%;
-  background: var(--green);
-  color: #FFFFFF;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  border-bottom: 2px solid var(--gold);
-  gap: 10px;
-}
-
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #FFFFFF;
-}
-
-.logo-circle {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #0b331f;
-  border: 1.5px solid var(--gold);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex-shrink: 0;
-  color: var(--gold);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.logo-circle img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  background: #FFFFFF;
-}
-
-.brand-info h1 {
-  font-size: 16px;
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-.brand-info span {
-  font-size: 11px;
-  color: #d8e6dd;
-  font-weight: 600;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.home-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  background: rgba(200, 162, 77, 0.16);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  padding: 8px 13px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 800;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.home-btn:hover {
-  background: var(--gold);
-  color: var(--green);
-}
-
-.wa-pill {
-  background: var(--gold);
-  color: var(--green) !important;
-  padding: 8px 14px;
-  border-radius: 100px;
-  font-size: 12px;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.container {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 18px 4% 72px;
-}
-
-.hero-banner {
-  background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
-  border: 1.5px solid var(--gold);
-  border-radius: 20px;
-  padding: 20px 18px;
-  color: #FFFFFF;
-  margin-bottom: 14px;
-  box-shadow: 0 8px 22px rgba(7, 38, 23, 0.12);
-}
-
-.hero-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin-bottom: 10px;
-}
-
-.badge-top {
-  display: inline-block;
-  background: rgba(200, 162, 77, 0.2);
-  color: var(--gold);
-  border: 1px solid var(--gold);
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 100px;
-}
-
-.price-chip {
-  font-size: 12px;
-  font-weight: 800;
-  color: #FFFFFF;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 4px 10px;
-  border-radius: 100px;
-}
-
-.hero-banner h2 {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
-  margin-bottom: 6px;
-}
-
-.hero-banner h2 span {
-  color: var(--gold);
-}
-
-.hero-banner p {
-  font-size: 13px;
-  color: #e4efe8;
-  line-height: 1.5;
-}
-
-/* Arranged Ad Containers */
-.ad-slot {
-  margin: 14px 0;
-  padding: 10px 12px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  text-align: center;
-  width: 100%;
-  max-width: 100%;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(14, 30, 20, 0.03);
-}
-
-.ad-caption {
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #8A9C90;
-  margin-bottom: 6px;
-}
-
-.ad-banner-box {
-  min-height: 90px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-x: auto;
-  overflow-y: hidden;
-  background: #FAFBF9;
-  border-radius: 10px;
-}
-
-.ad-banner-box iframe {
-  max-width: 100%;
-  border: none;
-  display: block;
-  margin: 0 auto;
-}
-
-.checker-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 20px;
-  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.05);
-}
-
-.checker-label {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--green);
-  margin-bottom: 8px;
-  display: block;
-}
-
-.search-row {
-  display: flex;
-  gap: 8px;
-}
-
-.code-input {
-  flex: 1;
-  padding: 14px 16px;
-  border-radius: 14px;
-  border: 1.5px solid var(--border);
-  font-size: 14.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  outline: none;
-  background: #FAFBF9;
-}
-
-.code-input:focus {
-  border-color: var(--green);
-  background: #FFFFFF;
-}
-
-.check-btn {
-  background: var(--green);
-  color: #FFFFFF;
-  border: 1px solid var(--gold);
-  padding: 0 22px;
-  border-radius: 14px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.check-btn:hover {
-  background: var(--green-soft);
-}
-
-.status-box {
-  margin-top: 16px;
-  border-radius: 16px;
-  padding: 16px;
-  display: none;
-  border: 1px solid var(--border);
-}
-
-.status-box.available {
-  display: block;
-  background: var(--green-light);
-  border-color: #B7DEC3;
-}
-
-.status-box.unavailable {
-  display: block;
-  background: #FEF2F2;
-  border-color: #FECACA;
-}
-
-.status-box.checking {
-  display: block;
-  background: #F7F8F4;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.status-box.added-msg {
-  display: block;
-  background: #FFFBEB;
-  border-color: #FDE68A;
-  color: #92400E;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
-
-.status-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.status-pill {
-  font-size: 11px;
-  font-weight: 800;
-  padding: 4px 10px;
-  border-radius: 100px;
-}
-
-.available .status-pill {
-  background: var(--green);
-  color: var(--gold);
-}
-
-.unavailable .status-pill {
-  background: #DC2626;
-  color: #FFFFFF;
-}
-
-.price-tag {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--dark);
-}
-
-.status-desc {
-  font-size: 12.5px;
-  color: var(--dark);
-  line-height: 1.5;
-  margin-bottom: 12px;
-}
-
-.action-row {
-  display: flex;
-  gap: 8px;
-}
-
-.buy-now-btn {
-  flex: 1;
-  background: var(--green);
-  color: #FFFFFF;
-  border: 1px solid var(--gold);
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-
-.buy-now-btn:hover {
-  background: var(--green-mid);
-}
-
-.add-cart-btn {
-  flex: 1;
-  background: var(--gold);
-  color: var(--green);
-  border: 1px solid var(--green);
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: transform 0.12s ease, opacity 0.15s ease;
-}
-
-.add-cart-btn:hover {
-  opacity: 0.92;
-}
-
-.add-cart-btn:active {
-  transform: scale(0.98);
-}
-
-/* Cart Section */
-.cart-card {
-  background: var(--card);
-  border: 1.5px solid var(--gold);
-  border-radius: 20px;
-  padding: 18px 20px;
-  margin-top: 16px;
-  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.06);
-  display: none;
-}
-
-.cart-card.show {
-  display: block;
-}
-
-.cart-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.cart-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--green);
-}
-
-.cart-header h3 {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--green);
-}
-
-.clear-cart-btn {
-  background: none;
-  border: none;
-  color: #DC2626;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.cart-list {
-  list-style: none;
-  margin-bottom: 12px;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px dashed var(--border);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.cart-item-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.remove-item-btn {
-  background: #FEE2E2;
-  color: #DC2626;
-  border: none;
-  border-radius: 6px;
-  padding: 3px 8px;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.cart-summary {
-  background: #F7F8F4;
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 12px;
-  font-size: 12.5px;
-}
-
-.summary-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 5px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.summary-row.total {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--border);
-  color: var(--dark);
-  font-size: 14.5px;
-  font-weight: 800;
-  margin-bottom: 0;
-}
-
-.checkout-full-btn {
-  width: 100%;
-  background: var(--green);
-  color: #FFFFFF;
-  border: 1px solid var(--gold);
-  padding: 13px 16px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.checkout-full-btn:hover {
-  background: var(--green-mid);
-}
-
-.wa-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  background: var(--wa);
-  color: #FFFFFF;
-  text-decoration: none;
-  padding: 13px 16px;
-  border-radius: 12px;
-  font-size: 13.5px;
-  font-weight: 800;
-}
-
-.sample-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 18px;
-  margin-top: 16px;
-  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.04);
-}
-
-.sample-card h3 {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--green);
-  margin-bottom: 4px;
-}
-
-.sample-card p {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.sample-img-wrap {
-  border-radius: 14px;
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-  background: #F1F4F2;
-  margin-top: 12px;
-}
-
-.sample-img-wrap img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.floating-channels {
-  position: fixed;
-  right: 14px;
-  bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  z-index: 950;
-}
-
-.float-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-  border: none;
-  background: transparent;
-  cursor: pointer;
-}
-
-.float-circle {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #FFFFFF;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
-  transition: transform 0.2s ease;
-}
-
-.float-item:hover .float-circle {
-  transform: scale(1.07);
-}
-
-.float-circle.tg-btn {
-  background: var(--tg);
-}
-
-.float-circle.wa-btn {
-  background: var(--wa);
-}
-
-.float-text {
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--dark);
-  background: rgba(255, 255, 255, 0.96);
-  padding: 2px 7px;
-  border-radius: 100px;
-  margin-top: 3px;
-  text-align: center;
-  line-height: 1.15;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-.modal-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(7, 38, 23, 0.65);
-  z-index: 9999;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-}
-
-.modal-overlay.show {
-  display: flex;
-}
-
-.modal {
-  background: var(--card);
-  border: 1.5px solid var(--gold);
-  border-radius: 20px;
-  padding: 24px;
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-  max-height: 85vh;
-  overflow-y: auto;
-}
-
-.modal h3 {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--green);
-  margin-top: 8px;
-}
-
-.modal p {
-  font-size: 12.5px;
-  color: var(--muted);
-  margin: 8px 0 14px;
-  line-height: 1.5;
-}
-
-.modal-downloads {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.modal-dl {
-  display: block;
-  background: var(--green);
-  color: #FFFFFF;
-  border: 1px solid var(--gold);
-  padding: 12px;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 800;
-  font-size: 13px;
-}
-
-.modal-close {
-  margin-top: 12px;
-  width: 100%;
-  background: #F1F4F2;
-  color: var(--dark);
-  border: none;
-  padding: 11px;
-  border-radius: 12px;
-  font-weight: 700;
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-@media (max-width: 520px) {
-  .brand-info h1 {
-    font-size: 14.5px;
-  }
-  .home-btn {
-    padding: 7px 11px;
-    font-size: 11.5px;
-  }
-  .wa-pill {
-    display: none;
-  }
-  .search-row, .action-row {
-    flex-direction: column;
-  }
-  .check-btn {
-    padding: 13px 18px;
-  }
-}
-
-@media (min-width: 768px) {
-  .floating-channels {
-    right: 28px;
-  }
-}
+:root{--green:#072617;--green-mid:#0B4D2A;--green-soft:#12693B;--green-light:#EBF5EE;--gold:#C8A24D;--dark:#0E1E14;--bg:#F7F8F4;--card:#FFFFFF;--border:#E2DDD0;--muted:#5C6F62;--wa:#25D366;--tg:#229ED9}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html,body{width:100%;overflow-x:hidden;background:var(--bg);color:var(--dark)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 5%;background:var(--green);color:#fff;position:sticky;top:0;z-index:100;border-bottom:2px solid var(--gold);gap:10px}
+.brand-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.logo-circle{width:42px;height:42px;border-radius:50%;background:#0b331f;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;color:var(--gold);font-size:13px;font-weight:800}
+.logo-circle img{width:100%;height:100%;object-fit:cover;background:#fff}
+.brand-info h1{font-size:16px;font-weight:800;line-height:1.15}
+.brand-info span{font-size:11px;color:#d8e6dd;font-weight:600}
+.header-right{display:flex;align-items:center;gap:8px}
+.home-btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:rgba(200,162,77,.16);color:var(--gold);border:1px solid var(--gold);padding:8px 13px;border-radius:100px;font-size:12px;font-weight:800}
+.home-btn:hover{background:var(--gold);color:var(--green)}
+.wa-pill{background:var(--gold);color:var(--green)!important;padding:8px 14px;border-radius:100px;font-size:12px;font-weight:800;text-decoration:none}
+.container{max-width:640px;margin:0 auto;padding:18px 4% 90px}
+.hero-banner{background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);border:1.5px solid var(--gold);border-radius:20px;padding:20px 18px;color:#fff;margin-bottom:14px;box-shadow:0 8px 22px rgba(7,38,23,.12)}
+.hero-top-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.badge-top{display:inline-block;background:rgba(200,162,77,.2);color:var(--gold);border:1px solid var(--gold);font-size:10.5px;font-weight:800;padding:4px 10px;border-radius:100px}
+.price-chip{font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:100px}
+.hero-banner h2{font-size:22px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.hero-banner h2 span{color:var(--gold)}
+.hero-banner p{font-size:13px;color:#e4efe8;line-height:1.5}
+
+/* Ads: fixed 728x90 iframe, scaled down to fit small screens (never clipped) */
+.ad-slot{margin:14px 0;padding:10px 0;background:var(--card);border:1px solid var(--border);border-radius:16px;text-align:center;width:100%}
+.ad-caption{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8A9C90;margin-bottom:6px}
+.ad-fit{width:100%;overflow:hidden;display:flex;justify-content:center}
+.ad-scale{width:728px;height:90px;flex:none;transform-origin:top left;overflow:visible}
+
+.checker-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 6px 18px rgba(14,30,20,.05)}
+.checker-label{font-size:12px;font-weight:800;color:var(--green);margin-bottom:8px;display:block}
+.search-row{display:flex;gap:8px}
+.code-input{flex:1;padding:14px 16px;border-radius:14px;border:1.5px solid var(--border);font-size:14.5px;font-weight:700;text-transform:uppercase;outline:none;background:#FAFBF9}
+.code-input:focus{border-color:var(--green);background:#fff}
+.check-btn{background:var(--green);color:#fff;border:1px solid var(--gold);padding:0 22px;border-radius:14px;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap}
+.check-btn:hover{background:var(--green-soft)}
+.check-btn:disabled{opacity:.6}
+.status-box{margin-top:16px;border-radius:16px;padding:16px;display:none;border:1px solid var(--border)}
+.status-box.available{display:block;background:var(--green-light);border-color:#B7DEC3}
+.status-box.unavailable{display:block;background:#FEF2F2;border-color:#FECACA}
+.status-box.checking{display:block;background:#F7F8F4;color:var(--muted);font-size:13px;font-weight:700;text-align:center}
+.status-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.status-pill{font-size:11px;font-weight:800;padding:4px 10px;border-radius:100px}
+.available .status-pill{background:var(--green);color:var(--gold)}
+.unavailable .status-pill{background:#DC2626;color:#fff}
+.price-tag{font-size:16px;font-weight:800;color:var(--dark)}
+.status-desc{font-size:12.5px;color:var(--dark);line-height:1.5;margin-bottom:12px}
+.btn-main{width:100%;background:var(--green);color:#fff;border:1px solid var(--gold);padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;display:block}
+.btn-main:hover{background:var(--green-mid)}
+.btn-alt{width:100%;background:#fff;color:var(--green);border:1.5px solid var(--green);padding:12px 16px;border-radius:12px;font-size:13.5px;font-weight:800;cursor:pointer;margin-top:8px;display:block}
+.wa-btn{display:flex;align-items:center;justify-content:center;width:100%;background:var(--wa);color:#fff;text-decoration:none;padding:13px 16px;border-radius:12px;font-size:13.5px;font-weight:800}
+
+.cart-card{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:18px;margin-top:16px;display:none}
+.cart-card h3{font-size:15px;font-weight:800;color:var(--green);margin-bottom:8px}
+.cart-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:13px;border-bottom:1px dashed var(--border)}
+.cart-row.total{font-size:15px;font-weight:800;border-bottom:none;padding-bottom:12px}
+.cart-row .rm{border:none;background:none;color:#DC2626;cursor:pointer;font-size:15px;margin-left:8px}
+.fee-note{font-size:11px;color:var(--muted);margin:6px 0 12px;line-height:1.4}
+
+.sample-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 6px 18px rgba(14,30,20,.04)}
+.sample-card h3{font-size:15px;font-weight:800;color:var(--green);margin-bottom:4px}
+.sample-card p{font-size:12.5px;color:var(--muted);margin-bottom:12px;line-height:1.5}
+.sample-img-wrap{border-radius:14px;overflow:hidden;border:1.5px solid var(--border);background:#F1F4F2}
+.sample-img-wrap img{display:block;width:100%;height:auto}
+
+.floating-channels{position:fixed;right:14px;bottom:24px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:950}
+.float-item{display:flex;flex-direction:column;align-items:center;text-decoration:none}
+.float-circle{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.18);transition:transform .2s}
+.float-item:hover .float-circle{transform:scale(1.07)}
+.float-circle.tg-btn{background:var(--tg)}
+.float-circle.wa-float{background:var(--wa)}
+.float-text{font-size:9.5px;font-weight:700;color:var(--dark);background:rgba(255,255,255,.96);padding:2px 7px;border-radius:100px;margin-top:3px;text-align:center;line-height:1.15;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(7,38,23,.65);z-index:9999;align-items:center;justify-content:center;padding:18px}
+.modal-overlay.show{display:flex}
+.modal{background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:24px;max-width:390px;width:100%;text-align:center;max-height:90vh;overflow:auto}
+.modal h3{font-size:17px;font-weight:800;color:var(--green);margin-top:8px}
+.modal p{font-size:12.5px;color:var(--muted);margin:8px 0 16px;line-height:1.5}
+.modal-dl{display:block;background:var(--green);color:#fff;border:1px solid var(--gold);padding:12px;border-radius:12px;text-decoration:none;font-weight:800;font-size:13px;margin-bottom:8px}
+.modal-close{margin-top:6px;width:100%;background:#F1F4F2;color:var(--dark);border:none;padding:11px;border-radius:12px;font-weight:700;font-size:12.5px;cursor:pointer}
+
+@media (max-width:520px){
+ .brand-info h1{font-size:14.5px}
+ .home-btn{padding:7px 11px;font-size:11.5px}
+ .wa-pill{display:none}
+ .search-row{flex-direction:column}
+ .check-btn{padding:13px 18px}
+}
+@media (min-width:768px){.floating-channels{right:28px}}
 </style>
 </head>
 <body>
 
 <header>
   <a href="index.html" class="brand-wrap">
-    <div class="logo-circle">
-      <img src="logo.png" alt="Mr C Academy Hub" onerror="this.style.display='none'; this.parentElement.textContent='MC';">
-    </div>
-    <div class="brand-info">
-      <h1>Mr C Academy Hub</h1>
-      <span>E-Exam &amp; POP Summaries</span>
-    </div>
+    <div class="logo-circle"><img src="logo.png" alt="Mr C Academy Hub" onerror="this.style.display='none'; this.parentElement.textContent='MC';"></div>
+    <div class="brand-info"><h1>Mr C Academy Hub</h1><span>E-Exam &amp; POP Summaries</span></div>
   </a>
-
   <div class="header-right">
     <a href="index.html" class="home-btn">← Home</a>
-    <a href="https://wa.me" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
+    <a href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
   </div>
 </header>
 
@@ -775,103 +123,52 @@ header {
       <span class="price-chip">₦500 / PDF</span>
     </div>
     <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
-    <p>
-      Enter your course code to check live availability in our repository. Buy a single summary immediately or add multiple summaries to your cart for one combined payment.
-    </p>
+    <p>Enter your course code to check availability. Buy one summary directly, or add several to your cart and pay once. Downloads unlock right after payment.</p>
   </section>
 
-  <!-- Ad Container 1 -->
   <div class="ad-slot">
-    <div class="ad-caption">Sponsored</div>
-    <div id="adContainer1" class="ad-banner-box"></div>
+    <div class="ad-caption">Ad</div>
+    <div class="ad-fit"><div class="ad-scale"><script type="text/javascript">atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script></div></div>
   </div>
 
   <section class="checker-card">
     <label for="courseCodeInput" class="checker-label">Course Code Lookup</label>
-    <form class="search-row" onsubmit="handleSearchSubmit(event)">
-      <input
-        type="text"
-        id="courseCodeInput"
-        class="code-input"
-        placeholder="Enter course code (e.g. ACC204)"
-        autocomplete="off"
-        required
-      >
+    <form class="search-row" id="lookupForm">
+      <input type="text" id="courseCodeInput" class="code-input" placeholder="Enter course code (e.g. ACC204)" autocomplete="off" required>
       <button type="submit" class="check-btn" id="checkBtn">Check</button>
     </form>
-
     <div id="statusBox" class="status-box"></div>
   </section>
 
-  <!-- Multi-Course Cart Card -->
-  <section id="cartCard" class="cart-card">
-    <div class="cart-header">
-      <div class="cart-title-wrap">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <h3>Your Summary Cart (<span id="cartCount">0</span>)</h3>
-      </div>
-      <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear All</button>
-    </div>
-    <ul id="cartList" class="cart-list"></ul>
-    <div class="cart-summary">
-      <div class="summary-row">
-        <span>Summaries Subtotal</span>
-        <span id="cartSubtotal">₦0</span>
-      </div>
-      <div class="summary-row">
-        <span>Paystack Processing Fee</span>
-        <span id="cartFee">₦0</span>
-      </div>
-      <div class="summary-row total">
-        <span>Total to Pay</span>
-        <span id="cartTotal">₦0</span>
-      </div>
-    </div>
-    <button type="button" class="checkout-full-btn" id="checkoutCartBtn" onclick="checkoutCart()">
-      Pay Now for All Summaries
-    </button>
-  </section>
+  <section id="cartBox" class="cart-card"></section>
 
   <section class="sample-card">
     <h3>Summary Preview</h3>
-    <p>
-      See the structure and clarity of our summaries before placing your order.
-    </p>
+    <p>See the structure and clarity of our summaries before placing your order.</p>
 
-    <!-- Ad Container 2 -->
     <div class="ad-slot">
-      <div class="ad-caption">Sponsored</div>
-      <div id="adContainer2" class="ad-banner-box"></div>
+      <div class="ad-caption">Ad</div>
+      <div class="ad-fit"><div class="ad-scale"><script type="text/javascript">atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };</script><script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js"></script></div></div>
     </div>
 
     <div class="sample-img-wrap">
-      <img
-        src="Screenshot_20261209-121257_1.jpg"
-        alt="Mr C Academy Summary Sample"
-        onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';"
-      >
-      <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">
-        Could not load <code>Screenshot_20261209-121257_1.jpg</code>. Verify that the file is in your repository root.
-      </p>
+      <img src="Screenshot_20261209-121257_1.jpg" alt="Mr C Academy Summary Sample"
+        onerror="this.style.display='none'; document.getElementById('sampleMissingMsg').style.display='block';">
+      <p id="sampleMissingMsg" style="display:none;padding:14px;font-size:12px;color:#5C6F62;">Preview image could not be loaded.</p>
     </div>
   </section>
 
 </main>
 
 <div class="floating-channels">
-  <a href="https://t.me" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+  <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
     <span class="float-text">Telegram<br>channel</span>
   </a>
-
-  <a href="https://whatsapp.com" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
-    <div class="float-circle wa-btn">
+  <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+    <div class="float-circle wa-float">
       <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
     <span class="float-text">WhatsApp<br>channel</span>
@@ -882,79 +179,52 @@ header {
   <div class="modal">
     <div style="font-size:40px">✅</div>
     <h3 id="successTitle">Payment Successful!</h3>
-    <p id="successText">Click below to download your summary PDF(s).</p>
-    <div id="downloadLinksContainer" class="modal-downloads"></div>
+    <p id="successText">Your summary PDF is ready to download.</p>
+    <div id="downloadList"></div>
     <button type="button" class="modal-close" onclick="closeModal()">Close</button>
   </div>
 </div>
 
 <script>
-const SUPABASE_BASE = "https://supabase.co";
+/* ========== SETTINGS ========== */
+var cart = [];
+const SUPABASE_BASE = "https://jjhupalxzvudqlgcqeom.supabase.co/storage/v1/object/public/summaries";
 const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
 const WHATSAPP_NUMBER = "2349046023711";
-const OWNER_EMAIL = "bigdavofficial@gmail.com";
+const PRICE_NAIRA = 500;
+const BUYER_EMAIL = "student@mrcacademy.com";   // Paystack needs an email; buyers don't type anything
+const OWNER_EMAIL = "";   // PUT YOUR EMAIL HERE to get a sale alert from this site (see note in chat)
 
-const UNIT_PRICE_NAIRA = 500;
-let cart = [];
+/* ========== ADS ========== */
+function fitAds() {
+  document.querySelectorAll(".ad-fit").forEach(function (fit) {
+    const slot = fit.firstElementChild;
+    const avail = fit.clientWidth || 300;
+    const s = Math.min(1, avail / 728);
+    slot.style.transform = "scale(" + s + ")";
+    slot.style.marginRight = (728 * s - 728) + "px";
+    slot.style.marginBottom = (90 * s - 90) + "px";
+    fit.style.height = (90 * s) + "px";
+  });
+}
+window.addEventListener("resize", fitAds);
+window.addEventListener("load", fitAds);
+setTimeout(fitAds, 800);
 
-// Load both Adsterra banners cleanly into their own isolated iframes so both display
-function renderAdInContainer(containerId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  const iframe = document.createElement("iframe");
-  iframe.width = "728";
-  iframe.height = "90";
-  iframe.scrolling = "no";
-  iframe.frameBorder = "0";
-  iframe.style.width = "100%";
-  iframe.style.maxWidth = "728px";
-  iframe.style.height = "90px";
-  iframe.style.border = "none";
-  container.innerHTML = "";
-  container.appendChild(iframe);
-
-  const doc = iframe.contentWindow.document;
-  doc.open();
-  doc.write(`<!DOCTYPE html><html><head><style>body{margin:0;padding:0;display:flex;justify-content:center;align-items:center;background:transparent;overflow:hidden;}</style></head><body>
-    <script type="text/javascript">
-      atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
-    <\/script>
-    <script type="text/javascript" src="https://highrevenueformat.com"><\/script>
-  </body></html>`);
-  doc.close();
+/* ========== FEES (buyer pays Paystack's charge) ========== */
+function grossUp(net) {
+  let t = net / 0.985;                       // 1.5%
+  if (t >= 2500) t = (net + 100) / 0.985;    // + N100 when N2,500 or more
+  if (t - net > 2000) t = net + 2000;        // fee cap N2,000
+  return Math.ceil(t * 100) / 100;
+}
+function naira(n) {
+  return "₦" + n.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-window.addEventListener("DOMContentLoaded", function () {
-  renderAdInContainer("adContainer1");
-  renderAdInContainer("adContainer2");
-});
+/* ========== LOOKUP ========== */
 
-// Calculate Paystack NGN fee passed to buyer (1.5%, + ₦100 if >= ₦2,500, capped at ₦2,000)
-function calculatePaystackCharge(netAmountNaira) {
-  const decimalFee = 0.015;
-  const flatFee = 100;
-  const feeCap = 2000;
-
-  let grossAmount = Math.ceil(netAmountNaira / (1 - decimalFee));
-  if (grossAmount >= 2500) {
-    grossAmount = Math.ceil((netAmountNaira + flatFee) / (1 - decimalFee));
-  }
-
-  let fee = grossAmount - netAmountNaira;
-  if (fee > feeCap) {
-    fee = feeCap;
-    grossAmount = netAmountNaira + feeCap;
-  }
-
-  return {
-    subtotal: netAmountNaira,
-    fee: fee,
-    totalNaira: grossAmount,
-    totalKobo: grossAmount * 100
-  };
-}
-
+document.getElementById("lookupForm").addEventListener("submit", handleSearchSubmit);
 function handleSearchSubmit(e) {
   e.preventDefault();
   const raw = document.getElementById("courseCodeInput").value.trim().toUpperCase().replace(/\s+/g, "");
@@ -965,244 +235,165 @@ function handleSearchSubmit(e) {
 
 async function fileExistsInBucket(url) {
   try {
-    let res = await fetch(url, { method: "HEAD", cache: "no-store" });
-    if (res.ok) return true;
-    if (res.status === 405) {
-      res = await fetch(url, { method: "GET", cache: "no-store" });
-      return res.ok;
-    }
-    return false;
-  } catch {
-    return false;
-  }
+    const res = await fetch(url, { method: "GET", headers: { Range: "bytes=0-0" }, cache: "no-store" });
+    if (res.ok || res.status === 206) return true;
+  } catch (err) {}
+  try {
+    const res2 = await fetch(url, { method: "HEAD", cache: "no-store" });
+    return res2.ok;
+  } catch (err) { return false; }
 }
 
 async function checkRepositoryAvailability(code) {
   const box = document.getElementById("statusBox");
   const btn = document.getElementById("checkBtn");
-
   box.className = "status-box checking";
-  box.textContent = `Checking repository for ${code}...`;
+  box.textContent = "Checking repository for " + code + "...";
   btn.disabled = true;
 
-  const fileUrl = `${SUPABASE_BASE}/${encodeURIComponent(code)}.pdf`;
+  const fileUrl = SUPABASE_BASE + "/" + encodeURIComponent(code) + ".pdf";
   const exists = await fileExistsInBucket(fileUrl);
-
   btn.disabled = false;
 
   if (exists) {
-    const singlePricing = calculatePaystackCharge(UNIT_PRICE_NAIRA);
+    const inCart = cart.some(function (i) { return i.code === code; });
     box.className = "status-box available";
-    box.innerHTML = `
-      <div class="status-head">
-        <span class="status-pill">AVAILABLE</span>
-        <span class="price-tag">₦${UNIT_PRICE_NAIRA} (+ ₦${singlePricing.fee} fee)</span>
-      </div>
-      <div class="status-desc">
-        <strong>${escapeHtml(code)}</strong> summary is ready. Buy now for <strong>₦${singlePricing.totalNaira.toLocaleString()}</strong> or add to cart to buy multiple summaries at once.
-      </div>
-      <div class="action-row">
-        <button type="button" class="buy-now-btn" onclick="buySingleSummary('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
-          Buy Now (₦${singlePricing.totalNaira.toLocaleString()})
-        </button>
-        <button type="button" class="add-cart-btn" onclick="addToCart('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-          </svg>
-          Add to Cart
-        </button>
-      </div>
-    `;
+    box.innerHTML =
+      '<div class="status-head"><span class="status-pill">AVAILABLE</span><span class="price-tag">₦' + PRICE_NAIRA + '</span></div>' +
+      '<div class="status-desc"><strong>' + escapeHtml(code) + '</strong> summary is available.</div>' +
+      '<button type="button" class="btn-main" onclick="buyNow(\'' + escapeAttr(code) + '\')">Buy now – ₦' + PRICE_NAIRA + '</button>' +
+      '<button type="button" class="btn-alt" onclick="addToCart(\'' + escapeAttr(code) + '\')">' + (inCart ? '✓ In cart' : '+ Add to cart') + '</button>';
   } else {
-    const waText = encodeURIComponent(`Hi Mr C, ${code} summary showed Not Available on the website. Please assist me.`);
+    const waText = encodeURIComponent("Hi Mr C, " + code + " summary showed Not Available on the website. Please assist me.");
     box.className = "status-box unavailable";
-    box.innerHTML = `
-      <div class="status-head">
-        <span class="status-pill">NOT AVAILABLE</span>
-        <span class="price-tag">₦${UNIT_PRICE_NAIRA}</span>
-      </div>
-      <div class="status-desc">
-        <strong>${escapeHtml(code)}</strong> summary is not currently listed in the repository. Reach out on WhatsApp to request it.
-      </div>
-      <a href="https://wa.me{WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
-        Contact Us on WhatsApp
-      </a>
-    `;
+    box.innerHTML =
+      '<div class="status-head"><span class="status-pill">NOT AVAILABLE</span><span class="price-tag">₦' + PRICE_NAIRA + '</span></div>' +
+      '<div class="status-desc"><strong>' + escapeHtml(code) + '</strong> summary is not currently listed. Reach out on WhatsApp to request it.</div>' +
+      '<a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + waText + '" target="_blank" rel="noopener" class="wa-btn">Contact Us on WhatsApp</a>';
   }
 }
 
-function addToCart(code, fileUrl) {
-  if (cart.some(item => item.code === code)) {
-    alert(`${code} is already in your cart.`);
-    return;
-  }
-  cart.push({ code, fileUrl, price: UNIT_PRICE_NAIRA });
+/* ========== CART ========== */
+function urlFor(code) { return SUPABASE_BASE + "/" + encodeURIComponent(code) + ".pdf"; }
+
+function addToCart(code) {
+  if (!cart.some(function (i) { return i.code === code; })) cart.push({ code: code, url: urlFor(code) });
   renderCart();
-
-  // Show confirmation message using CSS class (no inline style override) so subsequent searches always appear
-  const box = document.getElementById("statusBox");
-  box.className = "status-box added-msg";
-  box.textContent = `✓ ${code} added to cart! Search another course code above or pay below.`;
-
-  const input = document.getElementById("courseCodeInput");
-  input.value = "";
-  input.focus();
+  const b = document.querySelector("#statusBox .btn-alt");
+  if (b) b.textContent = "✓ In cart";
+  document.getElementById("cartBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
-
 function removeFromCart(code) {
-  cart = cart.filter(item => item.code !== code);
+  const i = cart.findIndex(function (x) { return x.code === code; });
+  if (i > -1) cart.splice(i, 1);
   renderCart();
 }
-
-function clearCart() {
-  cart = [];
-  renderCart();
-}
-
 function renderCart() {
-  const cartCard = document.getElementById("cartCard");
-  if (cart.length === 0) {
-    cartCard.classList.remove("show");
-    return;
-  }
-
-  cartCard.classList.add("show");
-  document.getElementById("cartCount").textContent = cart.length;
-
-  const listEl = document.getElementById("cartList");
-  listEl.innerHTML = cart.map(item => `
-    <li class="cart-item">
-      <span>${escapeHtml(item.code)} Summary</span>
-      <div class="cart-item-right">
-        <span>₦${item.price.toLocaleString()}</span>
-        <button type="button" class="remove-item-btn" onclick="removeFromCart('${escapeAttr(item.code)}')">Remove</button>
-      </div>
-    </li>
-  `).join("");
-
-  const subtotal = cart.length * UNIT_PRICE_NAIRA;
-  const pricing = calculatePaystackCharge(subtotal);
-
-  document.getElementById("cartSubtotal").textContent = `₦${pricing.subtotal.toLocaleString()}`;
-  document.getElementById("cartFee").textContent = `₦${pricing.fee.toLocaleString()}`;
-  document.getElementById("cartTotal").textContent = `₦${pricing.totalNaira.toLocaleString()}`;
-  document.getElementById("checkoutCartBtn").textContent = `Pay ₦${pricing.totalNaira.toLocaleString()} for ${cart.length} ${cart.length === 1 ? "Summary" : "Summaries"}`;
+  const el = document.getElementById("cartBox");
+  if (!cart.length) { el.style.display = "none"; el.innerHTML = ""; return; }
+  const net = cart.length * PRICE_NAIRA;
+  const total = grossUp(net);
+  let rows = "";
+  cart.forEach(function (i) {
+    rows += '<div class="cart-row"><span>' + escapeHtml(i.code) + '</span><span>₦' + PRICE_NAIRA +
+      '<button type="button" class="rm" onclick="removeFromCart(\'' + escapeAttr(i.code) + '\')">✕</button></span></div>';
+  });
+  el.style.display = "block";
+  el.innerHTML =
+    '<h3>🛒 Your Cart (' + cart.length + ')</h3>' + rows +
+    '<div class="cart-row"><span>Subtotal</span><span>' + naira(net) + '</span></div>' +
+    '<div class="cart-row"><span>Payment processing fee</span><span>' + naira(total - net) + '</span></div>' +
+    '<div class="cart-row total"><span>Total</span><span>' + naira(total) + '</span></div>' +
+    '<button type="button" class="btn-main" onclick="checkoutCart()">Pay ' + naira(total) + ' for ' + cart.length + ' summar' + (cart.length > 1 ? 'ies' : 'y') + '</button>' +
+    '<div class="fee-note">The processing fee is charged by Paystack. All summaries unlock together right after payment.</div>';
 }
 
-function buySingleSummary(code, fileUrl) {
-  const items = [{ code, fileUrl, price: UNIT_PRICE_NAIRA }];
-  const pricing = calculatePaystackCharge(UNIT_PRICE_NAIRA);
-  launchPaystack(items, pricing, false);
-}
+/* ========== PAYMENT ========== */
+function buyNow(code) { startPayment([{ code: code, url: urlFor(code) }], false); }
+function checkoutCart() { if (cart.length) startPayment(cart.slice(), true); }
 
-function checkoutCart() {
-  if (cart.length === 0) return;
-  const subtotal = cart.length * UNIT_PRICE_NAIRA;
-  const pricing = calculatePaystackCharge(subtotal);
-  launchPaystack([...cart], pricing, true);
-}
-
-function launchPaystack(items, pricing, isFromCart) {
-  const courseListString = items.map(i => i.code).join(", ");
-  const ref = `MRC_${items.length}ITEMS_${Date.now()}`;
+function startPayment(items, fromCart) {
+  if (typeof PaystackPop === "undefined") { alert("Payment system did not load. Check your internet and refresh."); return; }
+  const net = items.length * PRICE_NAIRA;
+  const total = grossUp(net);
+  const codes = items.map(function (i) { return i.code; }).join(", ");
+  const ref = "MRC_" + Date.now();
 
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
-    email: OWNER_EMAIL,
-    amount: pricing.totalKobo,
+    email: BUYER_EMAIL,
+    amount: Math.round(total * 100),
     currency: "NGN",
     ref: ref,
     metadata: {
-      custom_fields: [
-        {
-          display_name: "Purchased Courses",
-          variable_name: "purchased_courses",
-          value: courseListString
-        },
-        {
-          display_name: "Your Net Amount",
-          variable_name: "merchant_net_ngn",
-          value: `₦${pricing.subtotal}`
-        }
-      ]
+      courses: codes,
+      subtotal: net,
+      custom_fields: [{ display_name: "Courses", variable_name: "courses", value: codes }]
     },
     callback: function (response) {
-      const txRef = response.reference || ref;
-      sendSiteEmailNotification(items, pricing, txRef);
-      showDownloadsModal(items);
-      if (isFromCart) {
-        clearCart();
-      }
+      notifyOwner(codes, total, response && response.reference ? response.reference : ref);
+      if (fromCart) { cart.length = 0; renderCart(); }
+      showDownloads(items, ref);
     },
     onClose: function () {}
   });
-
   handler.openIframe();
 }
 
-function sendSiteEmailNotification(items, pricing, reference) {
-  const courses = items.map(i => i.code).join(", ");
-  fetch("https://formsubmit.co" + encodeURIComponent(OWNER_EMAIL), {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Accept": "application/json"
-    },
-    body: JSON.stringify({
-      _subject: `New Summary Purchase: ${courses} (₦${pricing.subtotal})`,
-      Courses_Purchased: courses,
-      Your_Earnings: `₦${pricing.subtotal.toLocaleString()}`,
-      Paystack_Fee_Paid_By_Buyer: `₦${pricing.fee.toLocaleString()}`,
-      Total_Paid: `₦${pricing.totalNaira.toLocaleString()}`,
-      Paystack_Reference: reference,
-      Date: new Date().toLocaleString()
-    })
-  }).catch(() => {});
+/* Optional alert to your email from this page (free, no server) via FormSubmit */
+function notifyOwner(codes, total, ref) {
+  if (!OWNER_EMAIL) return;
+  try {
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(OWNER_EMAIL), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        _subject: "New sale: " + codes + " - " + naira(total),
+        courses: codes,
+        amount_paid: naira(total),
+        reference: ref,
+        time: new Date().toLocaleString("en-NG")
+      })
+    });
+  } catch (err) {}
 }
 
-function showDownloadsModal(items) {
+/* ========== DOWNLOADS ========== */
+function showDownloads(items, ref) {
   document.getElementById("successTitle").textContent = "Payment Successful!";
-  document.getElementById("successText").textContent =
-    items.length === 1
-      ? `Your ${items[0].code} summary is ready. Click below to download:`
-      : `All ${items.length} summaries are unlocked. Click each button below to download:`;
+  document.getElementById("successText").textContent = items.length > 1
+    ? "Your " + items.length + " summaries are unlocked. Tap each button if a download doesn't start. Ref: " + ref
+    : "Your summary is unlocked. Ref: " + ref;
 
-  const container = document.getElementById("downloadLinksContainer");
-  container.innerHTML = items.map(item => {
-    const fileName = `${item.code}.pdf`;
-    const downloadUrl = `${item.fileUrl}?download=${encodeURIComponent(fileName)}`;
-    return `<a href="${downloadUrl}" download="${escapeAttr(fileName)}" class="modal-dl">⬇ Download ${escapeHtml(fileName)}</a>`;
-  }).join("");
-
-  document.getElementById("successModal").classList.add("show");
-
-  if (items.length > 0) {
-    const firstFile = `${items[0].code}.pdf`;
+  const list = document.getElementById("downloadList");
+  list.innerHTML = "";
+  items.forEach(function (it, n) {
+    const name = it.code + ".pdf";
+    const href = it.url + "?download=" + encodeURIComponent(name);
     const a = document.createElement("a");
-    a.href = `${items[0].fileUrl}?download=${encodeURIComponent(firstFile)}`;
-    a.download = firstFile;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => a.remove(), 500);
-  }
+    a.href = href; a.className = "modal-dl"; a.download = name; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "Download " + name;
+    list.appendChild(a);
+    setTimeout(function () {
+      const t = document.createElement("a");
+      t.href = href; t.download = name;
+      document.body.appendChild(t); t.click();
+      setTimeout(function () { t.remove(); }, 500);
+    }, n * 900);
+  });
+  document.getElementById("successModal").classList.add("show");
 }
-
-function closeModal() {
-  document.getElementById("successModal").classList.remove("show");
-}
+function closeModal() { document.getElementById("successModal").classList.remove("show"); }
 
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[m]));
+  return String(str).replace(/[&<>"']/g, function (m) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+  });
 }
-
-function escapeAttr(str) {
-  return escapeHtml(str).replace(/`/g, "`");
-}
+function escapeAttr(str) { return escapeHtml(str).replace(/`/g, "&#96;"); }
 </script>
 
-<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-<script src="https://5gvci.com" data-cfasync="false" async></script>
+<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})(document.body.appendChild(document.createElement('script')))</script>
+<script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
 </body>
 </html>
