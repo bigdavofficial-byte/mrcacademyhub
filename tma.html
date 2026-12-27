@@ -16,7 +16,7 @@ html,body{width:100%;overflow-x:hidden;background:var(--bg);color:var(--ink);-we
 a{color:inherit}
 header{position:sticky;top:0;z-index:90;background:linear-gradient(90deg,#072617,#0B4D2A);border-bottom:2px solid var(--gold)}
 .header-inner{max-width:1120px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:16px;min-width:0}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:16px;min-width:0}
 .logo img{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid var(--gold);flex-shrink:0}
 .logo span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 nav{display:flex;align-items:center;gap:16px}
@@ -87,9 +87,8 @@ nav a:hover{color:#fff}
 .book{background:var(--card);border:1.5px solid var(--gold);border-radius:24px;padding:26px;max-width:640px;margin:0 auto;box-shadow:0 12px 30px rgba(14,30,20,.06)}
 .field{margin-bottom:16px}
 .field label{display:block;font-size:12px;font-weight:800;color:var(--green);margin-bottom:6px}
-.field input,.field textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;background:#FAFBF9;outline:none;font-weight:500}
-.field input:focus,.field textarea:focus{border-color:var(--green);background:#fff}
-.field textarea{min-height:76px;resize:vertical}
+.field input[type="text"]{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;font-size:14px;background:#FAFBF9;outline:none;font-weight:500}
+.field input[type="text"]:focus{border-color:var(--green);background:#fff}
 .pkg-opts{display:grid;gap:8px}
 .pkg{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:13.5px;font-weight:700;background:#FAFBF9}
 .pkg input{accent-color:#0B4D2A;width:17px;height:17px}
@@ -97,13 +96,6 @@ nav a:hover{color:#fff}
 .pkg:has(input:checked){border-color:var(--green);background:var(--green-soft)}
 .form-note{font-size:11.5px;color:var(--muted);margin-top:10px;text-align:center;line-height:1.5}
 .err{color:#DC2626;font-size:12px;font-weight:700;margin-bottom:10px;display:none}
-
-.faq{max-width:760px;margin:0 auto;display:grid;gap:10px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 18px}
-.faq summary{font-weight:800;font-size:14px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
-.faq summary::after{content:"+";color:var(--green);font-size:18px;line-height:1}
-.faq details[open] summary::after{content:"–"}
-.faq p{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
 
 .trust{margin-top:34px;background:var(--gold-soft);border:1px solid #E5D4A1;border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;font-size:12.5px;font-weight:700;color:var(--green)}
 
@@ -115,15 +107,14 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
 
 <header>
   <div class="header-inner">
-    <a href="index.html" class="logo">
+    <div class="logo">
       <img src="logo.png" alt="Mr C Academy Hub" onerror="this.style.display='none';">
       <span>Mr C Academy Hub</span>
-    </a>
+    </div>
     <nav>
       <a href="#packages">Packages</a>
       <a href="#book">Book</a>
-      <a href="quiz.html">Quiz</a>
-      <a href="index.html" class="nav-btn">← Home</a>
+      <a href="quiz.html" class="nav-btn">Quiz</a>
     </nav>
   </div>
 </header>
@@ -133,7 +124,7 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
   <section class="hero">
     <span class="eyebrow">NOUN TMA Assistance</span>
     <h1>Book Your <span>TMA</span> With Confidence</h1>
-    <p>Pick the package that fits your timeline, send your course details on WhatsApp, and get a clear confirmation from our team before any work begins.</p>
+    <p>Pick the package that fits your timeline, send your details on WhatsApp, and get a clear confirmation from our team before any work begins.</p>
     <div class="hero-actions">
       <a href="#book" class="btn btn-gold"><svg width="17" height="17" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> Book on WhatsApp</a>
       <a href="#packages" class="btn btn-ghost">View Packages</a>
@@ -198,14 +189,14 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
   </div>
   <section class="steps">
     <div class="step"><div class="n">1</div><h4>Choose a package</h4><p>Select the option that matches your budget and deadline.</p></div>
-    <div class="step"><div class="n">2</div><h4>Send your details</h4><p>Fill the short form below. It opens WhatsApp with your message ready.</p></div>
+    <div class="step"><div class="n">2</div><h4>Send your details</h4><p>Pick a package and enter your name. It opens WhatsApp with your message ready.</p></div>
     <div class="step"><div class="n">3</div><h4>Get confirmation</h4><p>We confirm the price, timeline and payment details with you.</p></div>
     <div class="step"><div class="n">4</div><h4>Receive delivery</h4><p>Your TMA is handled and updates are shared on WhatsApp.</p></div>
   </section>
 
   <div class="section-head" id="book">
     <h2>Book on WhatsApp</h2>
-    <p>Fill this form and we'll open WhatsApp with your request ready to send.</p>
+    <p>Choose a package and we'll open WhatsApp with your request ready to send.</p>
   </div>
 
   <form class="book" id="bookForm" novalidate>
@@ -221,29 +212,10 @@ footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);paddi
       <label for="fName">Your Name</label>
       <input type="text" id="fName" placeholder="e.g. Chinedu Okafor" autocomplete="name">
     </div>
-    <div class="field">
-      <label for="fCourses">Course Codes</label>
-      <textarea id="fCourses" placeholder="e.g. ACC201, MTH101, GST102"></textarea>
-    </div>
-    <div class="field">
-      <label for="fNote">Extra Notes (optional)</label>
-      <input type="text" id="fNote" placeholder="Deadline, special request...">
-    </div>
     <div class="err" id="formErr"></div>
     <button type="submit" class="btn btn-wa"><svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> Continue to WhatsApp</button>
     <p class="form-note">You will confirm the final price and payment details with our team on WhatsApp before any work begins.</p>
   </form>
-
-  <div class="section-head">
-    <h2>Frequently Asked Questions</h2>
-  </div>
-  <section class="faq">
-    <details><summary>How do I pay?</summary><p>After you send your request on WhatsApp, our team confirms the total and shares payment details. Please do not pay before you receive that confirmation.</p></details>
-    <details><summary>What is the difference between Basic and Premium?</summary><p>Both cover your TMA. Premium is delivered faster and gets priority handling. Basic follows our regular turnaround time.</p></details>
-    <details><summary>Can I book more than one course?</summary><p>Yes. List all your course codes in the form. The Basic and Premium prices are charged per course.</p></details>
-    <details><summary>What do I get in the TMA + Summary package?</summary><p>You get TMA support together with study summaries for your courses. Summaries are valued at ₦500 each. You can also buy summaries separately from the Summary Store on the home page.</p></details>
-    <details><summary>Are you affiliated with NOUN?</summary><p>No. Mr C Academy Hub is an independent academic support service and is not affiliated with the National Open University of Nigeria.</p></details>
-  </section>
 
   <div class="trust">
     <span>✓ Trusted by 10,000+ NOUN students</span>
@@ -276,11 +248,9 @@ document.getElementById("bookForm").addEventListener("submit", function (e) {
   e.preventDefault();
   var key = document.querySelector('input[name="pkg"]:checked').value;
   var name = document.getElementById("fName").value.trim();
-  var courses = document.getElementById("fCourses").value.trim();
-  var note = document.getElementById("fNote").value.trim();
   var err = document.getElementById("formErr");
-  if (!name || !courses) {
-    err.textContent = "Please enter your name and at least one course code.";
+  if (!name) {
+    err.textContent = "Please enter your name.";
     err.style.display = "block";
     return;
   }
@@ -289,9 +259,7 @@ document.getElementById("bookForm").addEventListener("submit", function (e) {
   var msg = "Hello Mr C Academy Hub,\n\nI would like to book a TMA.\n\n" +
     "Package: " + p.name + " (" + p.price + ")\n" +
     "Name: " + name + "\n" +
-    "Courses: " + courses + "\n" +
-    (note ? "Notes: " + note + "\n" : "") +
-    "\nPlease confirm the total and payment details. Thank you.";
+    "\nI will send my course codes here. Please confirm the total and payment details. Thank you.";
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
 });
 
