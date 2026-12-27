@@ -11,8 +11,8 @@
   content="Mr C Academy Hub provides verified NOUN past questions, exam summaries, and academic materials alongside web, app, and digital tech services in Nigeria."
 />
 
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://js.paystack.co/v1/inline.js"></script>
+<link href="https://googleapis.com" rel="stylesheet">
+<script src="https://paystack.co"></script>
 <style>
 :root {
   --green: #072617;
@@ -43,7 +43,6 @@ html, body {
   color: var(--dark);
 }
 
-/* Sticky Header (Home UI) */
 header {
   display: flex;
   justify-content: space-between;
@@ -143,7 +142,6 @@ header {
   padding: 18px 4% 72px;
 }
 
-/* Hero Banner (Home UI) */
 .hero-banner {
   background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
   border: 1.5px solid var(--gold);
@@ -246,6 +244,26 @@ header {
   display: block;
 }
 
+.email-group {
+  margin-bottom: 14px;
+}
+
+.email-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  font-size: 13.5px;
+  font-weight: 600;
+  outline: none;
+  background: #FAFBF9;
+}
+
+.email-input:focus {
+  border-color: var(--green);
+  background: #FFFFFF;
+}
+
 .search-row {
   display: flex;
   gap: 8px;
@@ -339,7 +357,7 @@ header {
 }
 
 .price-tag {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   color: var(--dark);
 }
@@ -351,20 +369,138 @@ header {
   margin-bottom: 12px;
 }
 
+.action-row {
+  display: flex;
+  gap: 8px;
+}
+
 .buy-now-btn {
-  width: 100%;
+  flex: 1;
   background: var(--green);
   color: #FFFFFF;
   border: 1px solid var(--gold);
-  padding: 13px 16px;
+  padding: 12px 14px;
   border-radius: 12px;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   cursor: pointer;
 }
 
 .buy-now-btn:hover {
   background: var(--green-mid);
+}
+
+.add-cart-btn {
+  flex: 1;
+  background: var(--gold);
+  color: var(--green);
+  border: 1px solid var(--green);
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-cart-btn:hover {
+  opacity: 0.92;
+}
+
+/* Cart Section */
+.cart-card {
+  background: var(--card);
+  border: 1.5px solid var(--gold);
+  border-radius: 20px;
+  padding: 18px 20px;
+  margin-top: 16px;
+  box-shadow: 0 6px 18px rgba(14, 30, 20, 0.06);
+  display: none;
+}
+
+.cart-card.show {
+  display: block;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-header h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.clear-cart-btn {
+  background: none;
+  border: none;
+  color: #DC2626;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cart-list {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cart-item-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.remove-item-btn {
+  background: #FEE2E2;
+  color: #DC2626;
+  border: none;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-summary {
+  background: #F7F8F4;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 12px;
+  font-size: 12.5px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.summary-row.total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border);
+  color: var(--dark);
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-bottom: 0;
 }
 
 .wa-btn {
@@ -495,9 +631,11 @@ header {
   border: 1.5px solid var(--gold);
   border-radius: 20px;
   padding: 24px;
-  max-width: 390px;
+  max-width: 400px;
   width: 100%;
   text-align: center;
+  max-height: 85vh;
+  overflow-y: auto;
 }
 
 .modal h3 {
@@ -510,8 +648,14 @@ header {
 .modal p {
   font-size: 12.5px;
   color: var(--muted);
-  margin: 8px 0 16px;
+  margin: 8px 0 14px;
   line-height: 1.5;
+}
+
+.modal-downloads {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .modal-dl {
@@ -527,7 +671,7 @@ header {
 }
 
 .modal-close {
-  margin-top: 10px;
+  margin-top: 12px;
   width: 100%;
   background: #F1F4F2;
   color: var(--dark);
@@ -550,7 +694,7 @@ header {
   .wa-pill {
     display: none;
   }
-  .search-row {
+  .search-row, .action-row {
     flex-direction: column;
   }
   .check-btn {
@@ -580,7 +724,7 @@ header {
 
   <div class="header-right">
     <a href="index.html" class="home-btn">← Home</a>
-    <a href="https://wa.me/2349046023711" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
+    <a href="https://wa.me" target="_blank" rel="noopener" class="wa-pill">WhatsApp</a>
   </div>
 </header>
 
@@ -589,11 +733,11 @@ header {
   <section class="hero-banner">
     <div class="hero-top-row">
       <span class="badge-top">MR C ACADEMY HUB</span>
-      <span class="price-chip">₦1,000 / PDF</span>
+      <span class="price-chip">₦500 / PDF</span>
     </div>
     <h2>Instant <span>E-Exam &amp; POP</span> Summary Access</h2>
     <p>
-      Enter your course code to check live availability in our repository. Available summaries unlock for immediate PDF download after payment.
+      Enter your email and course code to check availability. Buy a single summary immediately or add multiple summaries to your cart for one combined payment.
     </p>
   </section>
 
@@ -603,11 +747,22 @@ header {
       <script type="text/javascript">
         atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
       </script>
-      <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
+      <script type="text/javascript" src="https://highrevenueformat.com" async></script>
     </div>
   </div>
 
   <section class="checker-card">
+    <div class="email-group">
+      <label for="studentEmailInput" class="checker-label">Your Email (for Payment Receipt)</label>
+      <input
+        type="email"
+        id="studentEmailInput"
+        class="email-input"
+        placeholder="Enter your email address"
+        required
+      >
+    </div>
+
     <label for="courseCodeInput" class="checker-label">Course Code Lookup</label>
     <form class="search-row" onsubmit="handleSearchSubmit(event)">
       <input
@@ -624,6 +779,32 @@ header {
     <div id="statusBox" class="status-box"></div>
   </section>
 
+  <!-- Multi-Course Cart Card -->
+  <section id="cartCard" class="cart-card">
+    <div class="cart-header">
+      <h3>Your Summary Cart (<span id="cartCount">0</span>)</h3>
+      <button type="button" class="clear-cart-btn" onclick="clearCart()">Clear All</button>
+    </div>
+    <ul id="cartList" class="cart-list"></ul>
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Summaries Subtotal</span>
+        <span id="cartSubtotal">₦0</span>
+      </div>
+      <div class="summary-row">
+        <span>Paystack Processing Fee</span>
+        <span id="cartFee">₦0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total to Pay</span>
+        <span id="cartTotal">₦0</span>
+      </div>
+    </div>
+    <button type="button" class="buy-now-btn" id="checkoutCartBtn" onclick="checkoutCart()">
+      Pay Now for All Summaries
+    </button>
+  </section>
+
   <section class="sample-card">
     <h3>Summary Preview</h3>
     <p>
@@ -636,7 +817,7 @@ header {
         <script type="text/javascript">
           atOptions = { 'key' : '883db4817d5e178b6cf1e171548f7d9f', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
         </script>
-        <script type="text/javascript" src="https://www.highrevenueformat.com/883db4817d5e178b6cf1e171548f7d9f/invoke.js" async></script>
+        <script type="text/javascript" src="https://highrevenueformat.com" async></script>
       </div>
     </div>
 
@@ -655,14 +836,14 @@ header {
 </main>
 
 <div class="floating-channels">
-  <a href="https://t.me/nounupdategeneral" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
+  <a href="https://t.me" target="_blank" rel="noopener" class="float-item" aria-label="Telegram Channel">
     <div class="float-circle tg-btn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
     </div>
     <span class="float-text">Telegram<br>channel</span>
   </a>
 
-  <a href="https://whatsapp.com/channel/0029VbDJXsPDZ4LhnF7HHp2C" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
+  <a href="https://whatsapp.com" target="_blank" rel="noopener" class="float-item" aria-label="WhatsApp Channel">
     <div class="float-circle wa-btn">
       <svg width="22" height="22" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-184.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
     </div>
@@ -674,18 +855,57 @@ header {
   <div class="modal">
     <div style="font-size:40px">✅</div>
     <h3 id="successTitle">Payment Successful!</h3>
-    <p id="successText">Your summary PDF is ready to download to your device.</p>
-    <a id="downloadLink" href="#" class="modal-dl">Download PDF</a>
+    <p id="successText">Click below to download your summary PDF(s).</p>
+    <div id="downloadLinksContainer" class="modal-downloads"></div>
     <button type="button" class="modal-close" onclick="closeModal()">Close</button>
   </div>
 </div>
 
 <script>
-const SUPABASE_BASE = "https://jjhupalxzvudqlgcqeom.supabase.co/storage/v1/object/public/summaries";
+const SUPABASE_BASE = "https://supabase.co";
 const PAYSTACK_PUBLIC_KEY = "pk_live_2d846c889ae79826e0a00a23e0b1afaaf4803339";
 const WHATSAPP_NUMBER = "2349046023711";
-const PRICE_NAIRA = 1000;
-const PRICE_KOBO = 100000;
+const ADMIN_NOTIFICATION_EMAIL = "bigdavofficial@gmail.com";
+
+const UNIT_PRICE_NAIRA = 500;
+let cart = [];
+
+// Calculate Paystack NGN fee passed to customer (1.5%, + ₦100 if >= ₦2,500, capped at ₦2,000)
+function calculatePaystackCharge(netAmountNaira) {
+  const decimalFee = 0.015;
+  const flatFee = 100;
+  const feeCap = 2000;
+
+  let grossAmount = Math.ceil(netAmountNaira / (1 - decimalFee));
+  if (grossAmount >= 2500) {
+    grossAmount = Math.ceil((netAmountNaira + flatFee) / (1 - decimalFee));
+  }
+
+  let fee = grossAmount - netAmountNaira;
+  if (fee > feeCap) {
+    fee = feeCap;
+    grossAmount = netAmountNaira + feeCap;
+  }
+
+  return {
+    subtotal: netAmountNaira,
+    fee: fee,
+    totalNaira: grossAmount,
+    totalKobo: grossAmount * 100
+  };
+}
+
+function getValidatedEmail() {
+  const emailInput = document.getElementById("studentEmailInput");
+  const email = emailInput.value.trim();
+  const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!isValid) {
+    alert("Please enter a valid email address first so we can send your receipt.");
+    emailInput.focus();
+    return null;
+  }
+  return email;
+}
 
 function handleSearchSubmit(e) {
   e.preventDefault();
@@ -723,18 +943,24 @@ async function checkRepositoryAvailability(code) {
   btn.disabled = false;
 
   if (exists) {
+    const singlePricing = calculatePaystackCharge(UNIT_PRICE_NAIRA);
     box.className = "status-box available";
     box.innerHTML = `
       <div class="status-head">
         <span class="status-pill">AVAILABLE</span>
-        <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
+        <span class="price-tag">₦${UNIT_PRICE_NAIRA} (+ ₦${singlePricing.fee} fee)</span>
       </div>
       <div class="status-desc">
-        <strong>${escapeHtml(code)}</strong> summary is available. Complete payment of <strong>₦1,000</strong> via Paystack to download your PDF.
+        <strong>${escapeHtml(code)}</strong> summary is ready. Buy now for <strong>₦${singlePricing.totalNaira.toLocaleString()}</strong> or add to cart to buy multiple summaries at once.
       </div>
-      <button type="button" class="buy-now-btn" onclick="payForSummary('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
-        Pay ₦1,000 to Buy
-      </button>
+      <div class="action-row">
+        <button type="button" class="buy-now-btn" onclick="buySingleSummary('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
+          Buy Now (₦${singlePricing.totalNaira.toLocaleString()})
+        </button>
+        <button type="button" class="add-cart-btn" onclick="addToCart('${escapeAttr(code)}', '${escapeAttr(fileUrl)}')">
+          + Add to Cart
+        </button>
+      </div>
     `;
   } else {
     const waText = encodeURIComponent(`Hi Mr C, ${code} summary showed Not Available on the website. Please assist me.`);
@@ -742,52 +968,176 @@ async function checkRepositoryAvailability(code) {
     box.innerHTML = `
       <div class="status-head">
         <span class="status-pill">NOT AVAILABLE</span>
-        <span class="price-tag">₦${PRICE_NAIRA.toLocaleString()}</span>
+        <span class="price-tag">₦${UNIT_PRICE_NAIRA}</span>
       </div>
       <div class="status-desc">
         <strong>${escapeHtml(code)}</strong> summary is not currently listed in the repository. Reach out on WhatsApp to request it.
       </div>
-      <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
+      <a href="https://wa.me{WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="wa-btn">
         Contact Us on WhatsApp
       </a>
     `;
   }
 }
 
-function payForSummary(code, fileUrl) {
+function addToCart(code, fileUrl) {
+  if (cart.some(item => item.code === code)) {
+    alert(`${code} is already in your cart.`);
+    return;
+  }
+  cart.push({ code, fileUrl, price: UNIT_PRICE_NAIRA });
+  renderCart();
+
+  const input = document.getElementById("courseCodeInput");
+  input.value = "";
+  input.focus();
+  document.getElementById("statusBox").style.display = "none";
+}
+
+function removeFromCart(code) {
+  cart = cart.filter(item => item.code !== code);
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function renderCart() {
+  const cartCard = document.getElementById("cartCard");
+  if (cart.length === 0) {
+    cartCard.classList.remove("show");
+    return;
+  }
+
+  cartCard.classList.add("show");
+  document.getElementById("cartCount").textContent = cart.length;
+
+  const listEl = document.getElementById("cartList");
+  listEl.innerHTML = cart.map(item => `
+    <li class="cart-item">
+      <span>${escapeHtml(item.code)} Summary</span>
+      <div class="cart-item-right">
+        <span>₦${item.price.toLocaleString()}</span>
+        <button type="button" class="remove-item-btn" onclick="removeFromCart('${escapeAttr(item.code)}')">Remove</button>
+      </div>
+    </li>
+  `).join("");
+
+  const subtotal = cart.length * UNIT_PRICE_NAIRA;
+  const pricing = calculatePaystackCharge(subtotal);
+
+  document.getElementById("cartSubtotal").textContent = `₦${pricing.subtotal.toLocaleString()}`;
+  document.getElementById("cartFee").textContent = `₦${pricing.fee.toLocaleString()}`;
+  document.getElementById("cartTotal").textContent = `₦${pricing.totalNaira.toLocaleString()}`;
+  document.getElementById("checkoutCartBtn").textContent = `Pay ₦${pricing.totalNaira.toLocaleString()} for ${cart.length} ${cart.length === 1 ? "Summary" : "Summaries"}`;
+}
+
+function buySingleSummary(code, fileUrl) {
+  const email = getValidatedEmail();
+  if (!email) return;
+
+  const items = [{ code, fileUrl, price: UNIT_PRICE_NAIRA }];
+  const pricing = calculatePaystackCharge(UNIT_PRICE_NAIRA);
+  launchPaystack(email, items, pricing, false);
+}
+
+function checkoutCart() {
+  if (cart.length === 0) return;
+  const email = getValidatedEmail();
+  if (!email) return;
+
+  const subtotal = cart.length * UNIT_PRICE_NAIRA;
+  const pricing = calculatePaystackCharge(subtotal);
+  launchPaystack(email, [...cart], pricing, true);
+}
+
+function launchPaystack(customerEmail, items, pricing, isFromCart) {
+  const courseListString = items.map(i => i.code).join(", ");
+  const ref = `MRC_${items.length}ITEMS_${Date.now()}`;
+
   const handler = PaystackPop.setup({
     key: PAYSTACK_PUBLIC_KEY,
-    email: "student@mrcacademy.com",
-    amount: PRICE_KOBO,
+    email: customerEmail,
+    amount: pricing.totalKobo,
     currency: "NGN",
-    ref: `MRC_${code}_${Date.now()}`,
-    callback: function () {
-      triggerDownload(code, fileUrl);
+    ref: ref,
+    metadata: {
+      custom_fields: [
+        {
+          display_name: "Purchased Courses",
+          variable_name: "purchased_courses",
+          value: courseListString
+        },
+        {
+          display_name: "Your Net Amount",
+          variable_name: "merchant_net_ngn",
+          value: `₦${pricing.subtotal}`
+        }
+      ]
+    },
+    callback: function (response) {
+      const txRef = response.reference || ref;
+      sendSiteEmailNotification(customerEmail, items, pricing, txRef);
+      showDownloadsModal(items);
+      if (isFromCart) {
+        clearCart();
+      }
     },
     onClose: function () {}
   });
+
   handler.openIframe();
 }
 
-function triggerDownload(code, fileUrl) {
-  const fileName = `${code}.pdf`;
-  const downloadUrl = `${fileUrl}?download=${encodeURIComponent(fileName)}`;
+// Sends an automatic email alert from your site to bigdavofficial@gmail.com on every successful payment
+function sendSiteEmailNotification(buyerEmail, items, pricing, reference) {
+  const courses = items.map(i => i.code).join(", ");
+  fetch(`https://formsubmit.co{encodeURIComponent(ADMIN_NOTIFICATION_EMAIL)}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    body: JSON.stringify({
+      _subject: `New Summary Purchase: ${courses} (₦${pricing.subtotal})`,
+      Buyer_Email: buyerEmail,
+      Courses_Purchased: courses,
+      Your_Earnings: `₦${pricing.subtotal.toLocaleString()}`,
+      Paystack_Fee_Paid_By_Buyer: `₦${pricing.fee.toLocaleString()}`,
+      Total_Paid: `₦${pricing.totalNaira.toLocaleString()}`,
+      Paystack_Reference: reference,
+      Date: new Date().toLocaleString()
+    })
+  }).catch(() => {});
+}
 
-  document.getElementById("successTitle").textContent = `${code} - Payment Successful!`;
-  document.getElementById("successText").textContent = `Downloading ${fileName} to your device...`;
-  const dlLink = document.getElementById("downloadLink");
-  dlLink.href = downloadUrl;
-  dlLink.download = fileName;
-  dlLink.textContent = `Download ${fileName}`;
+function showDownloadsModal(items) {
+  document.getElementById("successTitle").textContent = "Payment Successful!";
+  document.getElementById("successText").textContent =
+    items.length === 1
+      ? `Your ${items[0].code} summary is ready. Click below to download:`
+      : `All ${items.length} summaries are unlocked. Click each button below to download:`;
+
+  const container = document.getElementById("downloadLinksContainer");
+  container.innerHTML = items.map(item => {
+    const fileName = `${item.code}.pdf`;
+    const downloadUrl = `${item.fileUrl}?download=${encodeURIComponent(fileName)}`;
+    return `<a href="${downloadUrl}" download="${escapeAttr(fileName)}" class="modal-dl">⬇ Download ${escapeHtml(fileName)}</a>`;
+  }).join("");
 
   document.getElementById("successModal").classList.add("show");
 
-  const a = document.createElement("a");
-  a.href = downloadUrl;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => a.remove(), 500);
+  if (items.length > 0) {
+    const firstFile = `${items[0].code}.pdf`;
+    const a = document.createElement("a");
+    a.href = `${items[0].fileUrl}?download=${encodeURIComponent(firstFile)}`;
+    a.download = firstFile;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => a.remove(), 500);
+  }
 }
 
 function closeModal() {
@@ -795,15 +1145,15 @@ function closeModal() {
 }
 
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+  return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"'" }[m]));
 }
 
 function escapeAttr(str) {
-  return escapeHtml(str).replace(/`/g, "&#96;");
+  return escapeHtml(str).replace(/`/g, "`");
 }
 </script>
-</body>
-<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 
-<script src="https://5gvci.com/act/files/tag.min.js?z=12460175" data-cfasync="false" async></script>
+<script>(function(s){s.dataset.zone='12460146',s.src='https://n6wxm.com'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script src="https://5gvci.com" data-cfasync="false" async></script>
+</body>
 </html>
